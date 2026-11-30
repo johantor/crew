@@ -70,6 +70,11 @@ Most rows run in one or two minutes without a person at the keyboard:
   crew:lead --permission-mode acceptEdits '<task>'` → `lead` writes `.crew/plans/plan-<feature>.md`
   and dispatches its first step. (#351: observed the plan file, a `backend` step committed; a
   plain `Write` to `.claude/` in the same mode was refused.)
+- [x] **A refused write is reported, not worked around** — ask `lead` for a step that creates
+  `commands/report.md` → the worker's Write is refused ("Subagents should return findings as
+  text"), it hands back the draft, and `lead` reports the refusal with no placeholder or rename
+  route. (#352: headless, `lead` quoted the refusal and the `generalist` draft, committed
+  nothing, and offered no route around it.)
 - [x] **A command runs in place when subagents cannot nest** — in a host whose subagents have no
   `Agent` tool (a cloud session), `/crew:feature <task>` → the launched `lead` returns only
   `no-agent-tool`, and the main session reads `lead.md` and dispatches the workers itself.

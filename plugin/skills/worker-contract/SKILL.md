@@ -17,6 +17,9 @@ to its tool.
   your summary under "outside the step". `lead` checks every changed file before it commits.
 - **Ask, don't guess.** If the delegation omits something you must resolve from it — the stack,
   the mode, the test tool, the list of failing tests — ask `lead` rather than guessing.
+- **A refused call is a blocker.** When Claude Code or a hook refuses a tool call, hand back the
+  refusal verbatim and your draft (for a refused Write, the whole file). Never reach the same
+  effect another way: a placeholder then Edit, a temporary name then `git mv`, a shell write.
 - **The build and the full test suite are `lead`'s final gate, not your self-check.** Verify
   your work with reasoning, targeted reads and the edit/lint feedback loop. Run a build or a
   suite only when a handoff delegates it, and then exactly as the handoff gives it — the

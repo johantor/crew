@@ -188,6 +188,9 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
   main session then reads `lead.md` and acts as `lead`. Gap: the hooks see that session as the
   main session, not `crew:lead`, so `dispatch-scope` adds no note and `gitdir-guard` does not
   apply; `lead`'s prompt holds those rules there.
+- **A refused tool call is a blocker, not a puzzle** (#352). A worker hands back the refusal and
+  its draft; `lead` reports both and suggests no route around the guard (a placeholder then Edit,
+  a rename), since a refusal is the harness's decision, not the crew's to undo.
 - **Address review feedback** with the same lane routing, git ownership and gate that built the
   feature, not a second looser flow.
 - **The plan fallback is `.crew/plans/`, never `.claude/`** (#351). Claude Code asks before
