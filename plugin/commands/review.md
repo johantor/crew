@@ -167,6 +167,13 @@ classification) in `quick` mode.
    when **Frontend stack** is `none`: delegate to `crew:web-review` with the changed files,
    their diff hunks, the resolved stacks and the running URL when there is one; fold its
    findings in as in item 2, each marked *web*.
+5. **Acceptance coverage** — read the plan whose `feature-branch:` is the current branch, in
+   **Plan directory** (`.crew/plans/` when unset). For each step's `acceptance:` lines, look in
+   its `evidence:` for the proof `lead` records: a test (file and name), or a quoted check
+   (a `visual-review` result, a manual check). A line with none — a bare SHA, "done" — is a
+   `## Warnings` item that names the step and quotes the line. Read only: do not search the
+   tests to guess a match. No plan file (a standalone review) → ⏭️ skipped (*no plan file*);
+   more than one → name them, check none, and add a `## Warnings` item.
 
 **The running URL comes from the site runner.** When item 3 or 4 runs and **Run/dev URL** is
 set, start the site yourself once every step 2 gate has ended (a running site locks the build
@@ -195,9 +202,9 @@ First the review judgment, under these exact headings:
 - `## Warnings` — should fix, not blocking
 - `## Passed` — explicitly confirmed clean areas
 
-Then the gate summary. Every executable gate — plus design conformance and web review — appears with its
-status — **never skip silently**:
+Then the gate summary. Every executable gate — plus design conformance, web review and
+acceptance coverage — appears with its status — **never skip silently**:
 
-- ✅ passed · ❌ failed · ⏭️ skipped (with reason: *lane untouched*, *no command configured* or *no running site*).
+- ✅ passed · ❌ failed · ⏭️ skipped (with reason: *lane untouched*, *no command configured*, *no running site* or *no plan file*).
 - **GO** — all *run* gates passed and there are no `## Blocking` items.
 - **NO-GO** — list each failing gate with ❌ and the blocking items that must be resolved before merging.

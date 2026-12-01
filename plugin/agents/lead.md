@@ -402,8 +402,8 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   that worker later, and drop it once the step is `done`; the dispatch's `steer-token:` stays in
   your context and is never written here), in loop mode `attempts:` (failed
   fix→verify round-trips so far — the retry cap reads it on resume), and once done,
-  `evidence:` — the **commit SHA first**, optionally followed by the proof that satisfied
-  acceptance.
+  `evidence:` — the **commit SHA first**, then for each `acceptance:` line its proof: the test
+  (file and name) or the quoted check. `/crew:review` reports a line with none.
 
 `status` transitions: `pending` → `in-progress` (dispatched) → `done` (result returned,
 acceptance met, **and** committed), or → `blocked` (failed verification / needs a user
