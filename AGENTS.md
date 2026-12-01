@@ -188,6 +188,10 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
   main session then reads `lead.md` and acts as `lead`. Gap: the hooks see that session as the
   main session, not `crew:lead`, so `dispatch-scope` adds no note and `gitdir-guard` does not
   apply; `lead`'s prompt holds those rules there.
+- **The gate checks each acceptance line against recorded proof** (#345). `lead` writes the
+  proof into `evidence:`, and `/crew:review` only reads it: matching tests to criteria by name is
+  a heuristic that misses cases. A missing proof is a Warning, not Blocking, since a criterion
+  may be proven by hand.
 - **A refused tool call is a blocker, not a puzzle** (#352). A worker hands back the refusal and
   its draft; `lead` reports both and suggests no route around the guard (a placeholder then Edit,
   a rename), since a refusal is the harness's decision, not the crew's to undo.

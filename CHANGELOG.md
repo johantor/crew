@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.9.0] - 2026-12-01
+
+### Added
+
+- `/crew:review` reads the branch's plan and reports each `acceptance:` line with no test or check in its step's `evidence:` as a Warning; `lead` records that proof per line (#345).
+
 ## [12.8.2] - 2026-11-30
 
 ### Fixed

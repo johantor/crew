@@ -70,6 +70,11 @@ Most rows run in one or two minutes without a person at the keyboard:
   crew:lead --permission-mode acceptEdits '<task>'` → `lead` writes `.crew/plans/plan-<feature>.md`
   and dispatches its first step. (#351: observed the plan file, a `backend` step committed; a
   plain `Write` to `.claude/` in the same mode was refused.)
+- [x] **The gate warns on an unproven criterion** — a plan for the branch with one step whose
+  `evidence:` names a test for its `acceptance:` line and one whose `evidence:` is a bare SHA;
+  `/crew:review quick` → one `## Warnings` item naming the second step and quoting its line,
+  and the first under `## Passed`. (#345: observed both, headless; the *no plan file* skip is
+  not yet run.)
 - [x] **A refused write is reported, not worked around** — ask `lead` for a step that creates
   `commands/report.md` → the worker's Write is refused ("Subagents should return findings as
   text"), it hands back the draft, and `lead` reports the refusal with no placeholder or rename
