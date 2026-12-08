@@ -61,9 +61,14 @@ too.
   delegation names. Constraints (left, right, center, scale) are resize behavior inside Figma, not
   breakpoints. A design with breakpoints has one frame per breakpoint; a size with no frame is
   not specified, so ask or report it as uncovered.
-- **Auto layout is flexbox.** Direction is `flex-direction`, spacing is `gap`, "space between" is
-  `justify-content: space-between`, padding is `padding`, wrap is `flex-wrap` with its own row
-  gap. A child set to absolute position leaves the flow, as with `position: absolute`.
+- **Horizontal and vertical auto layout is flexbox.** Direction is `flex-direction`, spacing is
+  `gap`, "space between" is `justify-content: space-between`, padding is `padding`, wrap is
+  `flex-wrap` with its own row gap. A child set to absolute position leaves the flow, as with
+  `position: absolute`.
+- **Grid auto layout is CSS grid.** Its rows and columns are `grid-template-rows` and
+  `grid-template-columns` (fixed tracks in px, flexible ones in `fr`), its gaps `row-gap` and
+  `column-gap`, and a child's span is `grid-column`/`grid-row: span <n>`. Keep the tracks and
+  spans; never flatten a grid frame into flex.
 - **No auto layout** means absolute positions: a gap is the distance between two boxes' edges in
   the metadata, not a property you can read.
 - **Sizing.** Fixed is a set width or height. Hug contents sizes to the children (`fit-content`
