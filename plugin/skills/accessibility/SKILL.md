@@ -6,8 +6,11 @@ description: "Web accessibility to WCAG 2.2 level AA, the bar the European Acces
 # Accessibility
 
 The target is **WCAG 2.2 level AA**. In the EU, the European Accessibility Act applies to
-e-commerce and many consumer services from 28 June 2025; its harmonized standard, EN 301 549,
-incorporates WCAG 2.1 AA, and 2.2 AA is a superset of it. Treat an AA failure as a defect.
+e-commerce and many consumer services from 28 June 2025. Its standard, EN 301 549 V4.1.1
+(ETSI, August 2026), follows WCAG 2.2 AA and maps to the Act in Annex ZB. It gives a
+presumption of conformity only once cited in the Official Journal, which is pending; until
+then V3.2.1 stays the cited version (Web Accessibility Directive). Treat an AA failure as a
+defect.
 
 ## Semantics first
 

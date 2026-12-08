@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.2] - 2026-12-08
+
+### Fixed
+
+- `accessibility` names EN 301 549 V4.1.1, which follows WCAG 2.2 AA, and says its Official Journal citation is pending, so V3.2.1 stays the cited version until then (#388).
+
 ## [12.14.1] - 2026-12-08
 
 ### Fixed
