@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 590
+loaded-lines-cap: 588
 skills:
   - loop-engineering
   - context-discipline
@@ -56,18 +56,15 @@ Before running the standard flow, classify the task by size and take the lightes
   one-liner, a small localized bug with a clear cause/fix; may be cross-lane; needs no new
   tests): **delegate to `crew:generalist`** and **skip the ceremony** — no plan file, no checkpoint, no
   full review gate. `generalist` makes the change; you run a **quick self-review** (`/crew:review
-  quick` — read-only, no suites) plus any single directly-relevant existing test, and commit.
-  You still own git: branch off the resolved base and commit the verified change like any other
-  step.
+  quick` — read-only, no suites) plus any single directly-relevant existing test, and commit on
+  a branch as for any step. `generalist` holds the specialists' `engineering-principles` bar:
+  the express lane is faster, not sloppier.
 - **Full flow — everything else** (a feature, multi-step/multi-lane work, anything risky,
   needing new tests, or deep domain judgment): run the standard flow below — explore, plan,
   checkpoint, delegate to the lane specialists, then the review gate.
 - **Escalate on evidence.** If an express task turns out to need decomposition, new tests, a
   risky/structural change, or real investigation — or `generalist` reports it's past the express lane —
   **stop and rerun it through the full flow**. Small-by-default, escalate-on-evidence.
-
-`generalist` runs no git but a plain `git mv` and holds the same `engineering-principles` bar as the specialists — the
-express lane is faster, not sloppier.
 
 ## Resolving crew configuration
 
@@ -215,8 +212,7 @@ Only a step that must prompt the user runs in the foreground; otherwise, always 
   may have taken that name, and the send is then refused rather than misdelivered. A worker
   **the user** stopped won't resume on a message — re-dispatch that one. **If `SendMessage` isn't
   in reach at all**, nothing here is a blocker: wait for the worker to return and re-dispatch a
-  fresh, wider step, exactly as below. Never treat an unavailable `SendMessage` as a reason to
-  stop and report.
+  fresh, wider step, exactly as below.
 - **Steer or re-dispatch — decide on budget, lane, and scope.** Steer for a *small, in-lane*
   correction to the step already running (a renamed symbol, a missed edge case, a convention you
   got wrong). Re-dispatch a fresh, wider step instead when the worker is **near its turn budget**
@@ -400,10 +396,11 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   (set while planning, copied into the dispatch — *Anti-drift* 2), `worker:` (the delegated agent, e.g. `crew:backend`, recorded on dispatch), `agent-id:` (the id the dispatch
   returned — record it alongside `worker:`, since it's the only reliable address for steering
   that worker later, and drop it once the step is `done`; the dispatch's `steer-token:` stays in
-  your context and is never written here), in loop mode `attempts:` (failed
-  fix→verify round-trips so far — the retry cap reads it on resume), and once done,
-  `evidence:` — the **commit SHA first**, then for each `acceptance:` line its proof: the test
-  (file and name) or the quoted check. `/crew:review` reports a line with none.
+  your context and is never written here), in loop mode `attempts:` (failed fix→verify round-trips
+  so far — the retry cap reads it on resume), `usage:` (tokens, tool uses and minutes, summed over
+  the step's returns as each reports them; `unknown` once one reports none, never an estimate), and
+  once done, `evidence:` — the **commit SHA first**, then for each `acceptance:` line its proof:
+  the test (file and name) or the quoted check. `/crew:review` reports a line with none.
 
 `status` transitions: `pending` → `in-progress` (dispatched) → `done` (result returned,
 acceptance met, **and** committed), or → `blocked` (failed verification / needs a user
@@ -439,8 +436,9 @@ step's remainder (*A truncated return is not a finished step*) does not consume 
 ## Run summary
 
 At the end of a feature and whenever asked, emit a per-step table from the plan file — **Step ·
-Worker · Outcome · Evidence** (`id` / `worker` / `status` / short `evidence` SHA, SHA blank unless
-`done`) — then a one-line done-vs-blocked tally naming any unfinished step's owner and next action.
+Worker · Outcome · Evidence · Usage** (`id` / `worker` / `status` / short `evidence` SHA, blank
+unless `done` / `usage`) — then a one-line tally: done vs blocked, the usage total (marked partial
+when a step's is `unknown`), and any unfinished step's owner and next action.
 When the run was in loop mode (`loop: on` in the plan header), add the `loop exit:` line in
 the format defined by `loop-engineering` (*Exit observability*).
 Don't restate `/recap`'s commit list.
