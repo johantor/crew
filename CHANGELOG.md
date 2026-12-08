@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `tests-cypress` covers running one-shot and reading the result, the command queue and retry-ability, network stubbing, `cy.session` login, test isolation, component mounting, and the flags that weaken a run (#PR).
+- `tests-cypress` covers running one-shot and reading the result, the command queue and retry-ability, network stubbing, `cy.session` login, test isolation, component mounting, and the flags that weaken a run (#364).
 
 ### Fixed
 
-- The watch guard refuses `cypress open`, the interactive runner that never ends (#PR).
+- The watch guard refuses `cypress open`, the interactive runner that never ends (#364).
 
 ## [12.10.0] - 2026-12-08
 
