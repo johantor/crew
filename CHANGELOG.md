@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A `test-design` skill, preloaded by `unit-tests` and `e2e`: derive cases from the behavior and its acceptance criteria, cover boundaries, invalid input, failing dependencies, access and state and not only the happy path, prove each test can fail, pick the cheapest level, and hand back a case map. `engineering-principles` asks reviews for the same.
+- A `test-design` skill, preloaded by `unit-tests` and `e2e`: derive cases from the behavior and its acceptance criteria, cover boundaries, invalid input, failing dependencies, access and state and not only the happy path, prove each test can fail, pick the cheapest level, and hand back a case map. `engineering-principles` asks reviews for the same (#366).
 
 ## [12.12.0] - 2026-12-08
 
