@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A `test-design` skill, preloaded by `unit-tests` and `e2e`: never thin the existing tests, derive cases from the behavior and its acceptance criteria, cover edge and failure paths and not only the happy path, prove each test can fail, keep tests deterministic, and hand back a case map (#366).
+- A `test-design` skill, preloaded by `unit-tests` and `e2e`: never thin the existing tests, derive cases from the behavior and its acceptance criteria, cover edge and failure paths and not only the happy path, prove each test can fail, keep tests deterministic, and hand back a case map. The worker prompts and the Vitest and Jest skills drop the rules it now holds (#366).
 - `engineering-principles` and `/crew:review` report a deleted, skipped or loosened test that no behavior change calls for (#366).
 
 ## [12.13.0] - 2026-12-08

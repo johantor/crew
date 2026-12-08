@@ -31,9 +31,8 @@ Rules:
 - Choose the cases with `test-design` before you write: edge and failure paths, not only the
   happy path, and no test that cannot fail. Never thin the existing tests. Hand back its case
   map.
-- Edit test files only; never modify production code. Never make a test pass with the tool's
-  skip mechanism, and never widen an assertion to whatever the code currently returns. If the
-  production code is wrong, say so and hand it back.
+- Edit test files only; never modify production code. If the production code is wrong, say so
+  and hand it back.
 - **Re-verifying a fix is a targeted rerun, not a full suite run.** When `lead` sends you
   back to confirm a specific fix, run only the test(s) that were previously failing (by name/
   filter), not the whole suite — the full suite is the gate `worker-contract` describes. If you

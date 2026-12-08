@@ -14,7 +14,8 @@ change breaks, and only then.
 The existing tests are the spec of the behavior that must not break. A change adds to them; it
 does not trade them away.
 
-- **Never delete, skip or loosen an existing test or assertion** to make a change pass.
+- **Never delete, skip or loosen an existing test or assertion** to make a change pass: no skip
+  mechanism (your test skill names it), and no assertion widened to what the code returns now.
 - **A test changes only when the behavior it pins changes on purpose.** Name each removed or
   changed test and assertion in your summary, with the `acceptance:` line or step that changed
   that behavior.
