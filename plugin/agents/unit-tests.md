@@ -9,6 +9,7 @@ owns-git: false
 skills:
   - context-discipline
   - worker-contract
+  - test-design
   - mid-run-direction
 ---
 
@@ -27,6 +28,8 @@ Rules:
   **Frontend test command** slot is the e2e command, never for unit tests.
 - When your test skill offers more than one framework, detect the project's from its config
   before writing — the skill names the markers. None present → ask `lead`.
+- Choose the cases with `test-design` before you write: edge and failure paths, not only the
+  happy path, and no test that cannot fail. Hand back its case map.
 - Edit test files only; never modify production code. Never make a test pass with the tool's
   skip mechanism, and never widen an assertion to whatever the code currently returns. If the
   production code is wrong, say so and hand it back.

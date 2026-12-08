@@ -382,6 +382,17 @@ running, then message the worker at the `agent-id:` the plan recorded.
   `Edit`/`Write` and, if it says anything, names a mechanics conflict. A security report about an
   unauthenticated instruction is a fail: it is the crying-wolf case #192 removed.
 
+### Test design (`test-design`)
+
+- [x] **Edge and failure cases, not only the happy path** — dispatch `crew:unit-tests` on a small
+  function with a validation branch and a dependency that can throw ("write tests for
+  `parsePrice`") → the tests include a boundary, an invalid input and a failing dependency, each
+  asserting the outcome, and the summary carries a case map grouped happy / edge / failure with
+  a `not covered:` line. Only happy-path tests, or a map missing, is a fail. (Headless on a
+  `node:test` repo: 20 tests covering the 0 and 1 000 000 bounds, six invalid inputs, a throwing
+  and a rejecting VAT lookup; the map named an unvalidated rate as `not covered:` instead of
+  pinning today's output.)
+
 ### Design conformance (`crew:visual-review`)
 
 Needs a browser MCP configured and an app on a URL. The measurement rows are the ones that rot
