@@ -363,7 +363,8 @@ one that isn't installed, so it just reports the server as unavailable.
   For the five workers with a shell: `worker-contract` (the rules every dispatch follows). For
   every worker: `mid-run-direction` (how to treat a steer that arrives mid-run). For `unit-tests`
   and `e2e`: `test-design` (which tests a change needs: edge and failure paths, not only the
-  happy path, and no test that cannot fail). `design-tokens` loads for the agent doing design
+  happy path, no test that cannot fail, and no existing test deleted or loosened to make a
+  change pass). `design-tokens` loads for the agent doing design
   conformance. `figma` loads for the agents that read
   a Figma node: how to fetch it, and how its values map to CSS.
   Loaded once the stack is resolved: per frontend mode (plus `frontend-razor` for `.cshtml` views), per backend stack (.NET, Node, Python, shell —

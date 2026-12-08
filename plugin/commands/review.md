@@ -142,7 +142,7 @@ design conformance is lane-scoped like the executable gates in step 2, with the 
 mode overrides: unconditional in `full` mode, and still lane-scoped (off step 1's cheap
 classification) in `quick` mode.
 
-1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, error handling, test coverage, minimal-scope diff.
+1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, error handling, test coverage (and no thinned existing test), minimal-scope diff.
    Then against the project's own rules when it has them, the same files Claude Code Review
    reads. A rule in the root `REVIEW.md` labelled blocking, critical, high or must is a
    `## Blocking` item; any other is a `## Warnings` item. Glob `**/CLAUDE.md` and read each one

@@ -26,5 +26,5 @@ Defaults, not dogma — when a rule conflicts with the repo's established patter
   5. Collapses to a line or two without hurting readability → do that.
   6. Else write the minimum that works. On a tie between equal-size options, take the one that handles the edge cases.
 - **Performance.** Clarity first; measure before optimizing.
-- **Tests.** Test behavior, not implementation; meaningful assertions; no coverage theater. Cover the edge and failure paths the change adds, not only the happy path; a test that no plausible bug would fail is noise.
+- **Tests.** Test behavior, not implementation; meaningful assertions; no coverage theater. Cover the edge and failure paths the change adds, not only the happy path; a test that no plausible bug would fail is noise. A diff that deletes, skips or loosens an existing test without a behavior change that calls for it is a finding.
 - **Before finishing.** Re-read your diff as a reviewer; remove anything unneeded; confirm it follows repo conventions.

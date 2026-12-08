@@ -1,13 +1,29 @@
 ---
 name: test-design
-description: How to choose the tests a change needs, for any stack and test tool — derive cases from the behavior and its acceptance criteria, cover the edge and failure paths and not only the happy path, prove each test can fail, skip tests that prove nothing, pick the cheapest level that proves a case, and hand back a case map. Preloaded by unit-tests and e2e; not for standalone use.
+description: How to choose and shape the tests a change needs, for any stack and test tool — never thin the existing suite (no deleted, skipped or loosened test without a named behavior change), derive cases from the behavior and its acceptance criteria, cover the edge and failure paths and not only the happy path, prove each test can fail, keep tests deterministic and readable, pick the cheapest level that proves a case, and hand back a case map. Preloaded by unit-tests and e2e; not for standalone use.
 ---
 
 # Test design
 
 Your test skill says how to write and run a test in its tool. This skill says which tests to
-write. The goal is not more tests: it is a suite that fails when the change breaks, and only
-then.
+write and what makes them good. The goal is not more tests: it is a suite that fails when the
+change breaks, and only then.
+
+## Never thin the suite
+
+The existing tests are the spec of the behavior that must not break. A change adds to them; it
+does not trade them away.
+
+- **Never delete, skip or loosen an existing test or assertion** to make a change pass.
+- **A test changes only when the behavior it pins changes on purpose.** Name each removed or
+  changed test and assertion in your summary, with the `acceptance:` line or step that changed
+  that behavior.
+- **A moved or renamed test keeps every case and assertion.** Count the cases before and after.
+  Folding tests into fewer, broader ones keeps each old case, as a table row.
+- **An old test that fails after the change is a finding about the code first.** Hand it back
+  to `lead` with the failure; do not edit the test to match.
+- **A snapshot update (`-u`, `--update-snapshots`) is a behavior change.** Read the diff of the
+  snapshot and name it the same way.
 
 ## Plan the cases before you write
 
@@ -27,33 +43,59 @@ then.
     does not crash.
   - Access: anonymous, the wrong role, another user's data.
   - State: the empty state, loading, an item that already exists, a double submit, a retry.
+  - Repeats and races, when the change touches them: the same request twice (idempotency), two
+    writers at once.
   - Locale and format, when the code formats dates, numbers, currency or text in more than one
     language.
 - **A bug fix starts with a test that fails without the fix.** Run it against the broken code
-  (or say how you know it fails), then make it pass.
+  (or say how you know it fails), then make it pass. Name it after the bug or the ticket.
+- **Untested code you must refactor gets a characterization test first:** pin what it does
+  today, refactor, and keep the test green.
+- **A wide input space gets a table** (or a property-based test where the project has the
+  library), not one hand-picked value.
 
 ## Every test must be able to fail
 
 - **Name the bug it catches.** For each test, ask which plausible mistake in the code makes it
-  fail. If none does, delete it.
+  fail: flip a condition, drop a branch, swap `<` and `<=`. If no test fails, a case is missing;
+  if a test fails for none of them, delete it.
 - **Assert the outcome:** the returned value, the rendered text, the saved row, the request sent.
   A mock that was called is an outcome only when the call is the behavior (an email, an
   analytics event): assert its arguments too.
 - **No weak assertions.** `toBeTruthy()` on an object, `not.toThrow()` alone, a status-only check
   on a body that matters, or a whole-tree snapshot as the only assertion all pass on wrong code.
-- **Do not test what you do not own:** the framework, a library, a getter, a constant, a type
-  the compiler checks. Do not test private helpers directly; test them through the unit that
-  uses them.
+- **Test through the public surface:** the exported function, the component's props and events,
+  the HTTP endpoint. Not the framework, a library, a getter, a constant, a type the compiler
+  checks, or a private helper.
 - **Mock only the edges you do not control:** the network, the clock, randomness, the file
-  system, a third-party SDK. Never mock the unit under test or its own internals. Fake the clock
-  and seed randomness, so a run is the same every time.
-- **One behavior per test, and a name that says it:** `rejects an expired token`, not
-  `test 3` or `works`. Use a parametrized table for a boundary list.
+  system, a third-party SDK. Never mock the unit under test or its own internals. Shape every
+  stub like a real response of that API, so the test breaks when the contract does.
+- **Coverage is a signal, not the goal.** A changed branch with no test is the gap to look for;
+  a line executed without an assertion on its result proves nothing.
+
+## Keep tests deterministic and readable
+
+- **Arrange, act, assert,** in that order, with one reason to fail per test and a name that says
+  it: `rejects an expired token`, not `test 3` or `works`.
+- **Build test data with a small factory or builder** that sets defaults. Show in the test only
+  the fields that matter to its case.
+- **No real time and no sleeps.** Fake the clock, and wait on a condition, never a fixed delay.
+  Seed random data.
+- **Tests are independent:** any order, any subset, in parallel. Each test sets up and cleans up
+  its own state.
+- **A flaky test is a bug.** Report it with the failure; never retry it to green or mark it
+  skipped.
+- **Keep unit tests fast:** no network, no real database, no browser. Those belong one level up.
 
 ## Pick the cheapest level that proves the case
 
 - Logic and its branch matrix → a unit test.
 - A component's states and interaction (props, events, empty, loading, error) → a component test.
+  Query it as the user does (role and accessible name; your tool skill has the API).
+- Data access, a query or a transaction → an integration test against a real database, when the
+  repo has the pattern (a container or a test database): a mocked database proves nothing about
+  SQL. An API endpoint → assert the status code and the error body for each failure, not only
+  the 200.
 - A user journey across pages, the backend or a real browser → e2e: one happy path per flow, plus
   each failure the user sees there (the validation message, the server-error message, the empty
   state). Do not repeat a unit test's branch matrix in e2e.
@@ -63,4 +105,5 @@ then.
 Add a short case map to your summary. Group the tests as happy, edge and failure, and name the
 `acceptance:` line or branch each one covers. Add `not covered:` for each case you did not
 write and why (it needs e2e, it needs a service the run has no access to, the behavior is out
-of scope). The map is the proof that each `acceptance:` line has a test.
+of scope). Add `changed tests:` for each existing test you removed or changed, with the reason,
+or `changed tests: none`. The map is the proof that each `acceptance:` line has a test.

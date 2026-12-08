@@ -19,7 +19,8 @@ Rules:
 - Use the frontend e2e tool `lead` provides in the delegation (it resolves it) and load
   the matching e2e skill via the Skill tool — e.g. `tests-cypress`, `tests-playwright`.
 - Choose the cases with `test-design` before you write: each flow's happy path plus the
-  failures a user sees there, not the unit tests' branch matrix. Hand back its case map.
+  failures a user sees there, not the unit tests' branch matrix. Never thin the existing specs.
+  Hand back its case map.
 - Edit test files only; never modify production code. Never make a spec pass with the tool's
   skip mechanism, and never widen an assertion to whatever the page currently renders. If the
   app is wrong, say so and hand it back.
