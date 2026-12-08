@@ -107,7 +107,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     web tools.
   - Workers: `backend` (the stack's core: in a CLI or script pack, the commands and I/O),
     `frontend` (client-facing layer), `unit-tests`, `e2e`, `visual-review` (no Bash; measures
-    computed styles through the browser MCP), `generalist` (express path), `incident-triage`
+    computed styles through the browser MCP; `Skill` to load `figma`), `generalist` (express path), `incident-triage`
     (post-merge; no Write/Edit/Bash, history via the git-host MCP), `debt-scout` (no
     Write/Edit/Bash — `Grep`/`Glob` only, so `/crew:audit` hands it `diff` and `outdated`
     results as data). Before the plan, read-only: `analyst` (requirements, acceptance criteria,
@@ -171,7 +171,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `mid-run-direction` (every worker, not `lead`) and `design-tokens` (`visual-review`,
     `designer`). `seo`, `accessibility` and `web-performance` are preloaded by `web-review`
     (`copywriter` takes the first two) and loaded on demand by `frontend`, `backend` and
-    `designer`.
+    `designer`. `figma` (link parsing, node fetching, Figma-to-CSS mapping) is loaded on demand
+    by `visual-review`, `designer` and `frontend` when a delegation names a Figma node.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules
