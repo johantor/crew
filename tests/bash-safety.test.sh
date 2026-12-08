@@ -130,7 +130,9 @@ for cmd in 'npx playwright test --ui' 'npx playwright show-report' 'npx playwrig
   assert_block "test runner interactive: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)" "never terminate"
 done
 for cmd in 'npx playwright test --reporter=line' 'npx playwright test --list' 'npx vitest run' \
-           'npx jest --watchAll=false' 'npx jest --listTests'; do
+           'npx jest --watchAll=false' 'npx jest --listTests' \
+           'npx jest --testNamePattern=--ui' 'npx jest --testNamePattern=--watchAll' \
+           'npx playwright help codegen'; do
   assert_allow "test runner one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"

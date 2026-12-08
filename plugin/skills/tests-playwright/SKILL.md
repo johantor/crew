@@ -13,7 +13,8 @@ apart from backend tests a bare root `tests/` can also hold. Read the installed 
 ## Running
 
 - **One-shot only:** `npx playwright test`, or the project's script. `--ui`, `codegen`,
-  `show-report` and `show-trace` are interactive and never end; the guard refuses them.
+  `show-report` and `show-trace` are interactive and never end; the guard refuses them, with
+  `--help` too: read a command's options with `npx playwright help <command>`.
   `--debug` (and `PWDEBUG=1`) opens the Inspector and waits on it: never pass it.
 - **The HTML reporter can hang a run.** With `reporter: 'html'`, a failed run outside CI serves
   the report and waits for Ctrl+C. Recent versions skip that in a coding-agent session, older

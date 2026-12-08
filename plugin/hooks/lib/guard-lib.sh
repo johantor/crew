@@ -188,7 +188,7 @@ _g_watch_any='(watch|watchexec|entr|fswatch|nodemon)([[:space:]]|$)'
 # The bare `--ui` and `--watchAll` flags (Playwright, Vitest, Jest) sit with `--watch` below.
 _g_watch_test='playwright[[:space:]]+(show-report|show-trace|codegen)([[:space:]]|$)'
 _g_watch="${_g_watch_web}|${_g_watch_py}|${_g_watch_gors}|${_g_watch_jvm}|${_g_watch_any}|${_g_watch_test}"
-GUARD_RE_WATCH="${_g_cmdpos}${_g_pfx}"'((npx|bunx|(uv|poetry|pdm|pipenv)([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+run([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*|([^[:space:]]*/)?python[0-9.]*[[:space:]]+-m|([^[:space:]]*/)?python[0-9.]*)[[:space:]]+)*(([^[:space:]]*/)?('"${_g_watch}"'))|--(watch|watchAll|ui)([[:space:]]|$)'
+GUARD_RE_WATCH="${_g_cmdpos}${_g_pfx}"'((npx|bunx|(uv|poetry|pdm|pipenv)([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+run([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*|([^[:space:]]*/)?python[0-9.]*[[:space:]]+-m|([^[:space:]]*/)?python[0-9.]*)[[:space:]]+)*(([^[:space:]]*/)?('"${_g_watch}"'))|(^|[[:space:]])--(watch|watchAll|ui)([[:space:]]|$)'
 
 # Raw/streaming reads: a `cat` of a whole file, a pager, a `tail -f`. Such a read
 # reaches no PreToolUse(Read) hook, so read-guard's size bound never applies.
