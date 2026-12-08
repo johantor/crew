@@ -20,6 +20,8 @@ defect.
 - A way to bypass repeated blocks (2.4.1): landmarks (`<main>`, `<header>`, `<nav>`,
   `<footer>`, each `<nav>` labelled when there are several), headings, or a skip link.
 - Headings and lists in the markup match the visual structure (1.3.1).
+- Help that repeats across pages (contact details, a contact form, a chat, a help link) sits
+  in the same order relative to the other content on each page (3.2.6, A, new in 2.2).
 - Recommended, not required by WCAG (report as a Warning): a skip link, one `h1` per page, and
   no skipped heading level.
 - `<html lang>` is set, and a passage in another language has its own `lang`.
@@ -35,7 +37,9 @@ defect.
 ## Keyboard and focus
 
 - Everything works with the keyboard alone, in a logical order, with no trap.
-- Focus is always visible (2.4.7) and not hidden behind a sticky header (2.4.11, new in 2.2).
+- Focus is always visible (2.4.7). A focused element is not entirely hidden by author content
+  such as a sticky header or a cookie banner (2.4.11, AA, new in 2.2). Fully visible is 2.4.12,
+  AAA: report a partial overlap as a Warning at most.
 - A dialog moves focus in, keeps it in, closes on Escape and returns focus to its trigger. A
   menu or disclosure sets `aria-expanded`.
 - Never remove an outline without a visible replacement.
@@ -46,9 +50,12 @@ defect.
   3:1 (1.4.3, 1.4.11).
 - Never convey meaning by color alone (1.4.1).
 - Reflow at 320 CSS px without horizontal scrolling (1.4.10); text resizes to 200% (1.4.4).
-- Target size at least 24×24 CSS px, or enough spacing (2.5.8, new in 2.2). Exempt: a link
-  inline in text, a browser-default control, a target with an equivalent that passes, and a
-  size that is essential.
+- Target size at least 24×24 CSS px, or enough spacing (2.5.8, AA, new in 2.2). Exempt: a
+  link inline in text, a browser-default control, a target with an equivalent that passes, and
+  a size that is essential.
+- Anything done by dragging (a slider, a sortable list, a map pan) also works with single
+  clicks or taps, such as arrow buttons or a move menu, unless dragging is essential (2.5.7,
+  AA, new in 2.2).
 - Respect `prefers-reduced-motion`; nothing flashes more than 3 times a second; auto-playing
   motion longer than 5 seconds can be paused.
 
@@ -58,8 +65,12 @@ defect.
 - Use `autocomplete` tokens for personal data (1.3.5).
 - An error names the field and says how to fix it, in text, linked to the field with
   `aria-describedby`; move focus to the first error or an error summary on submit.
-- Never ask for the same information twice in one process (3.3.7), and a login offers an
-  option without a cognitive test such as solving a puzzle (3.3.8). Both are new in 2.2.
+- Never ask for the same information twice in one process: fill it in or offer it to select
+  (3.3.7, A, new in 2.2).
+- A login offers an option without a cognitive test such as recalling a password or solving a
+  puzzle (3.3.8, AA, new in 2.2). Do not block paste in a password or code field, and give
+  the fields `autocomplete` tokens (`username`, `current-password`, `one-time-code`) so a
+  password manager can fill them.
 - A status message (added to cart, results updated) is announced with a live region
   (4.1.3).
 
