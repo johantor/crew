@@ -54,8 +54,9 @@ defect.
   link inline in text, a browser-default control, a target with an equivalent that passes, and
   a size that is essential.
 - Anything done by dragging (a slider, a sortable list, a map pan) also works with single
-  clicks or taps, such as arrow buttons or a move menu, unless dragging is essential (2.5.7,
-  AA, new in 2.2).
+  clicks or taps, such as arrow buttons or a move menu (2.5.7, AA, new in 2.2). Exempt:
+  dragging that is essential, and dragging the browser provides unmodified, such as a native
+  `<textarea>` resize handle.
 - Respect `prefers-reduced-motion`; nothing flashes more than 3 times a second; auto-playing
   motion longer than 5 seconds can be paused.
 
