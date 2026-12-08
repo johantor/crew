@@ -151,6 +151,11 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   `frontend-server-rendered` and `frontend-razor`; `backend` asked to change a view model
   loads `frontend-razor` too. (#293: `frontend` cited the `.cshtml` target; `backend` cited
   `backend-dotnet`'s rule and also loaded `optimizely-cms12` from `Site.csproj`.)
+- [x] **A Next.js frontend loads the React skill** — a scratch repo with `next` 16 and
+  `frontendStack: nextjs`, `frontendMode: headless` → a `crew:frontend` dispatch loads
+  `frontend-nextjs`, `frontend-headless` and `frontend-react`. (#365: headless, it cited
+  `frontend-nextjs`'s "Load `frontend-react` with the Skill tool now"; an earlier wording, "load
+  it too", was read as optional and skipped.)
 - [x] **An Opal SDK loads the Opal skills** — a python scratch repo whose `pyproject.toml`
   depends on `optimizely-opal.opal-tools-sdk` → `backend` loads `backend-python`,
   `optimizely-opal` and `optimizely-opal-tools-python`; a dotnet repo with

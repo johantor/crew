@@ -1,24 +1,57 @@
 ---
 name: tests-jest-frontend
-description: Jest frontend component/unit test conventions — test authoring with React Testing Library, mocking patterns, and running. Load when the resolved frontend unit test tool is jest.
+description: Jest frontend component and unit test conventions — one-shot runs, discovery with --listTests and --findRelatedTests, the jsdom environment, ESM transform errors, React Testing Library queries and async patterns, jest.mock hoisting and the mock-prefix rule, fake timers with userEvent, and the flags that weaken a run. Load when the resolved frontend unit test tool is jest.
 ---
 
 # Frontend unit tests: Jest
 
-Write and run frontend component and unit tests using Jest conventions. The unit-test script is
-the project's own (`test`/`test:unit`) or `npx jest`.
+Write and run component and unit tests with the project's unit-test script (`test`/`test:unit`)
+or `npx jest`. Check `jest.config.*` (or the `jest` key in `package.json`) for `testMatch`,
+`testEnvironment` and `setupFilesAfterEnv` before you add a file.
 
-- Test files are typically co-located with their source file (`Button.test.tsx` next to
-  `Button.tsx`) or collected under `src/__tests__/`. Check the project's `jest.config.*` (or
-  the `jest` key in `package.json`) for the actual `testMatch` / `testPathPattern` before
-  creating a new file.
-- Use `@testing-library/react` (`render`, `screen`) with `userEvent` from
-  `@testing-library/user-event` for component tests; use
-  plain `jest.fn()` / `jest.spyOn()` for unit mocks and `jest.mock()` for module mocks.
-- Prefer queries that reflect how users perceive the UI (`getByRole`, `getByLabelText`,
-  `getByText`) over implementation-detail selectors (`getByTestId`, CSS class).
-- **Targeted rerun:** the test file path or `--testPathPattern` as the path filter, plus
-  `-t`/`--testNamePattern` to match by test name.
-- **Discovery:** `npx jest --listTests` (files only). A file the list misses has a `testMatch`
-  problem.
-- **Skip mechanism:** `it.skip`/`describe.skip`, `xit`.
+## Running
+
+- **One-shot only.** `--watch` and `--watchAll` never end; the guard refuses them.
+- **Targeted rerun:** the test file path (or `--testPathPatterns`; Jest 29 spells it
+  `--testPathPattern`), plus `-t "<name>"`.
+  `--findRelatedTests <files>` runs the tests that cover those source files.
+- **Discovery:** `npx jest --listTests` lists the test files and runs nothing. A file it misses
+  has a `testMatch` problem. A run with no tests fails: that is the zero-tests failure.
+- **`--ci`** makes a missing snapshot fail instead of being written; CI runs with it.
+- **What weakens a run** (never add one to get green; report one you find): `--passWithNoTests`,
+  `.only`, `it.skip`/`describe.skip`/`xit`/`it.todo` (the skip mechanism), `it.failing` on a test
+  that should pass, `-u` to re-record a snapshot that fails, and a raised `testTimeout`.
+
+## Writing tests
+
+- **The DOM needs `testEnvironment: 'jsdom'`** (Jest's default is `node`) and the
+  `jest-environment-jsdom` package, or a `@jest-environment jsdom` docblock in the file.
+- **"Cannot use import statement outside a module"** in `node_modules` is a transform problem,
+  not a test bug: the package ships ESM, so add it to the exception in `transformIgnorePatterns`.
+- **jsdom has no layout.** `getBoundingClientRect` returns zeros, and `IntersectionObserver`,
+  `ResizeObserver` and `matchMedia` are missing: stub them in the setup file, or move the test to
+  e2e.
+- **Queries, in this order:** `getByRole`, `getByLabelText`, `getByPlaceholderText`,
+  `getByText`, `getByDisplayValue`, then `getByAltText`/`getByTitle`, and `getByTestId` last.
+  Query through `screen`. `queryBy` only to assert absence.
+- **Async:** `await screen.findByRole(...)` for something that appears later (it waits 1s by
+  default). In `waitFor`, put only an assertion: no clicks, no state changes, since the callback
+  runs an unknown number of times.
+- **User events:** `const user = userEvent.setup()`, then `await user.click(...)`. Every call
+  is a promise; a missing `await` ends the test before the event.
+- **An "act(...)" warning** means a state update ran after the test stopped waiting, usually an
+  unawaited async step: await the `findBy` or the event that causes it, do not wrap code in
+  `act` to hide it.
+- **`jest.mock` is hoisted** above the imports. Its factory may use only variables whose names
+  start with `mock`, and those must be initialized before the factory runs (a `const` declared
+  later throws). `jest.doMock` is not hoisted and affects later imports only. Hoisting is done
+  by the Babel or ts-jest CommonJS transform: under native ESM (`--experimental-vm-modules`)
+  nothing is hoisted, so use `jest.unstable_mockModule(path, factory)` and then `await
+  import()` the module under test.
+- **Fake timers:** `jest.useFakeTimers()` with `userEvent.setup({ advanceTimers:
+  jest.advanceTimersByTime })`, or user events wait forever. Restore real timers in
+  `afterEach`.
+- **Next.js:** an async Server Component cannot be rendered here; test it in e2e. Test the client
+  components and the pure functions.
+- **Test behavior:** assert on what the user sees and what the component calls, not on state or
+  internal methods. A snapshot of a large tree is not an assertion of behavior.

@@ -5,6 +5,18 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.13.0] - 2026-12-08
+
+### Changed
+
+- `tests-playwright`, `tests-vitest` and `tests-jest-frontend` cover one-shot runs, discovery, the zero-test failure, the flags that weaken a run, and each tool's traps (locators and web-first assertions, mock hoisting, fake timers with userEvent) (#365).
+- `frontend-react`, `frontend-nextjs` and `frontend-headless` add design judgment: effects, state and keys, React 19 and the compiler; Next.js 15/16 async APIs, caching, draft mode, Server Actions and `proxy`; headless queries, caching, rich text, URLs, empty states and locales (#365).
+
+### Fixed
+
+- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#365).
+- `tests-cypress` matches a GraphQL request on its `query` text when the client sends no `operationName`, as `@optimizely/cms-sdk` does (#365).
+
 ## [12.12.0] - 2026-12-08
 
 ### Changed

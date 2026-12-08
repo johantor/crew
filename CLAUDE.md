@@ -176,7 +176,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules
-    there instead of repeating them. Backends `backend-dotnet`
+    there instead of repeating them. `frontend-nextjs` names `frontend-react` for the React
+    rules, so a Next.js worker loads both. Backends `backend-dotnet`
     (+ the `optimizely-<product>` skills), `-node`, `-python` (Opal tools), `-shell`, each paired
     with a `tests-*` skill. Any other language is `backendStack: other`, best effort: no crew
     skill, the project's own via `backendSkill`. `frontendStack: other` (Vue, Svelte, …) is the

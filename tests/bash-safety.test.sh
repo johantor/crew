@@ -118,10 +118,23 @@ done
 # A watch command named inside quotes is data, not a command.
 for cmd in 'echo "Prefer cypress run; cypress open is interactive"' \
            "grep -En 'cypress run|cypress open --e2e' README.md" \
-           'echo "use the build; npm run dev hangs"'; do
+           'echo "use the build; npm run dev hangs"' \
+           "printf '%s\n' 'Do not use --ui mode'" 'echo "never pass --watchAll in CI"' \
+           "printf '%s\n' 'Example ; npx playwright show-report report'"; do
   assert_allow "quoted watch text: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
 assert_block "bare --watch flag" "$HOOK" "$(payload_bash 'jest --watch' crew:backend)" "never terminate"
+# Test runners' interactive modes never end; their one-shot runs and disable spellings pass.
+for cmd in 'npx playwright test --ui' 'npx playwright show-report' 'npx playwright show-trace t.zip' \
+           'npx playwright codegen http://localhost:3000' 'npx vitest --ui' 'npx jest --watchAll'; do
+  assert_block "test runner interactive: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)" "never terminate"
+done
+for cmd in 'npx playwright test --reporter=line' 'npx playwright test --list' 'npx vitest run' \
+           'npx jest --watchAll=false' 'npx jest --listTests' \
+           'npx jest --testNamePattern=--ui' 'npx jest --testNamePattern=--watchAll' \
+           'npx playwright help codegen'; do
+  assert_allow "test runner one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
+done
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"
 assert_allow "--watch=false (disable spelling)" "$HOOK" "$(payload_bash 'jest --watch=false' crew:backend)"
 
