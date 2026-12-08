@@ -12,6 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `test-design` skill, preloaded by `unit-tests` and `e2e`: never thin the existing tests, derive cases from the behavior and its acceptance criteria, cover edge and failure paths and not only the happy path, prove each test can fail, keep tests deterministic, and hand back a case map (#366).
 - `engineering-principles` and `/crew:review` report a deleted, skipped or loosened test that no behavior change calls for (#366).
 
+## [12.13.0] - 2026-12-08
+
+### Changed
+
+- `tests-playwright`, `tests-vitest` and `tests-jest-frontend` cover one-shot runs, discovery, the zero-test failure, the flags that weaken a run, and each tool's traps (locators and web-first assertions, mock hoisting, fake timers with userEvent) (#365).
+- `frontend-react`, `frontend-nextjs` and `frontend-headless` add design judgment: effects, state and keys, React 19 and the compiler; Next.js 15/16 async APIs, caching, draft mode, Server Actions and `proxy`; headless queries, caching, rich text, URLs, empty states and locales (#365).
+
+### Fixed
+
+- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#365).
+- `tests-cypress` matches a GraphQL request on its `query` text when the client sends no `operationName`, as `@optimizely/cms-sdk` does (#365).
+
 ## [12.12.0] - 2026-12-08
 
 ### Changed

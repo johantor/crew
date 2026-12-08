@@ -57,7 +57,8 @@ visible and enabled), `Cypress.on('uncaught:exception', () => false)` (hides app
 - **GraphQL**: every query hits one URL, so match the app's real endpoint by `pathname` (query
   parameters such as an auth key then do not matter) and alias in the handler. Optimizely Graph
   is `/content/v2`: `cy.intercept({ method: 'POST', pathname: '/content/v2' }, (req) => { if
-  (req.body.operationName === 'GetPage') req.alias = 'getPage' })`.
+  (req.body.query.includes('GetPage')) req.alias = 'getPage' })`. Match `req.body.operationName`
+  only when the client sends one: `@optimizely/cms-sdk` sends just `query` and `variables`.
 - **Stub with real shapes.** A stubbed response (`{ fixture: 'page.json' }`) shapes like the real
   API, copied from a real response, not invented. Keep at least one spec per flow against the
   real backend, or the contract goes untested.
