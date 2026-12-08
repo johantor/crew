@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Each plan step records `usage:`, the tokens, tool uses and minutes its workers' returns report, and `lead`'s run summary adds a Usage column and a total (#PR).
+- Each plan step records `usage:`, the tokens, tool uses and minutes its workers' returns report, and `lead`'s run summary adds a Usage column and a total (#362).
 
 ## [12.9.0] - 2026-12-01
 

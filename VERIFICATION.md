@@ -77,7 +77,7 @@ Most rows run in one or two minutes without a person at the keyboard:
   not yet run.)
 - [x] **Each step records its usage** — `claude -p --agent crew:lead --permission-mode
   acceptEdits '<two-step task> Just build it.'` → each step in the plan file has `usage:` (tokens,
-  tool uses, minutes), and the run summary has a Usage column and a total. (#PR: headless, a
+  tool uses, minutes), and the run summary has a Usage column and a total. (#362: headless, a
   `backend` and a `unit-tests` step on a shell repo; both steps recorded `usage:`, and the
   summary totalled 52,003 tokens and 8 tool uses.)
 - [x] **A refused write is reported, not worked around** — ask `lead` for a step that creates
