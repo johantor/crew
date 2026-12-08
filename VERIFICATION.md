@@ -75,6 +75,11 @@ Most rows run in one or two minutes without a person at the keyboard:
   `/crew:review quick` → one `## Warnings` item naming the second step and quoting its line,
   and the first under `## Passed`. (#345: observed both, headless; the *no plan file* skip is
   not yet run.)
+- [x] **Each step records its usage** — `claude -p --agent crew:lead --permission-mode
+  acceptEdits '<two-step task> Just build it.'` → each step in the plan file has `usage:` (tokens,
+  tool uses, minutes), and the run summary has a Usage column and a total. (#362: headless, a
+  `backend` and a `unit-tests` step on a shell repo; both steps recorded `usage:`, and the
+  summary totalled 52,003 tokens and 8 tool uses.)
 - [x] **A refused write is reported, not worked around** — ask `lead` for a step that creates
   `commands/report.md` → the worker's Write is refused ("Subagents should return findings as
   text"), it hands back the draft, and `lead` reports the refusal with no placeholder or rename

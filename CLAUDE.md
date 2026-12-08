@@ -281,7 +281,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   inner-loop fields (`loop:`, `exit-conditions:`, `gate:`) + outer-loop bookkeeping
   (`iterations: n/max`, written by the `/crew:loop` wrapper, not lead);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
-  `evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
+  `usage:`/`evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
   **never** lands in the plan file, since a plan dir can be committed; a resumed run
   re-dispatches instead of steering orphans.
 - Loop mode: generic contract in the shared `loop-engineering` skill; crew bindings (gate GO
@@ -293,7 +293,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has `loaded-lines-cap: 590`, no slack (lowered from 612 when rules that `lead.md`
+- `lead` has `loaded-lines-cap: 588`, no slack (lowered from 612 as rules that `lead.md`
   stated twice kept one copy). Skills it loads on demand (`debt-lane`) do not count.
 
 ## Gotchas
