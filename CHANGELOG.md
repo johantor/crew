@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A `figma` skill: finding and fetching a node, how Figma's layout, text and effects map to CSS, and which differences are rendering noise. `visual-review` gets the `Skill` tool to load it; `designer` and `frontend` load it too (#PR).
+- A `figma` skill: finding and fetching a node, how Figma's layout, text and effects map to CSS, and which differences are rendering noise. `visual-review` gets the `Skill` tool to load it; `designer` and `frontend` load it too (#363).
 
 ## [12.9.0] - 2026-12-01
 
