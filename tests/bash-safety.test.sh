@@ -115,6 +115,12 @@ done
 for cmd in 'npx cypress run' 'npx cypress run --component --spec src/Button.cy.tsx' 'cypress verify'; do
   assert_allow "cypress one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
+# A watch command named inside quotes is data, not a command.
+for cmd in 'echo "Prefer cypress run; cypress open is interactive"' \
+           "grep -En 'cypress run|cypress open --e2e' README.md" \
+           'echo "use the build; npm run dev hangs"'; do
+  assert_allow "quoted watch text: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
+done
 assert_block "bare --watch flag" "$HOOK" "$(payload_bash 'jest --watch' crew:backend)" "never terminate"
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"
 assert_allow "--watch=false (disable spelling)" "$HOOK" "$(payload_bash 'jest --watch=false' crew:backend)"

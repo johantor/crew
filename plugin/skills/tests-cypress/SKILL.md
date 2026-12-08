@@ -54,9 +54,10 @@ visible and enabled), `Cypress.on('uncaught:exception', () => false)` (hides app
 - **Register `cy.intercept` before the request goes out**: before the `cy.visit` for a page-load
   request, before the click for a submit. Assert on the request and the response, not only on the
   UI: `cy.wait('@save').its('request.body').should('deep.include', { title: 'New' })`.
-- **GraphQL** (Optimizely Graph, any single endpoint): every query hits one URL, so alias in the
-  handler: `cy.intercept('POST', '**/graphql', (req) => { if (req.body.operationName ===
-  'GetPage') req.alias = 'getPage' })`.
+- **GraphQL**: every query hits one URL, so match the app's real endpoint by `pathname` (query
+  parameters such as an auth key then do not matter) and alias in the handler. Optimizely Graph
+  is `/content/v2`: `cy.intercept({ method: 'POST', pathname: '/content/v2' }, (req) => { if
+  (req.body.operationName === 'GetPage') req.alias = 'getPage' })`.
 - **Stub with real shapes.** A stubbed response (`{ fixture: 'page.json' }`) shapes like the real
   API, copied from a real response, not invented. Keep at least one spec per flow against the
   real backend, or the contract goes untested.
