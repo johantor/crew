@@ -168,8 +168,10 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `unit-tests`, `e2e`, `generalist` — so each prompt states only what is specific to its role, and each
     stack skill only what is specific to its tool: watch commands, weakening flags, the lock
     signature, filter and discovery syntax, the skip mechanism),
-    `mid-run-direction` (every worker, not `lead`) and `design-tokens` (`visual-review`,
-    `designer`). `seo`, `accessibility` and `web-performance` are preloaded by `web-review`
+    `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`: never
+    thin the existing tests, which cases to write, edge and failure paths, a case map with
+    `changed tests:` in the summary) and `design-tokens`
+    (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance` are preloaded by `web-review`
     (`copywriter` takes the first two) and loaded on demand by `frontend`, `backend` and
     `designer`. `figma` (link parsing, node fetching, Figma-to-CSS mapping) is loaded on demand
     by `visual-review`, `designer` and `frontend` when a delegation names a Figma node.

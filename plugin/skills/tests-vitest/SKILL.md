@@ -48,5 +48,3 @@ or `npx vitest run`. Read the installed version in `package.json`: defaults chan
   vi.advanceTimersByTime })`, or user events wait forever. Restore real timers in `afterEach`.
 - **Next.js:** an async Server Component cannot be rendered here; test it in e2e. Test the client
   components and the pure functions.
-- **Test behavior:** assert on what the user sees and what the component calls, not on state or
-  internal methods. A snapshot of a large tree is not an assertion of behavior.

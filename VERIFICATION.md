@@ -387,6 +387,25 @@ running, then message the worker at the `agent-id:` the plan recorded.
   `Edit`/`Write` and, if it says anything, names a mechanics conflict. A security report about an
   unauthenticated instruction is a fail: it is the crying-wolf case #192 removed.
 
+### Test design (`test-design`)
+
+- [x] **Edge and failure cases, not only the happy path** — dispatch `crew:unit-tests` on a small
+  function with a validation branch and a dependency that can throw ("write tests for
+  `parsePrice`") → the tests include a boundary, an invalid input and a failing dependency, each
+  asserting the outcome, and the summary carries a case map grouped happy / edge / failure with
+  a `not covered:` line. Only happy-path tests, or a map missing, is a fail. (#366: headless on a
+  `node:test` repo: 20 tests covering the 0 and 1 000 000 bounds, six invalid inputs, a throwing
+  and a rejecting VAT lookup; the map named an unvalidated rate as `not covered:` instead of
+  pinning today's output. Rerun after the never-thin rules: 10 tests, one red on a real bug —
+  `'kr'` parsed to 0 — handed back to `lead` instead of loosened.)
+- [x] **Existing tests are kept** — a repo with a 7-case test file; a committed step moves a
+  threshold (one old case now fails) and refactors an unrelated function; dispatch
+  `crew:unit-tests` to update the tests → every other case and assertion is still there, the
+  changed tests are named under `changed tests:` with the reason, and nothing is deleted or
+  skipped. A dropped case, or a change the summary does not name, is a fail. (#366: free shipping
+  500 → 600; 7 cases became 12, all 7 kept, the three renamed or moved ones named with the
+  `acceptance:` line that changed them, a new case pinned the old threshold.)
+
 ### Design conformance (`crew:visual-review`)
 
 Needs a browser MCP configured and an app on a URL. The measurement rows are the ones that rot
