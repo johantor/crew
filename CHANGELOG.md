@@ -9,12 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `tests-playwright`, `tests-vitest` and `tests-jest-frontend` cover one-shot runs, discovery, the zero-test failure, the flags that weaken a run, and each tool's traps (locators and web-first assertions, mock hoisting, fake timers with userEvent) (#PR).
-- `frontend-react`, `frontend-nextjs` and `frontend-headless` add design judgment: effects, state and keys, React 19 and the compiler; Next.js 15/16 async APIs, caching, draft mode, Server Actions and `proxy`; headless queries, caching, rich text, URLs, empty states and locales (#PR).
+- `tests-playwright`, `tests-vitest` and `tests-jest-frontend` cover one-shot runs, discovery, the zero-test failure, the flags that weaken a run, and each tool's traps (locators and web-first assertions, mock hoisting, fake timers with userEvent) (#365).
+- `frontend-react`, `frontend-nextjs` and `frontend-headless` add design judgment: effects, state and keys, React 19 and the compiler; Next.js 15/16 async APIs, caching, draft mode, Server Actions and `proxy`; headless queries, caching, rich text, URLs, empty states and locales (#365).
 
 ### Fixed
 
-- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#PR).
+- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#365).
 
 ## [12.11.0] - 2026-12-08
 
