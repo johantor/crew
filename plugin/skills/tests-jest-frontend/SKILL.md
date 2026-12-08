@@ -12,7 +12,8 @@ or `npx jest`. Check `jest.config.*` (or the `jest` key in `package.json`) for `
 ## Running
 
 - **One-shot only.** `--watch` and `--watchAll` never end; the guard refuses them.
-- **Targeted rerun:** the test file path (or `--testPathPattern`), plus `-t "<name>"`.
+- **Targeted rerun:** the test file path (or `--testPathPatterns`; Jest 29 spells it
+  `--testPathPattern`), plus `-t "<name>"`.
   `--findRelatedTests <files>` runs the tests that cover those source files.
 - **Discovery:** `npx jest --listTests` lists the test files and runs nothing. A file it misses
   has a `testMatch` problem. A run with no tests fails: that is the zero-tests failure.
@@ -43,7 +44,10 @@ or `npx jest`. Check `jest.config.*` (or the `jest` key in `package.json`) for `
   `act` to hide it.
 - **`jest.mock` is hoisted** above the imports. Its factory may use only variables whose names
   start with `mock`, and those must be initialized before the factory runs (a `const` declared
-  later throws). `jest.doMock` is not hoisted and affects later imports only.
+  later throws). `jest.doMock` is not hoisted and affects later imports only. Hoisting is done
+  by the Babel or ts-jest CommonJS transform: under native ESM (`--experimental-vm-modules`)
+  nothing is hoisted, so use `jest.unstable_mockModule(path, factory)` and then `await
+  import()` the module under test.
 - **Fake timers:** `jest.useFakeTimers()` with `userEvent.setup({ advanceTimers:
   jest.advanceTimersByTime })`, or user events wait forever. Restore real timers in
   `afterEach`.

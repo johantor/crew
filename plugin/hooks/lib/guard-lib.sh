@@ -256,7 +256,9 @@ guard_block_token_mint() {
 }
 
 guard_block_watch_commands() {
-  if [[ $guard_cmd =~ $GUARD_RE_WATCH ]]; then
+  # Quoted text is data here (a message, a grep pattern), never a command (AGENTS.md, floors).
+  guard_mask_quotes "$guard_cmd"
+  if [[ $guard_masked =~ $GUARD_RE_WATCH ]]; then
     echo "Blocked: watch/dev/serve commands never terminate. Use the project's one-shot build/test command instead." >&2
     exit 2
   fi

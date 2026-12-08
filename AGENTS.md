@@ -413,6 +413,9 @@ not; several were widened once and reverted, and the hooks point here so it is n
   the full command (write that text with `Write`). Open gaps: another casing of the cmdlet,
   `gh auth status --show-token`, an SDK call, and a script file. `az rest`, `gh api` and an MCP
   server keep the token inside the tool.
+- **The watch rule reads the quote-masked command** (#364): it prevents a hang, not a leak, so a
+  quoted mention (`echo "…; npm run dev …"`, a `grep` pattern) is data and passes. Open gap, as
+  before: a wrapper such as `bash -c "npm run dev"`.
 - **`rm -rf` refuses every target starting with `/`, `~` or `*`**, build dirs included. A
   whole-token match let `/*/` and `/tmp/../*` through (#264). Out-of-tree cleanup is `rm -r`.
 - **The `git mv` carve-out reads line starts because it is an allowance**: a false separator can

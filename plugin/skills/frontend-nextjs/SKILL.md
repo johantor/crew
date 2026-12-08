@@ -32,10 +32,11 @@ and linting, and a rule from the wrong major breaks the build or the cache.
 
 ## Request APIs are async (15+)
 
-`params` and `searchParams` in pages and layouts, and `cookies()`, `headers()` and
+`params` (pages and layouts), `searchParams` (pages only), and `cookies()`, `headers()` and
 `draftMode()`, return promises: `const { slug } = await params`. Next.js 16 removed the
 synchronous fallback, so code without `await` fails there. In a Client Component, read `params`
-with `use()`.
+with `use()`. A layout gets no `searchParams`: it is not re-rendered on navigation, so read the
+query in a Client Component child with `useSearchParams()`.
 
 ## Caching
 

@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#365).
+- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags. It reads the quote-masked command, so a quoted mention passes (#365).
 
 ## [12.11.0] - 2026-12-08
 

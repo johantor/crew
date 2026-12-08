@@ -120,6 +120,11 @@ for cmd in 'npx playwright test --reporter=line' 'npx playwright test --list' 'n
            'npx jest --watchAll=false' 'npx jest --listTests'; do
   assert_allow "test runner one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
+# A watch command named inside quotes is data, not a command.
+for cmd in "printf '%s\n' 'Do not use --ui mode'" 'echo "never pass --watchAll in CI"' \
+           "printf '%s\n' 'Example ; npx playwright show-report report'"; do
+  assert_allow "quoted watch text: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
+done
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"
 assert_allow "--watch=false (disable spelling)" "$HOOK" "$(payload_bash 'jest --watch=false' crew:backend)"
 

@@ -13,8 +13,8 @@ or `npx vitest run`. Read the installed version in `package.json`: defaults chan
 
 - **One-shot only:** `vitest run`. Bare `vitest` is watch mode in a terminal and only falls back
   to a single run without one; `--ui` serves a UI and never ends (the guard refuses it).
-- **Targeted rerun:** the file path and/or `-t "<name>"`. `vitest related <files>` runs the tests
-  that import those files. `--reporter` changes the output only; it filters nothing.
+- **Targeted rerun:** the file path and/or `-t "<name>"`. `vitest related <files> --run` runs the
+  tests that import those files (without `--run` it watches in a terminal). `--reporter` changes the output only; it filters nothing.
 - **Discovery:** `npx vitest list <file>` prints the test cases without running them. An empty
   list means the `include` pattern in `vitest.config.*` misses the file. A run with no tests
   fails: that is the zero-tests failure.

@@ -57,7 +57,9 @@ skip mechanism), `test.fail` on a test that should pass, a raised `retries` or t
   route.fetch(); await route.fulfill({ response, json: { ...(await response.json()), stock: 0 }
   })`. Stubs copy a real response's shape, and one spec per flow runs against the real backend.
 - **GraphQL** (Optimizely Graph is `/content/v2`): one URL for every query, so route the endpoint
-  and branch on `route.request().postDataJSON().operationName`; `route.continue()` the rest.
+  and branch on the body: `postDataJSON().operationName` when the client sends one, else a
+  match on its `query` text (`@optimizely/cms-sdk` sends only `query` and `variables`).
+  `route.continue()` the rest.
 - **Each test gets a new browser context** (cookies, storage). Share setup through fixtures
   (`test.extend`), never through module variables or a page kept from `beforeAll`.
   `test.describe.configure({ mode: 'serial' })` only when steps cannot be split: one failure
