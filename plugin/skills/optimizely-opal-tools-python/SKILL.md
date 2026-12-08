@@ -74,9 +74,11 @@ async def get_events(parameters: GetEventsParameters):
   `@tool` the requirement never reaches discovery, and below it every call returns 500.
 - **Several requirements (0.2.x):** `auth_data` holds one credential. Take a parameter typed
   `ToolExecutionContext` and read `ctx.auth_credentials`, one entry per requirement in
-  declaration order with `status` `delivered`, `missing` (with `reason`) or `duplicate`. `None`
-  means the caller predates the key, `[]` means none: iterate `ctx.auth_credentials or []`. An
-  unknown status is kept as sent: treat it as missing.
+  declaration order with `status` `delivered`, `missing` (with `reason`) or `duplicate`. An
+  unknown status is kept as sent: treat it as missing. Refuse unless each required declaration
+  has a `delivered` (or `duplicate`) entry: `None`, `[]` or a list shorter than the
+  declarations is missing proof, never a pass. With one requirement, `auth_data` alone is
+  enough.
 
 ## Errors
 

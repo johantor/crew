@@ -92,8 +92,9 @@ November 2026). `Optimizely.Commerce.Opal.Tools` is deprecated: update the packa
   `status`: `delivered` (has `credentials`), `missing` (has a `reason`: `provider_missing`,
   `bundle_token_unset`, `scope_bundle_missing` or `no_connected_account`) or `duplicate`
   (repeats an earlier delivered provider and scope bundle, no credentials). `auth` holds only
-  the first delivered one. Check every required entry: refuse when one is `missing`, and treat
-  a status the SDK does not know as missing. The C# (0.7.11+) and Python (0.2.x) SDKs expose the
+  the first delivered one. Check every required entry: refuse when one is `missing` or absent (no
+  key, an empty list, or fewer entries than declarations), and treat a status the SDK does not
+  know as missing. With one requirement, `auth` alone is enough. The C# (0.7.11+) and Python (0.2.x) SDKs expose the
   list; the Node SDK (0.1.41-dev) does not pass it to the handler.
 - `/discovery` must be reachable from the internet, and so are the tool endpoints: the token
   check is the only gate. Never expose an admin or debug route on the same host.

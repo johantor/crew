@@ -93,7 +93,9 @@ public class CalendarTools(ICalendarClient calendar)
   credential. Read `context.AuthCredentials`, one entry per `[OpalAuthorization]` in declaration
   order, with `Status` `Delivered` (`Credentials`), `Missing` (`Reason`) or `Duplicate`. An
   unknown status reads as `null`: treat it as missing. The list is empty, never null, when the
-  request carries none.
+  request carries none. Refuse unless each required declaration has a `Delivered` (or
+  `Duplicate`) entry: an empty list or one shorter than the declarations is missing proof,
+  never a pass. With one requirement, `AuthorizationData` alone is enough.
 
 ## Errors
 
