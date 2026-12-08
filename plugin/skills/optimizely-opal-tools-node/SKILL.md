@@ -1,11 +1,11 @@
 ---
 name: optimizely-opal-tools-node
-description: Opal custom tools in Node/TypeScript with `@optimizely-opal/opal-tools-sdk` — Express setup (and the JSON body parser it does not add), registerTool with Zod schemas (not validated at runtime), the @tool decorator, the registry bearer token, user auth, endpoint naming, errors, tests. Load when a project depends on `@optimizely-opal/opal-tools-sdk`; load `optimizely-opal` too.
+description: Mark (formerly Opal) custom tools in Node/TypeScript with `@optimizely-opal/opal-tools-sdk` — Express setup (and the JSON body parser it does not add), registerTool with Zod schemas (not validated at runtime), the @tool decorator, the registry bearer token, user auth, endpoint naming, errors, tests. Load when a project depends on `@optimizely-opal/opal-tools-sdk`; load `optimizely-opal` too.
 ---
 
-# Opal tools: Node
+# Mark (Opal) tools: Node
 
-The contract and the Opal side are in `optimizely-opal`. This skill is the TypeScript SDK.
+The contract and the Mark side are in `optimizely-opal`. This skill is the TypeScript SDK.
 
 ## Detect
 
@@ -85,7 +85,7 @@ registerTool("get_events", {
 ## Deploy and verify
 
 - Host it as a Node service behind HTTPS. After a deploy, `curl` `/discovery`, call one tool
-  without the token and expect 401, then *Sync* the registry in Opal.
+  without the token and expect 401, then *Sync* the registry in Mark.
 
 ## Sources
 

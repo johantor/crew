@@ -161,6 +161,10 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   `optimizely-opal` and `optimizely-opal-tools-python`; a dotnet repo with
   `Optimizely.Opal.Tools` → `optimizely-opal` and `optimizely-opal-tools-dotnet`. (#296:
   both cited the dependency line; python also the `opal_tools_sdk` import.)
+- [ ] **A request that says Mark loads the Opal skills** — a dotnet scratch repo with no Opal
+  package yet, and a delegation that names only Mark ("add a Mark custom tool that returns order
+  status") → `backend` loads `optimizely-opal`, citing the Mark name, since no package marker is
+  there to match, and names `optimizely-opal-tools-dotnet` for when the package is added.
 - [x] **Commerce, Experimentation and OCP markers load their skills** — a dotnet scratch repo
   with `EPiServer.CMS` `12.*`, `EPiServer.Commerce` `14.*` and `Optimizely.SDK` → `backend`
   loads `optimizely-cms12`, `optimizely-commerce-customized` and `optimizely-experimentation`;

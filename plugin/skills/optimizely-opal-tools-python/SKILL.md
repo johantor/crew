@@ -1,17 +1,18 @@
 ---
 name: optimizely-opal-tools-python
-description: Opal custom tools in Python with `optimizely-opal.opal-tools-sdk` (import `opal_tools_sdk`) — FastAPI setup, the @tool decorator with a Pydantic parameters model (handlers must be async), the registry bearer token, user auth (and the @requires_auth trap), the public debug route, errors, pytest tests. Load when a project depends on `optimizely-opal.opal-tools-sdk`; load `optimizely-opal` and `backend-python` too.
+description: Mark (formerly Opal) custom tools in Python with `optimizely-opal.opal-tools-sdk` (import `opal_tools_sdk`) — FastAPI setup, the @tool decorator with a Pydantic parameters model (handlers must be async), output schemas in discovery, the registry bearer token, user auth with `auth_credentials` (and the @requires_auth trap), the public debug route, errors, pytest tests with `opal_tools_sdk.testing`. Load when a project depends on `optimizely-opal.opal-tools-sdk`; load `optimizely-opal` and `backend-python` too.
 ---
 
-# Opal tools: Python
+# Mark (Opal) tools: Python
 
-The contract and the Opal side are in `optimizely-opal`; packaging and the gate are in
+The contract and the Mark side are in `optimizely-opal`; packaging and the gate are in
 `backend-python`. This skill is the Python SDK.
 
 ## Detect
 
 - `optimizely-opal.opal-tools-sdk` in the dependencies, `from opal_tools_sdk import ...` in code.
-  It needs Python 3.10+, FastAPI and Pydantic 2. Every release is `.dev`: pin it.
+  It needs Python 3.10+, FastAPI and Pydantic 2. Every release is `.dev` (the latest is
+  0.2.5.dev0): pin it.
 
 ## Setup
 
@@ -55,6 +56,11 @@ async def get_events(parameters: GetEventsParameters):
   parameter description, and a default or `Optional` makes it not required. Write
   `Optional[int]`, not `int | None`: the SDK publishes a PEP 604 union as `string`. Pydantic
   validates the call: an invalid one returns 400.
+- **Output schema (0.2.x):** a structured return annotation (a Pydantic model, TypedDict or
+  dataclass) or `@tool(..., output_schema=Model)` publishes `output_schema` (JSON Schema
+  2020-12) and `response_kind` (`v1`: the body is the payload; `v2`: the `ToolResponse`
+  envelope) in discovery; `output_schema=False` opts out. Publishing a schema never changes the
+  bytes a tool sends, so the handler must still return that shape.
 
 ## Auth
 
@@ -66,6 +72,11 @@ async def get_events(parameters: GetEventsParameters):
   when `auth_data` is `None` or names another provider, refuse the call. Do not use
   `@requires_auth`: above
   `@tool` the requirement never reaches discovery, and below it every call returns 500.
+- **Several requirements (0.2.x):** `auth_data` holds one credential. Take a parameter typed
+  `ToolExecutionContext` and read `ctx.auth_credentials`, one entry per requirement in
+  declaration order with `status` `delivered`, `missing` (with `reason`) or `duplicate`. `None`
+  means the caller predates the key, `[]` means none: iterate `ctx.auth_credentials or []`. An
+  unknown status is kept as sent: treat it as missing.
 
 ## Errors
 
@@ -82,15 +93,20 @@ async def get_events(parameters: GetEventsParameters):
   after the clear, and importing the module again does not run it again). Call it with
   `TestClient(app).post("/tools/get_events", json={"parameters": {...}})`, and assert on
   `/discovery` and on 401 without the token.
+- Contract tests (0.2.x, the `[testing]` extra, which adds `jsonschema`):
+  `from opal_tools_sdk.testing import check_output_schemas, assert_tool_output`. Inside `with
+  TestClient(app) as client:`, `check_output_schemas(client, require=[...])` fails unless each
+  named tool publishes a valid schema, and `assert_tool_output(client, "get_events", {...})`
+  calls the tool as Mark does and fails unless the bytes sent match its schema.
 - Unit-test the logic behind the handler without the SDK.
 
 ## Deploy and verify
 
 - Run it under an ASGI server (uvicorn) behind HTTPS, without `--reload`. After a deploy,
   `curl` `/discovery`, call one tool without the token and expect 401, check that
-  `/debug-routes` is not reachable, then *Sync* the registry in Opal.
+  `/debug-routes` is not reachable, then *Sync* the registry in Mark.
 
 ## Sources
 
-The PyPI sdist (0.1.50.dev0: README, `opal_tools_sdk/`, `tests/`); the source repository is not
+The PyPI sdist (0.1.50.dev0, rechecked against 0.2.5.dev0: README, `opal_tools_sdk/`, `tests/`); the source repository is not
 public. Pre-1.0: re-read the README of the version the project pins.

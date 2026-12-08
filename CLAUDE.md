@@ -198,7 +198,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `optimizely-experimentation`, `optimizely-ocp` and (Spire) `optimizely-commerce-configured`:
     `frontend-headless` names the markers of the first four, `backend-node` those of Graph, ODP,
     Experimentation and OCP, `frontend-server-rendered` the ODP and Experimentation tags, and the
-    worker greps for them itself. Opal is one concepts skill (`optimizely-opal`) plus one skill per tools SDK
+    worker greps for them itself. Opal (renamed Mark; skill and package names keep `opal`) is one concepts skill (`optimizely-opal`) plus one skill per tools SDK
     (`optimizely-opal-tools-dotnet`, `-node`, `-python`); each backend stack skill names its
     SDK's package and both get loaded; a tool written without an SDK loads the concepts skill
     alone. Commerce is two skills, since the products are different codebases:

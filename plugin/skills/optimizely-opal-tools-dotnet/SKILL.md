@@ -1,11 +1,11 @@
 ---
 name: optimizely-opal-tools-dotnet
-description: Opal custom tools in C# with `Optimizely.Opal.Tools` — setup on ASP.NET Core, defining a tool and its parameters, the registry bearer token (and the middleware without which every token passes), user auth, discovery naming quirks, errors, tests. Load when a project references `Optimizely.Opal.Tools`; load `optimizely-opal` too.
+description: Mark (formerly Opal) custom tools in C# with `Optimizely.Opal.Tools` — setup on ASP.NET Core, defining a tool and its parameters, the registry bearer token (and the middleware without which every token passes), user auth and `AuthCredentials`, discovery naming quirks, errors, tests. Load when a project references `Optimizely.Opal.Tools`; load `optimizely-opal` too.
 ---
 
-# Opal tools: .NET
+# Mark (Opal) tools: .NET
 
-The contract and the Opal side are in `optimizely-opal`. This skill is the C# SDK.
+The contract and the Mark side are in `optimizely-opal`. This skill is the C# SDK.
 
 ## Detect
 
@@ -89,6 +89,11 @@ public class CalendarTools(ICalendarClient calendar)
 - **User auth:** `[OpalAuthorization("provider", "scope_bundle", required)]` on the method, then
   read `context.AuthorizationData`. The SDK does not enforce `required`: when
   `AuthorizationData` is null or names another provider, refuse the call.
+- **Several requirements (0.7.11+):** `AuthorizationData` holds only the first delivered
+  credential. Read `context.AuthCredentials`, one entry per `[OpalAuthorization]` in declaration
+  order, with `Status` `Delivered` (`Credentials`), `Missing` (`Reason`) or `Duplicate`. An
+  unknown status reads as `null`: treat it as missing. The list is empty, never null, when the
+  request carries none.
 
 ## Errors
 
@@ -107,9 +112,10 @@ public class CalendarTools(ICalendarClient calendar)
 ## Deploy and verify
 
 - Host it like any ASP.NET Core app (DXP is not required). After a deploy, `curl` `/discovery`,
-  call one tool without the token and expect 401, then *Sync* the registry in Opal.
+  call one tool without the token and expect 401, then *Sync* the registry in Mark.
 
 ## Sources
 
-The package README in the `Optimizely.Opal.Tools` nupkg (0.7.8) and its XML docs; the source
+The package README in the `Optimizely.Opal.Tools` nupkg (0.7.8; `AuthCredentials` from 0.7.11)
+and its XML docs; the source
 repository is not public. Pre-1.0: re-read the README of the version the project pins.
