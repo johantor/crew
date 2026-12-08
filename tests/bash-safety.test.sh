@@ -107,8 +107,21 @@ assert_block "token mint named in a commit message" "$HOOK" \
   "$(payload_bash 'git commit -m "never run az account get-access-token"' crew:lead)" "git commit -F"
 
 # --- Watch/dev/serve commands (agent sessions only) ---------------------------
-for cmd in 'dotnet watch' 'npm run dev' 'pnpm dev' 'vite' 'next dev' 'ng serve' 'nodemon' 'webpack serve'; do
+for cmd in 'dotnet watch' 'npm run dev' 'pnpm dev' 'vite' 'next dev' 'ng serve' 'nodemon' 'webpack serve' \
+           'cypress open' 'npx cypress open --e2e' 'npx cypress open --component --browser chrome'; do
   assert_block "watch: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:backend)" "never terminate"
+done
+# The interactive runner is refused; the one-shot run stays allowed.
+for cmd in 'npx cypress run' 'npx cypress run --component --spec src/Button.cy.tsx' 'cypress verify'; do
+  assert_allow "cypress one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
+done
+# A watch command named inside quotes is data, not a command.
+for cmd in 'echo "Prefer cypress run; cypress open is interactive"' \
+           "grep -En 'cypress run|cypress open --e2e' README.md" \
+           'echo "use the build; npm run dev hangs"' \
+           "printf '%s\n' 'Do not use --ui mode'" 'echo "never pass --watchAll in CI"' \
+           "printf '%s\n' 'Example ; npx playwright show-report report'"; do
+  assert_allow "quoted watch text: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
 assert_block "bare --watch flag" "$HOOK" "$(payload_bash 'jest --watch' crew:backend)" "never terminate"
 # Test runners' interactive modes never end; their one-shot runs and disable spellings pass.
@@ -119,11 +132,6 @@ done
 for cmd in 'npx playwright test --reporter=line' 'npx playwright test --list' 'npx vitest run' \
            'npx jest --watchAll=false' 'npx jest --listTests'; do
   assert_allow "test runner one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
-done
-# A watch command named inside quotes is data, not a command.
-for cmd in "printf '%s\n' 'Do not use --ui mode'" 'echo "never pass --watchAll in CI"' \
-           "printf '%s\n' 'Example ; npx playwright show-report report'"; do
-  assert_allow "quoted watch text: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"
 assert_allow "--watch=false (disable spelling)" "$HOOK" "$(payload_bash 'jest --watch=false' crew:backend)"

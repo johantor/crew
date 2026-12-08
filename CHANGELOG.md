@@ -14,7 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags. It reads the quote-masked command, so a quoted mention passes (#365).
+- The watch guard refuses Playwright's `show-report`, `show-trace` and `codegen`, and the bare `--ui` and `--watchAll` flags (#365).
+- `tests-cypress` matches a GraphQL request on its `query` text when the client sends no `operationName`, as `@optimizely/cms-sdk` does (#365).
+
+## [12.12.0] - 2026-12-08
+
+### Changed
+
+- `tests-cypress` covers running one-shot and reading the result, the command queue and retry-ability, network stubbing, `cy.session` login, test isolation, component mounting, and the flags that weaken a run (#364).
+
+### Fixed
+
+- The watch guard refuses `cypress open`, the interactive runner that never ends (#364).
 
 ## [12.11.0] - 2026-12-08
 
