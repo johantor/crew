@@ -107,8 +107,13 @@ assert_block "token mint named in a commit message" "$HOOK" \
   "$(payload_bash 'git commit -m "never run az account get-access-token"' crew:lead)" "git commit -F"
 
 # --- Watch/dev/serve commands (agent sessions only) ---------------------------
-for cmd in 'dotnet watch' 'npm run dev' 'pnpm dev' 'vite' 'next dev' 'ng serve' 'nodemon' 'webpack serve'; do
+for cmd in 'dotnet watch' 'npm run dev' 'pnpm dev' 'vite' 'next dev' 'ng serve' 'nodemon' 'webpack serve' \
+           'cypress open' 'npx cypress open --e2e' 'npx cypress open --component --browser chrome'; do
   assert_block "watch: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:backend)" "never terminate"
+done
+# The interactive runner is refused; the one-shot run stays allowed.
+for cmd in 'npx cypress run' 'npx cypress run --component --spec src/Button.cy.tsx' 'cypress verify'; do
+  assert_allow "cypress one-shot: $cmd" "$HOOK" "$(payload_bash "$cmd" crew:e2e)"
 done
 assert_block "bare --watch flag" "$HOOK" "$(payload_bash 'jest --watch' crew:backend)" "never terminate"
 assert_allow "vite build (not a dev server)"  "$HOOK" "$(payload_bash 'vite build' crew:backend)"

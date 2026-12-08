@@ -5,6 +5,16 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.12.0] - 2026-12-08
+
+### Changed
+
+- `tests-cypress` covers running one-shot and reading the result, the command queue and retry-ability, network stubbing, `cy.session` login, test isolation, component mounting, and the flags that weaken a run (#PR).
+
+### Fixed
+
+- The watch guard refuses `cypress open`, the interactive runner that never ends (#PR).
+
 ## [12.10.0] - 2026-12-08
 
 ### Added
