@@ -397,6 +397,10 @@ back into eyeballing, which reads as a passing review rather than a broken one.
 - [ ] **Numbers, not adjectives** — `/crew:review full` against a UI with a planted 4px padding
   error → the finding carries actual, spec, and delta (`padding-left 12px · spec 16px · −4px`).
   A report saying only "spacing looks slightly off" is a fail, however correct it is.
+- [x] **A Figma node loads the Figma skill** — a `crew:visual-review` dispatch whose delegation
+  names a `figma.com/design/…?node-id=12-34` link → it loads `figma` with the Skill tool.
+  (#363: headless, it loaded `crew:figma`, cited the Figma node line, and read the node as
+  `12:34`; with no Figma MCP in the session it reported the server missing and measured nothing.)
 - [ ] **Findings name tokens** — in a project with a Tailwind config or CSS custom properties,
   mismatches name the token on both sides; in a project with no token system, `visual-review` says so
   once and reports raw values rather than inventing a scale.

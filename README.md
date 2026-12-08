@@ -362,7 +362,8 @@ one that isn't installed, so it just reports the server as unavailable.
   `operator-voice` and `review-gate` (the gate rules, which `/crew:review` loads too). For the implementers `backend`, `frontend` and `generalist`: `engineering-principles`.
   For the five workers with a shell: `worker-contract` (the rules every dispatch follows). For
   every worker: `mid-run-direction` (how to treat a steer that arrives mid-run), and
-  `design-tokens` for the agent doing design conformance.
+  `design-tokens` for the agent doing design conformance. `figma` loads for the agents that read
+  a Figma node: how to fetch it, and how its values map to CSS.
   Loaded once the stack is resolved: per frontend mode (plus `frontend-razor` for `.cshtml` views), per backend stack (.NET, Node, Python, shell —
   plus one skill per Optimizely product on top, today CMS 12, CMS 13, SaaS CMS, Graph, Search & Navigation, ODP, Opal with a tools skill per SDK, Customized and Configured Commerce, Experimentation, and OCP; any other backend runs best effort as `other`, with the project's own skill), per frontend stack (React, Next.js; any other view runs best effort as `other`), and per test tool
   (xUnit, pytest, bats, Vitest, Jest, Cypress, Playwright).

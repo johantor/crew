@@ -41,6 +41,6 @@ Rules:
   frontend build command from crew config.
 - Follow `engineering-principles`.
 - If a browser-automation MCP (e.g. Playwright) is available, use it only for your own implementation loop checks, not formal sign-off; otherwise skip browser checks.
-- If a Figma MCP is available and the delegation provides a Figma link/node, read the design spec from it (measurements, spacing, colors, type, component structure) and build to it. Fetch the specific node — not a whole-file/page dump (`context-discipline`). If none is available, build to the reference provided in the delegation and don't invent design intent.
+- If a Figma MCP is available and the delegation provides a Figma link/node, load the `figma` skill and read the design spec from it (measurements, spacing, colors, type, component structure) and build to it. Fetch the specific node — not a whole-file/page dump (`context-discipline`). If none is available, build to the reference provided in the delegation and don't invent design intent.
 - Return an implementation summary and design assumptions, then the completion marker
   `worker-contract` requires.
