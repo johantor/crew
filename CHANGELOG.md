@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The Opal skills use the product's new name, Mark (formerly Opal), so a request that says Mark loads them, cover the per-requirement `auth_credentials` in the C# and Python SDKs and the Python SDK's output schemas and testing module, and name the `Optimizely.Commerce.Mark.Tools` rename.
+- The Opal skills use the product's new name, Mark (formerly Opal), so a request that says Mark loads them, cover the per-requirement `auth_credentials` in the C# and Python SDKs and the Python SDK's output schemas and testing module, and name the `Optimizely.Commerce.Mark.Tools` rename (#385).
 
 ## [12.14.0] - 2026-12-08
 
