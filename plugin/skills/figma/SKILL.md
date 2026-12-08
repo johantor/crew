@@ -55,8 +55,10 @@ too.
 
 ## Read the frame as CSS
 
-- **Viewport.** A frame's width is the viewport the design was drawn at: build and measure at
-  that width. Constraints (left, right, center, scale) are resize behavior inside Figma, not
+- **Viewport.** A top-level screen frame's width is the viewport the design was drawn at. A
+  nested frame (a card, a header) is an element, and its width is the element's size. Build and
+  measure at the width of the screen frame that holds the node, or at the viewport the
+  delegation names. Constraints (left, right, center, scale) are resize behavior inside Figma, not
   breakpoints. A design with breakpoints has one frame per breakpoint; a size with no frame is
   not specified, so ask or report it as uncovered.
 - **Auto layout is flexbox.** Direction is `flex-direction`, spacing is `gap`, "space between" is
@@ -72,10 +74,12 @@ too.
   project's grid or container, not to an element.
 - **Units.** A Figma px is a CSS px. When the project sizes in `rem`, divide by its root font
   size (usually 16). Computed styles come back in px.
-- **Strokes.** In auto layout only an inside stroke takes room; center and outside strokes paint
-  and take none. A CSS `border` takes room unless `box-sizing: border-box`, and an outside stroke
-  is closer to `outline` or a `box-shadow` spread. Check this before you report a box that is off
-  by 1–2px.
+- **Strokes.** In auto layout a stroke takes room only when the frame's stroke setting includes
+  strokes in layout, and then only an inside stroke; center and outside strokes paint and take
+  none. A CSS `border` always takes room: with `box-sizing: border-box` it comes out of the
+  declared size (a 100px box with 2px borders and no padding has 96px for content), with
+  `content-box` it adds to it. Compare outer size with outer size and content with content. An
+  outside stroke is closer to `outline` or a `box-shadow` spread.
 - **Text box.** Auto width does not wrap (`white-space: nowrap`), auto height wraps at a fixed
   width, fixed size can overflow. Truncation with a maximum line count is `-webkit-line-clamp`,
   one line is `text-overflow: ellipsis`.
