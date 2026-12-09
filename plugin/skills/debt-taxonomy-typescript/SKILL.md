@@ -59,7 +59,7 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 |---|---|---|---|
 | `package-lock.json` | npm | `npm outdated` | `npm install <pkg>@<target>` |
 | `pnpm-lock.yaml` | pnpm | `pnpm outdated` | `pnpm add <pkg>@<target>` |
-| `yarn.lock` | yarn | `yarn npm info <pkg> --fields version` per direct dependency (Berry, which has no outdated command; `yarn upgrade-interactive` is a TUI, never run it headless) / `yarn info <pkg> version` (classic) | `yarn up <pkg>@<target>` (Berry) / `yarn upgrade <pkg>@<target>` (classic) |
+| `yarn.lock` | yarn | `yarn npm info <pkg> --fields version` per direct dependency (Berry, which has no outdated command; `yarn upgrade-interactive` is a TUI, never run it headless) / `yarn info <pkg> version` (classic). Both print only the registry's latest: pair it with the version `yarn.lock` resolves and pass only `current → latest` lines that differ | `yarn up <pkg>@<target>` (Berry) / `yarn upgrade <pkg>@<target>` (classic) |
 
 - **Conflict signal:** a peer-dependency resolution conflict → report and stop; never silently pass an override flag (npm `--legacy-peer-deps`/`--force`, or the yarn/pnpm equivalents). It surfaces differently per manager — npm reports `ERESOLVE`; pnpm and yarn emit their own peer-dependency warnings/errors — so match the manager in use.
 - **Stop signal (pnpm ≥10):** pnpm runs no dependency build script unless `onlyBuiltDependencies` lists the package. A skipped build in an upgrade batch → report and stop; never add the package to that list yourself.
