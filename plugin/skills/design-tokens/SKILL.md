@@ -19,7 +19,7 @@ Read the token table **once per run**, from source — not per element (`context
   variables the build uses (all of them under `@theme static`), so read the table from source,
   not from the runtime. `p-N` is `calc(var(--spacing) * N)` for any N, so the class name names
   no token: check the value against `--spacing` and the named `@theme` variables. An arbitrary
-  value (`p-[15px]`) is off-scale.
+  value (`p-[15px]`) names no token either: match its value like any other.
 - **Tailwind v3** — `tailwind.config.*` under `theme` / `theme.extend`. Utility classes
   compile to literal values, so the class list on the element is the token: `p-4` *is* the
   finding, and the class attribute is worth reading alongside the computed style.
