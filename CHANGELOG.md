@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `seo` drops `FAQPage`, whose rich result Google stopped showing in May 2026, keeps to the current search gallery, and names the controls that keep a page out of AI Overviews and AI Mode (`nosnippet`, `max-snippet`, `data-nosnippet`, `noindex`), not `Google-Extended` or `llms.txt` (#390).
+- `seo` drops `FAQPage`, whose rich result Google stopped showing in May 2026, keeps to the current search gallery, and names the controls that keep a page or a passage out of AI Overviews and AI Mode (`nosnippet`, `max-snippet:0`, `data-nosnippet`, `noindex`), not `Google-Extended` or `llms.txt` (#390).
 
 ## [12.14.3] - 2026-12-08
 

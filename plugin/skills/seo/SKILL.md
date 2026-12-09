@@ -53,9 +53,10 @@ Most SEO defects are a wrong default, not a missing trick.
 
 ## AI Overviews and AI Mode
 
-- Google's AI features use the Search controls: `nosnippet` or `max-snippet` keeps a page from
-  being a direct input, `data-nosnippet` does it for one passage, and `noindex` removes the page
-  from Search and its AI features.
+- Google's AI features use the Search controls: `nosnippet` or `max-snippet:0` keeps a page's
+  text from being a direct input, `data-nosnippet` keeps one passage out, and `noindex` removes
+  the page from Search and its AI features. A positive `max-snippet` only caps the text, and
+  `-1` allows all of it.
 - `Google-Extended` in `robots.txt` does not affect Search or its AI features, and Google Search
   does not read `llms.txt`.
 - No special markup, AI text file or chunking is needed: a page that is good for Search is good
