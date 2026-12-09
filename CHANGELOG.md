@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.7] - 2026-12-09
+
+### Fixed
+
+- `debt-taxonomy-dotnet` adds the nullable, bulk analyzer-severity and NuGet audit suppression rows, checks `VersionOverride` and transitive pinning before calling a CPM bump one edit, finds and updates vulnerable packages, and names the `net10.0` audit-mode change as a TFM-bump side effect (#373).
+
 ## [12.14.6] - 2026-12-09
 
 ### Fixed
