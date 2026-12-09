@@ -27,7 +27,8 @@ justification slot, so no crew-specific syntax is needed.
 | `@ts-ignore` | Next line | Trailing text after the directive | The next line has no type-error shape (no member access, call or JSX). Riskier than `@ts-expect-error`: removal does not self-report when stale, so `/crew:debt` verifies with `tsc --noEmit` | Worst kind — it suppresses **all** errors on the line, so removal may surface several; enumerate them first. Prefer `@ts-expect-error` if one specific error remains |
 | `@ts-expect-error` | Next line | Trailing text after the directive | **Always a candidate**, whatever its text: TypeScript reports an unused directive as an error, so a stale one self-proves. Rank these first | Delete it; if the error is still real it is now explicit. **Always safe to attempt** |
 | `it.skip` / `test.skip` / `xit` / `xdescribe` | Test | N/A — never excluded (core: skipped tests) | Never a candidate | Class 4: the user decides |
-| `tsconfig.json` `"strict": false` or a disabled check (`noImplicitAny`, `strictNullChecks`) | Project | **None** — config; project policy | Not a candidate | Tier 2 — outline only; flipping these surfaces a flood of errors |
+| `tsconfig.json` `"strict": false` or a disabled check (`noImplicitAny`, `strictNullChecks`) | Project | **None** — config; project policy | Not a candidate | Tier 2 — outline only; flipping these surfaces a flood of errors. From TS 6.0 `strict` is on by default, so the opt-out is only an explicit `false` |
+| `tsconfig.json` `"ignoreDeprecations": "6.0"` | Project | **None** — config; project policy | The tsconfig sets none of the options TS 6.0 deprecated (`baseUrl`, `moduleResolution` `node`/`node10`/`classic`, `target: es5`, `downlevelIteration`, `module` `amd`/`umd`/`system`/`none`, `esModuleInterop`/`allowSyntheticDefaultImports`/`alwaysStrict` `false`), nor does any tsconfig it extends, and no source file declares a namespace with `module` or imports with `assert` | Debt with a deadline: TS 7.0 makes each deprecated option a hard error, flag or not. Replace each option it hides, then delete the flag |
 | ESLint `rules: { "rule": "off" }` in config | Project | **None** — config; project policy | Not a candidate | Like a blanket disable — expand to **diagnostic count** before gating |
 
 ## Behavior sensitivity (which rules need tests, not just lint)
@@ -58,9 +59,10 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 |---|---|---|---|
 | `package-lock.json` | npm | `npm outdated` | `npm install <pkg>@<target>` |
 | `pnpm-lock.yaml` | pnpm | `pnpm outdated` | `pnpm add <pkg>@<target>` |
-| `yarn.lock` | yarn | `yarn outdated` | `yarn up <pkg>@<target>` (Berry) / `yarn upgrade <pkg>@<target>` (classic) |
+| `yarn.lock` | yarn | `yarn npm info <pkg> --fields version` per direct dependency (Berry, which has no outdated command; `yarn upgrade-interactive` is a TUI, never run it headless) / `yarn info <pkg> version` (classic). Both print only the registry's latest: pair it with the version `yarn.lock` resolves and pass only `current → latest` lines that differ | `yarn up <pkg>@<target>` (Berry) / `yarn upgrade <pkg>@<target>` (classic) |
 
 - **Conflict signal:** a peer-dependency resolution conflict → report and stop; never silently pass an override flag (npm `--legacy-peer-deps`/`--force`, or the yarn/pnpm equivalents). It surfaces differently per manager — npm reports `ERESOLVE`; pnpm and yarn emit their own peer-dependency warnings/errors — so match the manager in use.
+- **Stop signal (pnpm ≥10):** pnpm runs no dependency build script unless `onlyBuiltDependencies` lists the package. A skipped build in an upgrade batch → report and stop; never add the package to that list yourself.
 - **Monorepo:** a version may be pinned at the workspace root (or `pnpm-workspace.yaml`) — update there, not in the leaf package.
 - **Release-notes URL** (core workflow step 2 fallback when Context7 has nothing): `npm view <pkg> repository.url`, strip the `git+` prefix and `.git` suffix, append `/releases`; if no repo URL, use `https://www.npmjs.com/package/<pkg>?activeTab=versions`.
 - **Verify:** `tsc --noEmit` for the project (or the configured `lint`/`build`/`test` scripts) on the touched paths — capture to a file and grep (`context-discipline`).
@@ -74,5 +76,7 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 | `@types/*` bumps | 1 | Type-only |
 | **React major** (`17 → 18`) | **2 — outline only** | Concurrent rendering, root API, effect timing changes |
 | **Node major** (`18 → 22`) | 2 — outline only | Runtime-wide |
+| **TypeScript `5 → 6`** | 2 — outline only | `strict` turns on unless the tsconfig sets it; each deprecated option fails until `"ignoreDeprecations": "6.0"` silences it |
+| **TypeScript `6 → 7`** | 2 — outline only | Each 6.0 deprecation is a hard error. TS 7.0 ships no compiler API, so typescript-eslint and other API users need `@typescript/typescript6` beside it: a tool that resolves `typescript` to 7.0 is the conflict signal |
 | CommonJS → ESM | 2 — outline only | Module-system migration |
 | `webpack → vite`, `tsc → swc` | 2 — outline only | Toolchain replacement |
