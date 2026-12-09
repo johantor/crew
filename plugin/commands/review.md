@@ -32,7 +32,8 @@ classify each path:
   `*.html`, and `*.cshtml` in server-rendered mode, where frontend owns the markup) and its
   manifests and tool configuration: `package.json` and its lockfile, `tsconfig*.json`, the
   bundler, e2e, unit-test, lint and style configs (`vite.config.*`, `next.config.*`,
-  `playwright.config.*`, `cypress.config.*`, `.eslintrc*`, `biome.json`, `postcss.config.*`,
+  `playwright.config.*`, `cypress.config.*`, `eslint.config.*`, `.eslintrc*`, `biome.json*`,
+  `.oxlintrc.json`, `postcss.config.*`,
   `tailwind.config.*`, …), since a gate's own configuration decides what the build and lint do.
 - **Backend lane** — every other changed file that is not documentation (`*.md` outside
   `.claude/`, `docs/**`, `.github/**`, `LICENSE`): sources, manifests, lockfiles and gate
