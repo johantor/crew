@@ -19,8 +19,9 @@ lint or `tsc --noEmit` pass), and how a worker removes it. Most JS/TS mechanisms
 justification slot, so no crew-specific syntax is needed.
 
 **The linter proves a lint directive stale.** ESLint ≥9 warns on an unused disable directive
-by default (`linterOptions.reportUnusedDisableDirectives`), and `eslint --fix --fix-type
-directive <batch files>` deletes those in the batch's files only. Biome 2 reports an unused
+by default (`linterOptions.reportUnusedDisableDirectives`). Read that report; never run
+`--fix-type directive`, which deletes every unused directive in a file, a justified one
+excluded from the batch included. Biome 2 reports an unused
 suppression. oxlint reports one only with `--report-unused-disable-directives` (off by
 default). So `/crew:debt` proves an ESLint, Biome or oxlint candidate with that report; the
 grep signal below only ranks candidates.
@@ -33,7 +34,7 @@ grep signal below only ranks candidates.
 | `// biome-ignore lint/category/rule: reason` | Next line | The `reason`, **required** by biome: `// biome-ignore lint/style/noVar: emitted by codegen` | The next line no longer contains the rule's trigger. A meaningful `reason` may still be class 1 — flag, don't assume | Delete the comment; re-lint |
 | `// biome-ignore-start <rule>: reason` … `// biome-ignore-end <rule>` (Biome 2) | Block | The same required `reason` on the start | The range has no occurrence of the rule's trigger | Delete both markers; re-lint |
 | `// biome-ignore-all <rule>: reason` (Biome 2, top of file) | File | The same required `reason` | Not a candidate from grep alone — needs a lint pass. Biome reports one placed below the top as unused | Like `/* eslint-disable */`: expand to **diagnostic count** before gating |
-| `// oxlint-disable-next-line <rule>`, `oxlint-disable` … `oxlint-enable`, `/* oxlint-disable */` | As the matching `eslint-*` form | None documented — keep the reason in a comment beside it | As the matching `eslint-*` row. oxlint also honours `eslint-disable*`, so an `eslint-*` comment in an oxlint project is the same mechanism | As the matching `eslint-*` row |
+| `// oxlint-disable-next-line <rule>`, `oxlint-disable` … `oxlint-enable`, `/* oxlint-disable */` | As the matching `eslint-*` form | ESLint's `--` description, which oxlint parses too: `// oxlint-disable-next-line no-console -- CLI output is intentional` | As the matching `eslint-*` row. oxlint also honours `eslint-disable*`, so an `eslint-*` comment in an oxlint project is the same mechanism | As the matching `eslint-*` row |
 | `@ts-ignore` | Next line | Trailing text after the directive | The next line has no type-error shape (no member access, call or JSX). Riskier than `@ts-expect-error`: removal does not self-report when stale, so `/crew:debt` verifies with `tsc --noEmit` | Worst kind — it suppresses **all** errors on the line, so removal may surface several; enumerate them first. Prefer `@ts-expect-error` if one specific error remains |
 | `@ts-expect-error` | Next line | Trailing text after the directive | **Always a candidate**, whatever its text: TypeScript reports an unused directive as an error, so a stale one self-proves. Rank these first | Delete it; if the error is still real it is now explicit. **Always safe to attempt** |
 | `it.skip` / `test.skip` / `xit` / `xdescribe` | Test | N/A — never excluded (core: skipped tests) | Never a candidate | Class 4: the user decides |
