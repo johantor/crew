@@ -1,6 +1,6 @@
 ---
 name: seo
-description: "Search-engine optimization for a public website: titles and meta descriptions, canonical URLs, robots rules, hreflang for locales, structured data (JSON-LD), Open Graph, sitemaps, headings and link text, and what a headless or CMS-driven site gets wrong. Load when you write or review page metadata, routing, page templates or copy on a public site."
+description: "Search-engine optimization for a public website: titles and meta descriptions, canonical URLs, robots rules, hreflang for locales, structured data (JSON-LD), Open Graph, sitemaps, AI Overviews controls, headings and link text, and what a headless or CMS-driven site gets wrong. Load when you write or review page metadata, routing, page templates or copy on a public site."
 ---
 
 # SEO
@@ -45,10 +45,22 @@ Most SEO defects are a wrong default, not a missing trick.
 ## Structured data and sharing
 
 - JSON-LD in the page, matching visible content: `Organization`, `BreadcrumbList`, `Article`,
-  `Product` with `Offer`, `FAQPage` only where the page shows the questions. Markup that
-  claims what the page does not show is a policy violation, not a bonus.
+  `Product` with `Offer`. Use only types in Google's current search gallery: Google drops a
+  rich result now and then, and markup for a dropped one earns nothing. Markup that claims what
+  the page does not show is a policy violation, not a bonus.
 - Open Graph and Twitter tags: `og:title`, `og:description`, `og:image` (absolute URL, about
   1200×630), `og:url` equal to the canonical.
+
+## AI Overviews and AI Mode
+
+- Google's AI features use the Search controls: `nosnippet` or `max-snippet:0` keeps a page's
+  text from being a direct input, `data-nosnippet` keeps one passage out, and `noindex` removes
+  the page from Search and its AI features. A positive `max-snippet` only caps the text, and
+  `-1` allows all of it.
+- `Google-Extended` in `robots.txt` does not affect Search or its AI features, and Google Search
+  does not read `llms.txt`.
+- No special markup, AI text file or chunking is needed: a page that is good for Search is good
+  for its AI features.
 
 ## Headless and CMS-driven sites
 
