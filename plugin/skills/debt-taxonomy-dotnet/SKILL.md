@@ -26,6 +26,11 @@ project-level policy.
 | `<NoWarn>CS####;CS####</NoWarn>` in `.csproj` | Project | **None** — config, not a site; project policy | Out of `stale` scope: the ID lives in pragmas, not in the code the diagnostic fires on, so grep is inverted. Needs a build | Expand to **diagnostic count** before gating; remove only the target ID from the list, never the element |
 | `<NoWarn>` in `Directory.Build.props` | Solution | **None** — project policy | Out of `stale` scope, as above | Tier 2 unless the diagnostic count is tiny |
 | `.editorconfig` `dotnet_diagnostic.CS####.severity = none/silent` | Folder | **None** — project policy | Out of `stale` scope, as above | Count diagnostics under the folder, not this line; restore to `warning`/`error` |
+| `.editorconfig` `dotnet_analyzer_diagnostic.category-<Category>.severity` or `dotnet_analyzer_diagnostic.severity` set to `none`/`silent` | Folder, every rule in the category (or every analyzer rule) | **None** — project policy | Out of `stale` scope, as above | Count every diagnostic the line covers under the folder. A `dotnet_diagnostic.<id>.severity` line wins over it, so an ID with its own line is not in the count. Tier 2 unless the count is tiny |
+| `#nullable disable` or `#nullable disable warnings` … `#nullable restore` | Block or file | **None native**; a trailing `// reason`, as for `#pragma` | Out of `stale` scope: it hides every `CS86xx` in the region, so only a build with the directive removed shows the count | Delete the directive and its matching `#nullable restore` (or `restore warnings`). The `CS86xx` it surfaces are behavior-sensitive (see below) |
+| `<Nullable>disable</Nullable>` or `warnings`/`annotations` in a `.csproj` or `Directory.Build.props` | Project or solution | **None** — project policy | Out of `stale` scope, as above | Count the `CS86xx` with `enable` before gating. Tier 2 unless the count is tiny |
+| `<NuGetAuditSuppress Include="<advisory URL>" />` | Project, or solution from an imported props file | **None** — config | Out of `stale` scope: only `dotnet restore` shows whether the advisory still matches a package in the graph | Delete the item. A `NU1901`–`NU1904` it surfaces is an upgrade pointer, not a code edit |
+| `NU1901`–`NU1904` in `<NoWarn>` | Project or solution | **None** — project policy | Out of `stale` scope, as above | Remove the IDs, as for `<NoWarn>`; each warning they surface is an upgrade pointer. The same IDs in `<WarningsNotAsErrors>` keep the warning visible, which is Microsoft's advice: not a suppression, never a candidate |
 | `[Fact(Skip="…")]`, `[Theory(Skip="…")]` | Test | N/A — never excluded (core: skipped tests) | Never a candidate | Class 4: the user decides |
 
 ## Analyzer / nullability notes
@@ -48,9 +53,10 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 
 | Step | Command / location |
 |---|---|
-| Discover outdated | `dotnet list package --outdated` (add `--include-transitive` to see pulled-in deps); `dotnet-outdated` if installed |
-| Version location | **Central Package Management** — if `Directory.Packages.props` exists, the version is the `<PackageVersion>` there, update in **one place**; otherwise it's the `<PackageReference Include="X" Version="Y" />` in **each** `.csproj` — update every occurrence |
-| Apply | edit the version, then `dotnet restore` |
+| Discover outdated | `dotnet list package --outdated` (add `--include-transitive` to see pulled-in deps); `dotnet-outdated` if installed. The .NET 10 SDK adds the noun-first `dotnet package list` |
+| Discover vulnerable | `dotnet package list --vulnerable --include-transitive` (.NET 10 SDK; `dotnet list package` on 9 and earlier). `--vulnerable` does not combine with `--outdated`, so run both |
+| Version location | **Central Package Management** — if `Directory.Packages.props` exists, the version is the `<PackageVersion>` there. Before you call the bump one edit, grep the `.csproj` files for `VersionOverride=`: each one takes precedence over the central version and needs its own edit. With `CentralPackageTransitivePinningEnabled` set to `true`, a `<PackageVersion>` can pin a transitive package no `.csproj` names, so its bump reaches every project that pulls it in. Without CPM, it's the `<PackageReference Include="X" Version="Y" />` in **each** `.csproj` — update every occurrence |
+| Apply | edit the version, then `dotnet restore`. For a vulnerable package on the .NET 10 SDK, `dotnet package update --vulnerable` moves each one to the lowest version with no known vulnerability |
 | Verify | `dotnet build <project>.csproj` — capture output to a file and grep for errors (`context-discipline`) |
 
 - **Conflict signal:** transitive conflicts surface as `NU1605` (downgrade) / `NU1107` (version conflict) → report and stop; never silently add a binding redirect or downgrade pin.
@@ -63,6 +69,15 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 | `Newtonsoft.Json 12 → 13` | 1 | Major, but API-stable for most uses; pull migration notes via Context7 |
 | `EF Core 7 → 8` | 1 | Usually API-stable |
 | `EF Core 6 → 7` | 2 if raw SQL / provider changes required | Otherwise 1 |
-| **TFM bump** (`net6.0 → net8.0`) | **2 — outline only** | Changes the `<TargetFramework>`; ripples through analyzers, dependencies, runtime behavior |
+| **TFM bump** (`net6.0 → net8.0`) | **2 — outline only** | Changes the `<TargetFramework>`; ripples through analyzers, dependencies, runtime behavior. On `net10.0` or later, `NuGetAuditMode` defaults to `all`, so restore reports transitive `NU1901`–`NU1904` too; name them in the outline, since `TreatWarningsAsErrors` turns them into a broken build |
 | SDK major (`global.json` `sdk.version`) | 2 — outline only | Platform-scale |
 | Optimizely CMS major | 2 — outline only | Content-model and API migration is a project |
+
+## Sources
+
+- https://learn.microsoft.com/en-us/nuget/concepts/auditing-packages
+- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management
+- https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-package-list
+- https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-package-update
+- https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/configuration-options
+- https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/preprocessor-directives
