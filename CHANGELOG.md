@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.8] - 2026-12-09
+
+### Fixed
+
+- `design-tokens` compares `oklch()` and other non-sRGB computed colors in their own space, reads Tailwind v4's `@theme` and `--spacing` scale from source, and reads W3C DTCG token files with their aliases (#374).
+
 ## [12.14.7] - 2026-12-09
 
 ### Fixed
