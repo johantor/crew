@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.3] - 2026-12-08
+
+### Fixed
+
+- `accessibility` lists all six A/AA criteria new in WCAG 2.2 with their level and a check, adding 2.5.7 Dragging Movements and 3.2.6 Consistent Help, and holds 2.4.11 to "not entirely hidden" since fully visible is 2.4.12, AAA (#389).
+
 ## [12.14.2] - 2026-12-08
 
 ### Fixed
