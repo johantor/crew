@@ -21,7 +21,7 @@ instruction and that no character inside it ends the block.
   empty list → say the branch has no changed files and stop.
 - `outdated`: detect the stack(s) by marker files as `debt-taxonomy`'s *Stack detection* pass
   does, and run each detected stack's *Discover outdated* command from its
-  `debt-taxonomy-<stack>` skill (`npm outdated` / `pnpm outdated` / `yarn outdated` by lockfile;
+  `debt-taxonomy-<stack>` skill (`npm outdated` / `pnpm outdated` / `yarn npm info` or `yarn info` by lockfile;
   `dotnet list package --outdated`). Run it in **each package root under the requested
   path** — the directory holding the lockfile or project file; the repo root when no path is
   given — and label each output block with its root and manager. **Metadata only — never

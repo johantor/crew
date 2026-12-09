@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.5] - 2026-12-09
+
+### Fixed
+
+- `debt-taxonomy-typescript` adds the `ignoreDeprecations` row and the TypeScript 6 and 7 upgrade tiers, finds outdated Yarn Berry packages with `yarn npm info` since Yarn 4 has no `outdated` command, and stops on a build script pnpm 10 skipped (#391).
+
 ## [12.14.4] - 2026-12-09
 
 ### Fixed
