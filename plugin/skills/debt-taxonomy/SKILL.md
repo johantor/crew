@@ -19,13 +19,14 @@ pass — do not assume. Apply the matching per-stack skill for each detected sta
 | Marker file(s) | Stack | Skill to apply |
 |---|---|---|
 | `*.csproj`, `*.sln`, `Directory.Packages.props`, `Directory.Build.props`, `global.json` | .NET / C# | `debt-taxonomy-dotnet` |
-| `package.json`, `tsconfig.json`, `.eslintrc*`, `biome.json` | TypeScript / JS | `debt-taxonomy-typescript` |
+| `package.json`, `tsconfig.json`, `eslint.config.*`, `.eslintrc*`, `biome.json`, `biome.jsonc`, `.oxlintrc.json` | TypeScript / JS | `debt-taxonomy-typescript` |
 
 ```bash
 # One pass — presence only, no file bodies
 ls *.sln Directory.Packages.props Directory.Build.props global.json 2>/dev/null
 find . -maxdepth 3 \( -name '*.csproj' -o -name 'package.json' -o -name 'tsconfig.json' \
-  -o -name '.eslintrc*' -o -name 'biome.json' \) 2>/dev/null | head
+  -o -name 'eslint.config.*' -o -name '.eslintrc*' -o -name 'biome.json' -o -name 'biome.jsonc' \
+  -o -name '.oxlintrc.json' \) 2>/dev/null | head
 ```
 
 A repo may match more than one stack (a typical Optimizely + React solution matches both) —
