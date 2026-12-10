@@ -70,7 +70,9 @@ assert_allow "git push --force-with-lease" "$HOOK" "$(payload_bash 'git push --f
 for cmd in 'git push origin +main' 'git push origin +HEAD:main' 'git push origin +refs/heads/a:refs/heads/a'; do
   assert_block "$cmd" "$HOOK" "$(payload_bash "$cmd" crew:lead)" "unsafe command"
 done
-assert_allow "git push origin main (no +)"            "$HOOK" "$(payload_bash 'git push origin main' crew:lead)"
+assert_allow "git push -o with a quoted +"            "$HOOK" "$(payload_bash 'git push origin main -o "note +1"' crew:lead)"
+assert_allow "git push --push-option with a quoted +" "$HOOK" "$(payload_bash "git push origin main --push-option='title=a +b'" crew:lead)"
+assert_allow "git push origin main (no +)"           "$HOOK" "$(payload_bash 'git push origin main' crew:lead)"
 assert_allow "git push origin main:release (no +)"    "$HOOK" "$(payload_bash 'git push origin main:release' crew:lead)"
 
 # --- Fail closed on an unforeseen crash ------------------------------------------
