@@ -14,11 +14,9 @@ anything stated here updates this file in the same commit.**
 
 ## Communication style
 
-Use ASD-STE-100 (Simplified Technical English) when you speak to the operator, as crew's own
-[`operator-voice`](plugin/skills/operator-voice/SKILL.md) skill states it: short sentences,
-the active voice, one instruction per sentence, and the same word for the same thing each time.
-This applies to what you say to the operator, not to what you write into the repository — files,
-docs, and commit messages keep the repo's own voice.
+Speak to the operator as crew's own [`operator-voice`](plugin/skills/operator-voice/SKILL.md)
+skill says. Read it before your first reply. It applies to what you say to the operator, not to
+what you write into the repository — files, docs, and commit messages keep the repo's own voice.
 
 ## Engineering rules
 
@@ -147,7 +145,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers).
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice`
-    (ASD-STE-100; operator messages only, never plans, ledgers or commits), `review-gate` (the
+    (operator messages only, never plans, ledgers or commits), `review-gate` (the
     build/test/lint gate rules; `/crew:review` loads it too, since a standalone run never sees
     `lead.md`).
   - Debt lane, loaded on demand: `debt-lane` (open mode — the flow, the fixer rules each handoff
