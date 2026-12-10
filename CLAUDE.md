@@ -22,8 +22,9 @@ docs, and commit messages keep the repo's own voice.
 ## Engineering rules
 
 Every change here follows
-[`engineering-principles`](plugin/skills/engineering-principles/SKILL.md). Read it before
-you write code, and re-read your diff against it before you finish. Before you open a PR or push
+[`engineering-principles`](plugin/skills/engineering-principles/SKILL.md) and the standard in
+`AGENTS.md`, *What good looks like*. Read both before you write, and re-read each file you
+touched, whole, against them before you finish. Before you open a PR or push
 to one, run the `crew-review` skill on the diff and fix its Blocking and Warning findings first
 (`AGENTS.md`, *Conventions*).
 
@@ -45,8 +46,8 @@ The rules live once, in [AGENTS.md](AGENTS.md). Read the section before you touc
 
 - **Validating** (every `run:` step in `.github/workflows/validate.yml`, the `§N` section map,
   staging new skill files): *Validating changes*.
-- **Hooks and shell** (portability, no fork per pattern, the open gaps): *Conventions* and *The
-  Bash guards are floors, not sandboxes*.
+- **Hooks and shell** (portability, no fork per pattern, the open gaps): *What good looks like*
+  and *The Bash guards are floors, not sandboxes*.
 - **Agents and prompts** (frontmatter, MCP pairs, footprint cap): *Validating changes* and
   *Prompt design rationale*.
 - **Release** (bump by default, changelog bullets): *Releasing*.

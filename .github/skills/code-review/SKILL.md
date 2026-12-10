@@ -14,6 +14,12 @@ output format; Copilot reads it directly and Claude Code's `crew-review` skill l
 
 - **First review: every changed hunk ends as a finding or a Passed line.** Also read what the
   diff makes newly reachable: a new caller, a pattern now matched against a different input.
+- **Read each touched file whole, against the standard** (`AGENTS.md`, *What good looks like*),
+  and answer three questions per file. Is each rule still stated once, or did the diff add a
+  second copy? What did the change make unnecessary (a test, a doc line, a `VERIFICATION.md` row,
+  a reader, an arm of a conditional), and is it deleted here? Is the file easier to act on than
+  on the base? A file the diff leaves worse is a Warning on the line that did it. A defect the
+  diff did not cause is not a finding: name it under Passed as a follow-up.
 - **Re-review after a push: review the new commits.** Raise an old, unchanged hunk only if it is
   Blocking. Never reopen a resolved thread with the same point reworded.
 - **One root cause, one finding.** When findings share a cause (the same parser, the same
