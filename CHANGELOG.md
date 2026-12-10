@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.0.1] - 2026-12-10
+
+### Fixed
+
+- `bash-safety` blocks a `+ref` force push (`git push origin +main`), and blocks the call when the hook itself fails with an exit code other than 0 or 2, which Claude Code would let through (#425).
+
 ## [13.0.0] - 2026-12-10
 
 ### Removed

@@ -216,6 +216,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `-C`/`cd`/`..`.
     Raw reads (`cat f`) are refused for agent sessions: a habit redirect, not a boundary.
     Pagers and `tail -f` are refused for every session, since they never end.
+    An unexpected exit (not 0 or 2) becomes a block through an `EXIT` trap.
   - `read-guard.sh`: raw reads over 64 KiB; an explicit `limit` ≤ 2000 lines passes.
   - `gitdir-guard.sh`: exit 2 for an Edit/Write inside `.git/` by any `crew:` agent, case-blind,
     path through `guard_posix_path` first (`lead` keeps `.git/info/exclude`, which `/crew:init`
