@@ -695,6 +695,18 @@ d="$(new_repo_foo)"
 mk_fm_file "$d/plugin/skills/edge/SKILL.md" "$(rep_str a 300)"
 assert_silent "§15 accepts a 300-byte description" "$d" "skills/edge/SKILL.md description is"
 
+# The listing never shows the quotes a value needs for §14, so they are not counted.
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/dq/SKILL.md" "\"$(rep_str a 300)\""
+assert_silent "§15 does not count double quotes" "$d" "skills/dq/SKILL.md description is"
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/sq/SKILL.md" "'$(rep_str a 300)'"
+assert_silent "§15 does not count single quotes" "$d" "skills/sq/SKILL.md description is"
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/dqlong/SKILL.md" "\"$(rep_str a 301)\""
+assert_emits "§15 bites on a quoted 301-byte value" "$d" \
+  "plugin/skills/dqlong/SKILL.md description is 301 bytes"
+
 # Bytes, not characters: 150 two-byte characters are 300 bytes, and 151 are 302,
 # whichever locale the run has.
 d="$(new_repo_foo)"

@@ -730,7 +730,8 @@ done < <(git ls-files 'plugin/agents/*.md' 'plugin/commands/*.md' 'plugin/skills
 
 # 15. A skill or command `description:` stays within DESC_CAP bytes (why: AGENTS.md,
 #     §15). Bytes, not characters, so the verdict does not depend on locale. A
-#     folded or multi-line value is not measured.
+#     folded or multi-line value is not measured. One surrounding quote pair is
+#     not counted; escapes inside are, as written.
 DESC_CAP=300
 desc_bytes() { local LC_ALL=C; DESC_LEN=${#1}; }
 while IFS= read -r f; do
@@ -743,6 +744,10 @@ while IFS= read -r f; do
     elif [ "$in_fm" -eq 1 ] && [[ $line == description:* ]]; then
       desc="${line#description:}"
       desc="${desc# }"
+      case "$desc" in
+        \"?*\") desc="${desc#\"}"; desc="${desc%\"}" ;;
+        \'?*\') desc="${desc#\'}"; desc="${desc%\'}" ;;
+      esac
       desc_bytes "$desc"
       if [ "$DESC_LEN" -gt "$DESC_CAP" ]; then
         err "$f description is $DESC_LEN bytes, over the $DESC_CAP-byte cap; the skill listing cuts it, so a trigger past the cut is never seen. Move the topic list into the body and keep the trigger clause."
