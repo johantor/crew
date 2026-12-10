@@ -681,4 +681,25 @@ assert_emits_prestaged "§14 bites on a staged-but-deleted file" "$d" \
 assert_emits_prestaged "§14 keeps running after an unreadable file" "$d" \
   "Plugin validation failed."
 
+# --- §15: description length -------------------------------------------------
+# rep_str <char> <n> — n copies of char, built without a fork per char.
+rep_str() { local s="" i; for ((i = 0; i < $2; i++)); do s+="$1"; done; printf '%s' "$s"; }
+
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/long/SKILL.md" "$(rep_str a 301)"
+assert_emits "§15 bites on a 301-byte skill description" "$d" \
+  "plugin/skills/long/SKILL.md description is 301 bytes, over the 300-byte cap"
+
+# Exactly the cap passes: the boundary is inclusive.
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/edge/SKILL.md" "$(rep_str a 300)"
+assert_silent "§15 accepts a 300-byte description" "$d" "skills/edge/SKILL.md description is"
+
+# Bytes, not characters: 150 two-byte characters are 300 bytes, and 151 are 302,
+# whichever locale the run has.
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/skills/wide/SKILL.md" "$(rep_str é 151)"
+assert_emits "§15 counts bytes, not characters" "$d" \
+  "plugin/skills/wide/SKILL.md description is 302 bytes"
+
 finish

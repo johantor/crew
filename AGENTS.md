@@ -123,7 +123,8 @@ By kind:
   `skills:` is the last key (§2g).
 - **Skill**: what an agent gets wrong without it (the trap, the house choice), not what the
   tool's own docs already say. Only what is specific to its tool or product; a rule several
-  workers share lives in the skill they all preload. The description carries the triggers.
+  workers share lives in the skill they all preload. The description carries the triggers and
+  stays within 300 bytes (§15).
 - **Test**: `tests-shell` and `test-design`. A new case fails on the base code.
 - **Doc** (this file, `CLAUDE.md`, the READMEs): facts, not history, each one a reader can check
   against a file, and true of the code in the same commit.
@@ -294,8 +295,8 @@ the tree-only `validate-plugin.sh`.
 `validate-plugin.sh`'s sections, cited as `§N`: manifests §2, `skills:`
 resolution §2g, version ↔ changelog §2h, hook file modes §3, wiring §6 (§4–§5, §7 and §8 are
 unused), rosters §9, prose refs §10, `crew.md` keys §11, footprint §12, MCP
-pairs §13, YAML frontmatter §14. §2g and §12 index skills through `git ls-files`, so stage a
-new or renamed skill file before running the validator.
+pairs §13, YAML frontmatter §14, description length §15. §2g and §12 index skills through
+`git ls-files`, so stage a new or renamed skill file before running the validator.
 
 `tests/` is a bash suite (`jq` and `git` only, no LLM, no network) exercising the hooks'
 behavior: each guard is a pure `stdin JSON → exit 0/2` function, and the harness is
@@ -325,6 +326,8 @@ What the lockstep sections protect:
   grants and a bare `mcp__*` are rejected; hosted connectors (`mcp__claude_ai_Figma`) are exempt.
 - **§14**: an unquoted YAML scalar with `: ` drops the whole frontmatter, so a skill never
   triggers while reading fine to a human. Wrap the value in double quotes.
+- **§15**: the skill listing cuts a skill or command description at about 300 characters, so a
+  trigger past the cut never reaches the model. The cap is 300 bytes, one-line values only.
 
 **Behavioral verification means running the scenario** from the plugin's
 [`VERIFICATION.md`](VERIFICATION.md) and citing the observed result. "Would pass" is
