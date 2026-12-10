@@ -14,16 +14,16 @@ anything stated here updates this file in the same commit.**
 
 ## Communication style
 
-Use ASD-STE-100 (Simplified Technical English) when you speak to the operator: short sentences,
-the active voice, one instruction per sentence, and the same word for the same thing each time.
-This applies to what you say to the operator, not to what you write into the repository — files,
-docs, and commit messages keep the repo's own voice.
+Speak to the operator as crew's own [`operator-voice`](plugin/skills/operator-voice/SKILL.md)
+skill says. Read it before your first reply. It applies to what you say to the operator, not to
+what you write into the repository — files, docs, and commit messages keep the repo's own voice.
 
 ## Engineering rules
 
 Every change here follows
-[`engineering-principles`](plugin/skills/engineering-principles/SKILL.md). Read it before
-you write code, and re-read your diff against it before you finish. Before you open a PR or push
+[`engineering-principles`](plugin/skills/engineering-principles/SKILL.md) and the standard in
+`AGENTS.md`, *What good looks like*. Read both before you write, and re-read each file you
+touched, whole, against them before you finish. Before you open a PR or push
 to one, run the `crew-review` skill on the diff and fix its Blocking and Warning findings first
 (`AGENTS.md`, *Conventions*).
 
@@ -45,8 +45,8 @@ The rules live once, in [AGENTS.md](AGENTS.md). Read the section before you touc
 
 - **Validating** (every `run:` step in `.github/workflows/validate.yml`, the `§N` section map,
   staging new skill files): *Validating changes*.
-- **Hooks and shell** (portability, no fork per pattern, the open gaps): *Conventions* and *The
-  Bash guards are floors, not sandboxes*.
+- **Hooks and shell** (portability, no fork per pattern, the open gaps): *What good looks like*
+  and *The Bash guards are floors, not sandboxes*.
 - **Agents and prompts** (frontmatter, MCP pairs, footprint cap): *Validating changes* and
   *Prompt design rationale*.
 - **Release** (bump by default, changelog bullets): *Releasing*.
@@ -143,31 +143,24 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `crew:triage finding` comment (#186).
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
-  carries the triggers).
-  - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice`
-    (ASD-STE-100; operator messages only, never plans, ledgers or commits), `review-gate` (the
-    build/test/lint gate rules; `/crew:review` loads it too, since a standalone run never sees
-    `lead.md`).
-  - Debt lane, loaded on demand: `debt-lane` (open mode — the flow, the fixer rules each handoff
-    carries, the `<plan-dir>/debt-<slug>.md` ledger with its per-batch `snapshot:`),
-    `debt-taxonomy` (rubric, gate, tiers), and `debt-taxonomy-dotnet`/`-typescript`
-    (mechanisms, justification slots, recipes). `debt-scout` loads the taxonomy skills too; the
-    audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
+  carries the triggers). This map says who loads a skill and when, never what it says: the
+  skill is the one copy.
+  - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
+    `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
+  - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
+    detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
+    too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
   - Also: `engineering-principles` (the code rules `/crew:review` grades a user's project
     against, with the project's `REVIEW.md` and `CLAUDE.md` rules and, on a backend change,
     the `backend-<stack>` skill's *Design judgment* section on top; this repo's own
     review rubric is `.github/skills/code-review`), and the preloads
-    `worker-contract` (the rules shared by the five workers with a shell — `backend`, `frontend`,
-    `unit-tests`, `e2e`, `generalist` — so each prompt states only what is specific to its role, and each
-    stack skill only what is specific to its tool: watch commands, weakening flags, the lock
-    signature, filter and discovery syntax, the skip mechanism),
-    `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`: never
-    thin the existing tests, which cases to write, edge and failure paths, a case map with
-    `changed tests:` in the summary) and `design-tokens`
-    (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance` are preloaded by `web-review`
-    (`copywriter` takes the first two) and loaded on demand by `frontend`, `backend` and
-    `designer`. `figma` (link parsing, node fetching, Figma-to-CSS mapping) is loaded on demand
-    by `visual-review`, `designer` and `frontend` when a delegation names a Figma node.
+    `worker-contract` (the five workers with a shell: `backend`, `frontend`, `unit-tests`, `e2e`,
+    `generalist`; a rule they share lives there, so a prompt or a stack skill states only its
+    own), `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`) and
+    `design-tokens` (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance`
+    are preloaded by `web-review` (`copywriter` takes the first two) and loaded on demand by
+    `frontend`, `backend` and `designer`. `figma` is loaded on demand by `visual-review`,
+    `designer` and `frontend` when a delegation names a Figma node.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules

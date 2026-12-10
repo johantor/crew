@@ -85,11 +85,57 @@ classifier reads only `CLAUDE.md`. To keep the configuration out of the repo, `/
 git-excludes the same file, so no reader changes, and moves the prose to a git-excluded
 `CLAUDE.local.md`. A new worktree then has no configuration.
 
+## What good looks like
+
+One standard for every file here. An author reads it before writing; a reviewer reads each
+touched file whole against it (the rubric, *Scope*). Every line names something you can point
+at, so two readers reach the same verdict.
+
+**The plugin's own skills are the rules here too.** This repo is a shell project that ships
+prompts, so it is held to what crew tells a user's project (all under `plugin/skills/`):
+`engineering-principles` for code, `backend-shell` for a hook or script, `tests-shell` and
+`test-design` for a test, `operator-voice` for a message to the operator. The loop runs both
+ways. Code here that breaks one of them is a finding: fix the code, or fix the skill if the
+skill is wrong. A rule found here that holds for any project on that stack goes into the skill,
+and this file keeps only what is specific to this repo.
+
+Every file:
+
+- **One job, said in its first lines.** A file that needs "and" to describe holds a rule that
+  belongs elsewhere.
+- **Each rule, fact and rationale lives once.** Another file points to it and does not restate it.
+- **Nothing dead.** No reference to a command, agent, slot or file that is gone, no rule for a
+  case that can no longer happen, no path no caller reaches.
+- **It says where it stops.** A heuristic is called one ("X is unlikely" is not "X can't
+  happen"), a gap is named, a number has what resets it.
+- **A reader new to the repo can act on it.** No history, no label only its author knows.
+
+By kind:
+
+- **Hook or script**: `backend-shell`, with bash as the shell (`#!/usr/bin/env bash`) and
+  BSD/macOS as a target. In this repo also: a guard runs before every tool call, so all of it is
+  the hot path and no pattern costs a fork; array subscripts are quoted too;
+  `if ! var="$(cmd)"` still assigns `var`. A validator or guard fails loudly on every path where
+  it cannot verify its claim (a missing or invalid input, an unreachable check), and a refusal
+  says what to run instead.
+- **Agent or command prompt**: the instruction, not the justification (*Prompt design
+  rationale*). Markdown with YAML frontmatter in the field shape of its neighbours; in an agent,
+  `skills:` is the last key (§2g).
+- **Skill**: what an agent gets wrong without it (the trap, the house choice), not what the
+  tool's own docs already say. Only what is specific to its tool or product; a rule several
+  workers share lives in the skill they all preload. The description carries the triggers.
+- **Test**: `tests-shell` and `test-design`. A new case fails on the base code.
+- **Doc** (this file, `CLAUDE.md`, the READMEs): facts, not history, each one a reader can check
+  against a file, and true of the code in the same commit.
+- **Comment**: *why*, in one or two lines; a longer rationale lives once, here or in the
+  changelog, and the comment points to it.
+
 ## How we review code (the crew reviewer)
 
 Reviews of **this repo** (by Copilot, the `crew-review` skill, or `/crew:review` run here) judge
-code against `engineering-principles` (the code rules) and the `code-review` skill (this repo's
-rubric: what to check, severity, the **Blocking** / **Warnings** / **Passed** output). In a user's
+code against `engineering-principles` (the code rules), the standard above, and the `code-review`
+skill (this repo's rubric: what to check, severity, the **Blocking** / **Warnings** / **Passed**
+output). In a user's
 project, `/crew:review` applies `engineering-principles`, then the project's `REVIEW.md` and
 `CLAUDE.md` rules, the files Claude Code Review reads, so a team writes its rules once. A prompt change (agents,
 commands, skills) has its own lens in the rubric's *Prompts* section; apply it before you push.
@@ -307,15 +353,8 @@ line, two at most: *what changed*, with the PR as `(#N)`. The why belongs in the
 
 ## Conventions
 
-- Hooks are Bash (`#!/usr/bin/env bash`), shellcheck-clean, and **BSD/macOS-portable**: `mktemp`
-  with an explicit `XXXXXX` template, `[[:space:]]` not `\s`, no GNU-only flags. Quote every
-  expansion, array subscripts included; `if ! var="$(cmd)"` still assigns `var`.
-- Guards run before every tool call, so they match with `[[ =~ ]]` and parameter expansion, never
-  a fork per pattern.
-- Code comments explain *why* in one or two lines; a longer rationale lives once, here or in the
-  changelog, and the comment points to it.
-- Agent/command/skill files are Markdown with YAML frontmatter; match the field shape of their
-  neighbours. In an agent, `skills:` is the last key (§2g).
+What a file should be is *What good looks like*; this section is how a change travels.
+
 - Local agent memory (`.claude/agent-memory-local/`) is gitignored. It and an unset plan directory
   resolve inside a **git worktree**, so `git worktree remove` deletes both; only committed content
   outlives it, which is what pointing `planDirectory` at a tracked path is for.
@@ -472,10 +511,7 @@ Patterns that showed up more than once in review on this repo. Apply them up fro
 
 - **Verify before filing a "nothing enforces this" issue.** Grep the implementation and this file
   first; a drift-guard issue was filed against a check the validator already had.
-- **A validator or guard fails loudly on every path where it cannot verify its claim**: a missing
-  input, invalid input, an unreachable check. Never skip silently.
 - **Anchor a delimiter split on the trusted field.** Splitting on the first occurrence is safe
   only when the field before it is a small controlled value that cannot contain the delimiter;
   put untrusted text last, or split from the end.
 - **A new conditional in a multi-mode flow is spelled out for every mode**, not only the default.
-- **State heuristics as heuristics.** "X is unlikely" is not "X can't happen".

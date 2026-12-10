@@ -37,7 +37,7 @@ tests_failed=0
 # All fixtures live under one root so cleanup works even though the helpers below
 # are called in command substitutions (a subshell can't mutate a parent array).
 # mktemp is given an explicit XXXXXX template throughout, never bare `mktemp` or
-# the GNU-only `-p`, so the suite also runs on BSD/macOS (AGENTS.md, Conventions).
+# the GNU-only `-p`, so the suite also runs on BSD/macOS (AGENTS.md, What good looks like).
 FIXTURE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/crew-hook-tests.XXXXXX")" || die "mktemp -d failed"
 
 # new_tmpdir -> echoes a throwaway dir under FIXTURE_ROOT (so the EXIT trap alone
