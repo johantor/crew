@@ -420,6 +420,13 @@ not; several were widened once and reverted, and the hooks point here so it is n
   `dotnet watch --help`) stays refused; ask the top-level CLI (`npx playwright help codegen`).
 - **`rm -rf` refuses every target starting with `/`, `~` or `*`**, build dirs included. A
   whole-token match let `/*/` and `/tmp/../*` through (#264). Out-of-tree cleanup is `rm -r`.
+- **The force-push rules read any `git push` text, not a command position, and parse no push
+  arguments.** So `printf %s git push -f …` is refused, and since #425 a `+` word after `git push`
+  counts as a `+refspec` force push: `git push origin +main` and a push option value starting
+  with `+` (`-o +ci.skip`) are refused. The check reads the quote-masked command, so
+  `-o "note +1"` passes; open gap: a quoted refspec (`"+main"`) passes too. Placing arguments by
+  position needs a parser, which this floor avoids; write a printed or `+`-valued command with
+  `Write`.
 - **The `git mv` carve-out reads line starts because it is an allowance**: a false separator can
   only wave through a `git mv` inside a string, never refuse anything. The floor decides *what* a
   `git mv` is, not *whose*: it lets any agent run a plain one. `bash-safety.sh`'s no-git roster
