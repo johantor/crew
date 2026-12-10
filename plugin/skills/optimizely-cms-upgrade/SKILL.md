@@ -65,11 +65,32 @@ described in `optimizely-cms13`.
    `DataAccessOptions.UpdateDatabaseCompatibilityLevel = true`.
 5. **Build and fix** the API renames. New `[Obsolete]` warnings from 13 can wait for a later
    step; a project that keeps warnings-as-errors on fixes them here instead.
-6. **Database.** Back up first. The schema migration runs on first start; SQL error 1913 means
+6. **Graph instance.** A CMS 12 site and a CMS 13 site cannot share one Graph instance without
+   migrating the schema, so the Graph move is part of the upgrade. On DXP, run *Prepare for
+   CMS 13* in the DXP Management Portal (API tab, *Optimizely Graph Service Configurations*,
+   while Graph is enabled). It provisions a separate instance per environment and keeps the
+   CMS 12 instance and its keys live; production takes the new credentials at the slot swap.
+   The alternative is a smooth rebuild on the existing instance, with downtime behind a
+   maintenance page. The old instance's keys rotate after a 7-day grace period and the instance
+   is deleted 30 days later (defaults). Rolling back to 12 after the swap needs a support
+   ticket. The source covers DXP only.
+7. **Database.** Back up first. The schema migration runs on first start; SQL error 1913 means
    a conflicting custom index to drop.
-7. **Admin.** Check *Settings > Applications* (start page, host names), the content type list
+8. **Admin.** Check *Settings > Applications* (start page, host names), the content type list
    and *Scheduled Jobs*. Update bookmarks to the new admin URL.
-8. **DAM.** Do not migrate assets until Optimizely ships the migration tool.
+9. **DAM.** Without the migration, DAM assets show broken or empty after the upgrade. It needs
+   CMS 13.3.0 or later and the `EPiServer.Cms.DamMigration` package.
+   - Register `services.AddDamMigration()` right after `services.AddDamUI()`. Set
+     `Optimizely:Cms:DamUI:TrackingEnabled` and `Optimizely:Cms:DamMigration:Enabled` to true.
+   - Before the run: DAM features activated per asset type (they cannot be deactivated once on),
+     assets synced from CMP to Optimizely Graph, and a full database backup.
+   - In *Settings > Scheduled Jobs* run *Optimizely DAM Tracking Assets* first (it confirms the
+     CMP connection), then *Optimizely DAM Legacy Asset Migration*.
+   - The job updates every version in place (drafts, all languages, trash). Reruns and stops are
+     safe; the only undo is restoring the backup. Cleanup of the CMS 12 tracking records needs
+     CMP `ClientId` and `ClientSecret` under `Optimizely:Cmp:Client`; without them it is skipped.
+   - After the run, verify content in edit mode and on the site, set `DamMigration:Enabled` to
+     false, and keep `TrackingEnabled` true.
 
 ## Verify
 
@@ -83,4 +104,7 @@ described in `optimizely-cms13`.
 
 https://docs.optimizely.com/cms-13/docs/breaking-changes-in-cms-13,
 https://docs.optimizely.com/cms-13/docs/api-replacement-map and
-https://docs.optimizely.com/cms-13/docs/upgrade-to-cms-13; all are updated per release.
+https://docs.optimizely.com/cms-13/docs/upgrade-to-cms-13,
+https://docs.optimizely.com/cms-13/docs/migrate-dam-from-cms-12-to-cms-13 and
+https://docs.optimizely.com/cms-13/docs/project-migration-for-cms-12-with-optimizely-graph; all
+are updated per release.

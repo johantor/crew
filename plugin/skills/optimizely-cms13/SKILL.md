@@ -17,8 +17,9 @@ the default editing experience.
 - `Optimizely.Graph.Cms` and `EPiServer.Cms.UI.ContentManager` with `AddContentGraph()` /
   `AddContentManager()` in startup.
 - Admin URL: `/ui/CMS` on DXP with Opti ID, `/Optimizely/CMS` when self-hosted.
-- Graph queries, sync and keys: load `optimizely-graph`.
-- `Optimizely.Cms.Odp` (1.1+) or `UNRVLD.ODP.VisitorGroups` means ODP audiences: load
+- Graph queries, sync and keys: load `optimizely-graph`. A CMS 13 site needs its own Graph
+  instance, separate from a CMS 12 one: `optimizely-cms-upgrade` has the steps.
+- `Optimizely.Cms.Odp` (1.1.x or 2.x) or `UNRVLD.ODP.VisitorGroups` means ODP audiences: load
   `optimizely-odp`.
 - `EPiServer.Commerce*` 15.x (Commerce Connect) means Customized Commerce: load
   `optimizely-commerce-customized`.
