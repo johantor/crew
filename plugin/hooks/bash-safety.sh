@@ -8,6 +8,14 @@
 #
 # Fails closed: a guard that can't read its input must block, not pass the
 # command through uninspected. jq is a documented dependency.
+# Claude Code lets a call through on any exit code but 0 or 2, so an unforeseen
+# failure (a bash error under the lib) must become a block, not a pass.
+# shellcheck disable=SC2329 # invoked through the EXIT trap below
+_fail_closed() {
+  local s=$1
+  [ "$s" -eq 0 ] || [ "$s" -eq 2 ] || { echo "Blocked: bash-safety failed unexpectedly (exit $s)." >&2; exit 2; }
+}
+trap '_fail_closed $?' EXIT
 _lib="${BASH_SOURCE[0]%/*}/lib/guard-lib.sh"
 # shellcheck source=plugin/hooks/lib/guard-lib.sh
 # shellcheck disable=SC1090,SC1091

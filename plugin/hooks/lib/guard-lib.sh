@@ -118,12 +118,12 @@ _g_rm_rf="rm[[:space:]]+(${_g_flag}[[:space:]]+)*(${_g_comb}|${_g_rec}[[:space:]
 
 # The rest of the destructive set: force-push via --force or short -f (but not
 # the safe --force-with-lease / --force-if-includes -- `-[A-Za-z]*f` cannot cross
-# their second dash); a redirect into `.env`; a redirect or removal aimed inside
+# their second dash) or a `+refspec` token (`+main` force-updates the ref); a redirect into `.env`; a redirect or removal aimed inside
 # the repository's own `.git/`. `\|?` after every redirect operator covers `>|`,
 # the noclobber override, without which its target hides behind the `|` and the
 # redirect reads as targetless.
 _g_dotgit='\.git/'
-GUARD_RE_DESTRUCTIVE="${_g_rm_rf}"'|git[[:space:]]+push[^;&|]*[[:space:]](--force([^-]|$)|-[A-Za-z]*f)|>>?\|?[[:space:]]*\.env|>>?\|?[^|;&]*'"${_g_dotgit}"'|(^|[[:space:];|&(])rm[[:space:]][^|;&]*'"${_g_dotgit}"
+GUARD_RE_DESTRUCTIVE="${_g_rm_rf}"'|git[[:space:]]+push[^;&|]*[[:space:]](--force([^-]|$)|-[A-Za-z]*f|\+[^[:space:]])|>>?\|?[[:space:]]*\.env|>>?\|?[^|;&]*'"${_g_dotgit}"'|(^|[[:space:];|&(])rm[[:space:]][^|;&]*'"${_g_dotgit}"
 
 # A command position: start of line, or just after a separator. guard_normalize
 # flattens a newline to a space rather than a separator, so a later line does NOT
