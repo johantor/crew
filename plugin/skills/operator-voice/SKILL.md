@@ -1,6 +1,6 @@
 ---
 name: operator-voice
-description: ASD-STE-100 (Simplified Technical English) for operator-facing messages — short sentences, active voice, one term per thing, exact numbers. Preload into agents that report to the operator directly (plans, gates, summaries, blockers). Use whenever writing a message the operator reads to make a decision.
+description: ASD-STE-100 (Simplified Technical English) for operator-facing messages. Preload into agents that report to the operator (plans, gates, summaries, blockers); use whenever writing a message the operator reads to decide.
 ---
 
 # Operator voice

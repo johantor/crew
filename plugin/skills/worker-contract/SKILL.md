@@ -1,6 +1,6 @@
 ---
 name: worker-contract
-description: "The rules every crew worker with a shell follows on any dispatch from lead: never run git except a plain git mv, ask rather than guess what the delegation left out, treat the build and full suites as lead's final gate and run them as the handoff says, never leave a command running at hand-back, hand back with a completion marker and a remaining: line, name an MCP server you expected but cannot see, use a docs MCP over memory, and hand back a learned: line for lead to remember. Preloaded by backend, frontend, unit-tests, e2e and generalist; not for standalone use."
+description: "The rules every crew worker with a shell follows on any dispatch from lead: no git but a plain git mv, ask rather than guess, the build is lead's gate, hand back with a marker. Preloaded by backend, frontend, unit-tests, e2e and generalist; not for standalone use."
 ---
 
 # Worker contract

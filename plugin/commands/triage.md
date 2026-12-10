@@ -1,5 +1,5 @@
 ---
-description: "Post-merge triage. Takes a production signal — a work item/bug report reference, a pasted stack trace or alert, or prose — and returns the code it points at, ranked suspect commits correlated to a deploy changeset, and an explicit confidence, plus a ready-to-paste handoff. Read-only on the code; after an explicit confirmation it posts the finding as a comment on the work item it triaged."
+description: "Post-merge triage. Takes a work item reference, a pasted stack trace or alert, or prose; returns the code it points at, ranked suspect commits, a confidence and a handoff. Read-only on code; posts a work item comment only after confirmation."
 ---
 
 Given `$ARGUMENTS`:

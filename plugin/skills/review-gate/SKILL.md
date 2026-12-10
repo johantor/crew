@@ -1,6 +1,6 @@
 ---
 name: review-gate
-description: "How the crew runs a build, test or lint gate: one build location with one writer at a time, one-shot bounded commands, full strictness with warnings as findings, contention told from a code failure, findings routed to the implementer. Preloaded by lead and loaded by /crew:review, so the rules hold whichever of the two dispatches the gate. Not for standalone use."
+description: "How the crew runs a build, test or lint gate: one writer, one-shot bounded commands, warnings as findings. Preloaded by lead and loaded by /crew:review; not for standalone use."
 ---
 
 # Review gate rules
