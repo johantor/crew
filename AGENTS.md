@@ -35,10 +35,7 @@ reaches users. The `johantor` marketplace is its own repository,
 - `VERIFICATION.md`: the manual scenario matrix. `CLAUDE.md`: how Claude works here, then the code
   map: every agent, command, skill and hook, and how they fit.
 - `.claude/crew.md`: this repo's own crew configuration. The repo carries no hook wiring of its
-  own: work here with `claude --plugin-dir plugin`. `.claude/settings.json` sets `"agent":
-  "crew:lead"`, so a session here starts as `lead` when the crew is loaded (`--plugin-dir
-  plugin`, or for a cloud session the crew on your account, per README). Without the crew it
-  starts as the default agent, with no warning. Pass `--agent` to start as another agent.
+  own: work here with `claude --plugin-dir plugin`.
 - `.github/`: `workflows/validate.yml` runs the checks in *Validating changes*;
   `auto-release.yml` tags; `evals.yml` runs the evals when a person starts it or labels a PR `eval`; never a merge gate. `ISSUE_TEMPLATE/` holds the bug and feature forms. `skills/` holds
   the repo's own skills, never shipped: `code-review` (the one review rubric, which Copilot reads
