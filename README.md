@@ -104,8 +104,9 @@ guards apply in every mode.
 <details>
 <summary>Staying in auto mode anyway</summary>
 
-- `/crew:init` writes a `## Crew orchestration` section into `CLAUDE.md` (or `CLAUDE.local.md`),
-  which the classifier reads, so it judges a dispatch by a description, not a bare label.
+- `/crew:init` writes a `## Crew orchestration` section into `CLAUDE.md`, which the classifier
+  reads, so it judges a dispatch by a description, not a bare label. In Local mode the section
+  goes to `CLAUDE.local.md` instead.
 - Describe your project in `autoMode.environment` in `~/.claude/settings.json`, keeping the
   `"$defaults"` entry. The classifier ignores `autoMode` in project settings.
 - A denied dispatch retries once (the `dispatch-denied` hook), then stops and prints these
@@ -165,7 +166,8 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 - **Only `lead` runs git.** Workers are refused every git command but a plain `git mv`. A hook
   refuses any agent's commit on `main`, `master` or `develop`; `lead` and `/crew:pr` also keep
   off your resolved base branch.
-- **No agent writes inside `.git/`.**
+- **No crew agent writes inside `.git/` with `Edit`/`Write`**, except `lead` on
+  `.git/info/exclude`, which `/crew:init` uses.
 - **File-mutating Bash is refused** for agents (`sed -i`, `tee`, a `>` redirect, `cp`/`mv`), so
   every write goes through `Edit`/`Write`, the `.git/` guard and the formatter.
 - **Destructive and hanging commands are refused**: recursive force-`rm` of `/`, `~` or `*`,
