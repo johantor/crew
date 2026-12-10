@@ -123,8 +123,8 @@ By kind:
   `skills:` is the last key (§2g).
 - **Skill**: what an agent gets wrong without it (the trap, the house choice), not what the
   tool's own docs already say. Only what is specific to its tool or product; a rule several
-  workers share lives in the skill they all preload. The description carries the triggers and
-  stays within 300 bytes (§15).
+  workers share lives in the skill they all preload. The description carries the triggers,
+  within the §15 cap.
 - **Test**: `tests-shell` and `test-design`. A new case fails on the base code.
 - **Doc** (this file, `CLAUDE.md`, the READMEs): facts, not history, each one a reader can check
   against a file, and true of the code in the same commit.
