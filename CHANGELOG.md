@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `tests-shell` names the bats traps that pass a broken test or hang a run (`run`, `! cmd`, `[[ ]]` on bash 3.2, `run a | b`, background jobs, `run` under `set -e` in 1.14.0) and the flags that weaken a run (#379).
+- `tests-shell` names the bats traps that pass a broken test or hang a run (`run`, a non-final `! cmd`, `[[ ]]` on bash 3.2, `run a | b`, background jobs, `run` under `set -e` in 1.14.0) and the flags that weaken a run (#379).
 
 ## [13.0.0] - 2026-12-10
 

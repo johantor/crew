@@ -33,12 +33,15 @@ Each of these passes a broken test or hangs the run:
 
 - **`run` always succeeds.** It only records `$status` and `$output`; assert on `$status`, or
   call the command without `run`.
-- **`! cmd` never fails a test.** Use `run ! cmd` (bats 1.5.0+), or `! cmd || false`.
+- **`! cmd` fails a test only as its last line**; anywhere else bash ignores it. Use
+  `run ! cmd` (bats 1.5.0+), or `! cmd || false`.
 - **`[[ … ]]` does not fail a test on bash 3.2**, the macOS default. Append `|| false`.
 - **`run a | b` wraps only `a`;** the pipe runs outside `run`. Use `run bash -c 'a | b'`, or a
   function that holds the pipe.
-- **A background job hangs the run:** it holds bats' output pipe open. Close every FD but stdin,
-  stdout and stderr in the job, and set `BATS_TEST_TIMEOUT` (seconds per test) as the bound.
+- **A background job hangs the run:** it holds bats' output pipe open after its test ends. Close
+  every FD but stdin, stdout and stderr in the job. `BATS_TEST_TIMEOUT` (seconds per test) bounds
+  only a test that is still running; bound the whole suite too, such as `timeout 600 bats tests/`
+  (`gtimeout` on macOS).
 - **bats 1.14.0 makes `run` honour `set -e`** in the functions it calls, so a helper that ran on
   past a failing line now stops there. Read the installed `bats --version` first.
 
