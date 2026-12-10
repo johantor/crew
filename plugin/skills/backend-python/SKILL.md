@@ -42,9 +42,9 @@ or generated directory gets no row rather than a row that reformats it.
 
 The dependency manifest tells you which tool the project uses; use that one and no other:
 
-- `poetry.lock`, `[tool.poetry]`, or a `poetry.core` build backend in `pyproject.toml` → Poetry
-  (`poetry run …`, `poetry add`). Poetry 2 can keep everything in `[project]` with no
-  `[tool.poetry]` table, so the table alone misses it.
+- `poetry.lock`, or `[tool.poetry]` in `pyproject.toml` → Poetry (`poetry run …`, `poetry
+  add`). Poetry 2 can keep everything in `[project]` with no `[tool.poetry]` table, so the table
+  alone misses it. The build backend names no manager: uv can build with `poetry.core`.
 - `uv.lock`, or `[tool.uv]` → uv (`uv run --locked …`, `uv add`).
 - `[tool.pdm]`/`pdm.lock` → PDM.
 - `Pipfile`/`Pipfile.lock` → Pipenv (`pipenv run …`, `pipenv install`).
