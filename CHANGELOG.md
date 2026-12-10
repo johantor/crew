@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.11] - 2026-12-10
+
+### Fixed
+
+- `backend-python` gates run `uv run --locked`, detect Poetry by `poetry.lock` and lint with `ruff format --check`; `tests-pytest` knows pytest 9's config files, `strict` mode, the `[tool:pytest]` setup.cfg section and the async-test traps (#377).
+
 ## [12.14.10] - 2026-12-10
 
 ### Fixed
