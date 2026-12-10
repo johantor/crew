@@ -95,22 +95,11 @@ crew branches and commits its work.
 
 ## Permission mode
 
-**Run the crew in `acceptEdits`** (Shift+Tab), not `auto`. Auto mode drops `Agent` allow rules,
-so every worker dispatch goes to its model classifier, and two identical dispatches can get
-different answers (`Blocked by classifier`) mid-run. Auto mode is the default for new sessions
-on Pro, Max and Team plans, so a fresh install lands there unless you switch. The crew's own
-guards apply in every mode.
+Any mode works, and the crew's own guards apply in each. If auto mode refuses a worker dispatch,
+crew retries it once, then stops and tells you how to unblock it.
 
 <details>
-<summary>Staying in auto mode anyway</summary>
-
-- `/crew:init` writes a `## Crew orchestration` section into `CLAUDE.md`, which the classifier
-  reads, so it judges a dispatch by a description, not a bare label. In Local mode the section
-  goes to `CLAUDE.local.md` instead.
-- Describe your project in `autoMode.environment` in `~/.claude/settings.json`, keeping the
-  `"$defaults"` entry. The classifier ignores `autoMode` in project settings.
-- A denied dispatch retries once (the `dispatch-denied` hook), then stops and prints these
-  options. `/permissions` › Recently denied › `r` reissues one by hand.
+<summary>Headless runs</summary>
 
 **Headless gates** (`claude -p`, CI, a background dispatch) need the gate runner allowed by its
 installed absolute path: `Bash(bash "/abs/path/to/crew/scripts/gate.sh":*)`. This is as wide as
