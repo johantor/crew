@@ -30,8 +30,8 @@ it resolves to. When the dispatch says the build and lint gates run beside you (
   tests is a config problem: the `include`/`testMatch` pattern, or a file name it misses.
   node:test has no list command. With no path it runs its default globs: `*.test.*`,
   `*-test.*`, `*_test.*`, `test-*.*`, `test.*` and every file under a `test/` directory, as
-  `.js`/`.cjs`/`.mjs` and `.ts`/`.cts`/`.mts`. A `*.spec.*` file matches none of them: pass the
-  glob, quoted.
+  `.js`/`.cjs`/`.mjs` and `.ts`/`.cts`/`.mts`. The `.spec` suffix is not one of them: `src/a.spec.ts`
+  is missed, `test/a.spec.ts` runs. Pass the glob, quoted.
 - **Skip mechanism:** `it.skip`/`describe.skip`, `test.skip`; in node:test also the `skip`
   option and `t.skip()`.
 - **One-shot only:** `--watch` never ends, `node --test --watch` included; the guard refuses
