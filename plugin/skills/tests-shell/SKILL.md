@@ -1,6 +1,6 @@
 ---
 name: tests-shell
-description: Shell test conventions — bats where the project uses it, a plain-bash harness otherwise, asserting on both the allow and the block side. Load when the resolved backend stack is shell.
+description: Shell test conventions — bats where the project uses it, a plain-bash harness otherwise, asserting on both the allow and the block side, the bats traps that hang a run or pass falsely, and the flags that weaken a run. Load when the resolved backend stack is shell.
 ---
 
 # Backend tests: shell (bats / plain-bash harness)
@@ -27,6 +27,21 @@ touched**. Assert on the ones that matter and say which:
 everything; one tested only on what it allows will pass while blocking nothing. Every rule needs
 an allow case and a block case, and a new rule lands with both.
 
+## bats traps
+
+Each of these passes a broken test or hangs the run:
+
+- **`run` always succeeds.** It only records `$status` and `$output`; assert on `$status`, or
+  call the command without `run`.
+- **`! cmd` never fails a test.** Use `run ! cmd` (bats 1.5.0+), or `! cmd || false`.
+- **`[[ … ]]` does not fail a test on bash 3.2**, the macOS default. Append `|| false`.
+- **`run a | b` wraps only `a`;** the pipe runs outside `run`. Use `run bash -c 'a | b'`, or a
+  function that holds the pipe.
+- **A background job hangs the run:** it holds bats' output pipe open. Close every FD but stdin,
+  stdout and stderr in the job, and set `BATS_TEST_TIMEOUT` (seconds per test) as the bound.
+- **bats 1.14.0 makes `run` honour `set -e`** in the functions it calls, so a helper that ran on
+  past a failing line now stops there. Read the installed `bats --version` first.
+
 ## Fixtures
 
 Build a throwaway tree per case rather than sharing mutable state between tests. Use the harness's
@@ -51,5 +66,13 @@ The backend test command from crew config is the harness's `run.sh`, or `bats te
   semantics from the outer script; assert on the child's exit code, not the parent's. Keep the
   suite offline and build-free: no network, no package install, no LLM.
 - **Skip mechanism:** `skip` (bats), or a deleted or narrowed assertion in a plain harness.
+- **What weakens a run** (never add one to get green; report one you find in the diff):
+  `--allow-empty-suite` or `BATS_ALLOW_EMPTY_SUITE` (bats 1.14.0 fails a suite with no tests),
+  `BATS_TEST_RETRIES`, `--negative-filter`, and a raised `BATS_TEST_TIMEOUT`.
 
 [bats-core]: https://github.com/bats-core/bats-core
+
+## Sources
+
+- https://bats-core.readthedocs.io/en/stable/gotchas.html
+- https://github.com/bats-core/bats-core/blob/master/docs/CHANGELOG.md
