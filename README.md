@@ -415,6 +415,11 @@ claude plugin uninstall crew@johantor        # remove it
 [board](https://github.com/johantor/board): a local kanban board of every Claude Code session,
 crew runs included (`claude plugin install board@johantor`).
 
+Some roles and rules adapt ideas from these projects (all MIT):
+[pstack](https://github.com/poteto/plugins/tree/main/pstack) by poteto,
+[ECC (everything-claude-code)](https://github.com/affaan-m/ECC) by affaan-m, and
+[skills](https://github.com/mattpocock/skills) by Matt Pocock.
+
 ## License
 
 [Apache-2.0](LICENSE). The plugin collects no data and sends nothing to the maintainers; see
