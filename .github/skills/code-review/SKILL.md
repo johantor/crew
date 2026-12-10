@@ -20,6 +20,10 @@ output format; Copilot reads it directly and Claude Code's `crew-review` skill l
   a reader, an arm of a conditional), and is it deleted here? Is the file easier to act on than
   on the base? A file the diff leaves worse is a Warning on the line that did it. A defect the
   diff did not cause is not a finding: name it under Passed as a follow-up.
+- **The repo meets its own skills.** Read a hook, script or test in the diff against the plugin
+  skill the standard names for it (`backend-shell`, `tests-shell`, `test-design`). A break is a
+  finding on the code, or on the skill when the skill is wrong. A rule that holds for any
+  project on that stack, written into `AGENTS.md` and not into the skill, is a Warning.
 - **Re-review after a push: review the new commits.** Raise an old, unchanged hunk only if it is
   Blocking. Never reopen a resolved thread with the same point reworded.
 - **One root cause, one finding.** When findings share a cause (the same parser, the same

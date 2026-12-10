@@ -87,9 +87,17 @@ git-excludes the same file, so no reader changes, and moves the prose to a git-e
 
 ## What good looks like
 
-One standard for every file here, on top of `engineering-principles`. An author reads it before
-writing; a reviewer reads each touched file whole against it (the rubric, *Scope*). Every line
-names something you can point at, so two readers reach the same verdict.
+One standard for every file here. An author reads it before writing; a reviewer reads each
+touched file whole against it (the rubric, *Scope*). Every line names something you can point
+at, so two readers reach the same verdict.
+
+**The plugin's own skills are the rules here too.** This repo is a shell project that ships
+prompts, so it is held to what crew tells a user's project (all under `plugin/skills/`):
+`engineering-principles` for code, `backend-shell` for a hook or script, `tests-shell` and
+`test-design` for a test, `operator-voice` for a message to the operator. The loop runs both
+ways. Code here that breaks one of them is a finding: fix the code, or fix the skill if the
+skill is wrong. A rule found here that holds for any project on that stack goes into the skill,
+and this file keeps only what is specific to this repo.
 
 Every file:
 
@@ -104,20 +112,19 @@ Every file:
 
 By kind:
 
-- **Hook or script**: Bash (`#!/usr/bin/env bash`), shellcheck-clean and **BSD/macOS-portable**:
-  `mktemp` with an explicit `XXXXXX` template, `[[:space:]]` not `\s`, no GNU-only flags. Quote
-  every expansion, array subscripts included; `if ! var="$(cmd)"` still assigns `var`. A guard
-  runs before every tool call, so it matches with `[[ =~ ]]` and parameter expansion, never a
-  fork per pattern. A validator or guard fails loudly on every path where it cannot verify its
-  claim (a missing or invalid input, an unreachable check), and a refusal says what to run instead.
+- **Hook or script**: `backend-shell`, with bash as the shell (`#!/usr/bin/env bash`) and
+  BSD/macOS as a target. In this repo also: a guard runs before every tool call, so all of it is
+  the hot path and no pattern costs a fork; array subscripts are quoted too;
+  `if ! var="$(cmd)"` still assigns `var`. A validator or guard fails loudly on every path where
+  it cannot verify its claim (a missing or invalid input, an unreachable check), and a refusal
+  says what to run instead.
 - **Agent or command prompt**: the instruction, not the justification (*Prompt design
   rationale*). Markdown with YAML frontmatter in the field shape of its neighbours; in an agent,
   `skills:` is the last key (§2g).
 - **Skill**: what an agent gets wrong without it (the trap, the house choice), not what the
   tool's own docs already say. Only what is specific to its tool or product; a rule several
   workers share lives in the skill they all preload. The description carries the triggers.
-- **Test**: fails on the base code, asserts the output contract and not the implementation, and
-  covers both verdicts of a guard.
+- **Test**: `tests-shell` and `test-design`. A new case fails on the base code.
 - **Doc** (this file, `CLAUDE.md`, the READMEs): facts, not history, each one a reader can check
   against a file, and true of the code in the same commit.
 - **Comment**: *why*, in one or two lines; a longer rationale lives once, here or in the
