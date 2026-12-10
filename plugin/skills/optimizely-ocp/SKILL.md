@@ -1,6 +1,6 @@
 ---
 name: optimizely-ocp
-description: Optimizely Connect Platform (OCP) app conventions — the `app.yml` manifest and file layout, functions and global functions, jobs (prepare and perform, state, the 60-second loop, Quartz cron), lifecycle hooks and OAuth, settings forms and the settings, secrets and key-value stores, data sync sources and destinations, Opal tools on OCP, the `ocp` CLI, versions and app review, testing. Load when a project has an OCP `app.yml`, or references `@zaiusinc/app-sdk`, `@optimizely/ocp-cli`, `@optimizely/ocp-cli-v2`, `ocp-app-sdk validate` or `@optimizely-opal/opal-tool-ocp-sdk`.
+description: Optimizely Connect Platform (OCP) app conventions. Load when a project has an OCP `app.yml`, or references `@zaiusinc/app-sdk`, `@optimizely/ocp-cli`, `@optimizely/ocp-cli-v2`, `ocp-app-sdk validate` or `@optimizely-opal/opal-tool-ocp-sdk`.
 ---
 
 # Optimizely Connect Platform

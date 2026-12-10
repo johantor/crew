@@ -1,6 +1,6 @@
 ---
 name: tests-vitest
-description: Vitest component and unit test conventions — one-shot runs (vitest run), discovery with vitest list, the DOM environment, React Testing Library queries and async patterns, vi.mock hoisting, fake timers with userEvent, what jsdom cannot do, and the flags that weaken a run. Load when the resolved frontend unit test tool is vitest.
+description: Vitest component and unit test conventions with React Testing Library, run one-shot with `vitest run`. Load when the resolved frontend unit test tool is vitest.
 ---
 
 # Frontend unit tests: Vitest

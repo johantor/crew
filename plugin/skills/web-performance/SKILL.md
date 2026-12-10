@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: "Web performance for a public website: Core Web Vitals (LCP, INP, CLS) and their thresholds, images and fonts, JavaScript cost, HTTP and CDN caching, server and CMS rendering cost, and Optimizely Graph query cost. Load when you build or review pages, components, images, caching, data fetching or queries on a public site."
+description: "Web performance for a public website: Core Web Vitals, images and fonts, JavaScript cost, caching, rendering and Optimizely Graph query cost. Load when you build or review pages, components, images, caching, data fetching or queries on a public site."
 ---
 
 # Web performance

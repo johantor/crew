@@ -1,6 +1,6 @@
 ---
 name: tests-cypress
-description: Cypress test conventions — e2e specs and component tests, running one-shot (`cypress run`) and reading the result, the command queue and retry-ability, waiting on aliases instead of time, network stubbing with `cy.intercept` (GraphQL included), programmatic login with `cy.session`, test isolation, `cy.origin`, mounting with `cypress/react`, and the flags and options that weaken a run. Load when the resolved frontend e2e tool is cypress, or when cypress is the resolved frontend unit test tool.
+description: Cypress test conventions for e2e specs and component tests, run one-shot with `cypress run`. Load when the resolved frontend e2e tool is cypress, or when cypress is the resolved frontend unit test tool.
 ---
 
 # Frontend tests: Cypress

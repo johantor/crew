@@ -1,6 +1,6 @@
 ---
 name: tests-jest-frontend
-description: Jest frontend component and unit test conventions — one-shot runs, discovery with --listTests and --findRelatedTests, the jsdom environment, ESM transform errors, React Testing Library queries and async patterns, jest.mock hoisting and the mock-prefix rule, fake timers with userEvent, and the flags that weaken a run. Load when the resolved frontend unit test tool is jest.
+description: Jest frontend component and unit test conventions with React Testing Library, run one-shot. Load when the resolved frontend unit test tool is jest.
 ---
 
 # Frontend unit tests: Jest

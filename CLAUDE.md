@@ -143,8 +143,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `crew:triage finding` comment (#186).
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
-  carries the triggers). This map says who loads a skill and when, never what it says: the
-  skill is the one copy.
+  carries the triggers, within validator §15's cap). This map says who loads a skill and when,
+  never what it says: the skill is the one copy.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the

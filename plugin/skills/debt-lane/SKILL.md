@@ -1,6 +1,6 @@
 ---
 name: debt-lane
-description: "lead's debt lane — pointer-driven tech-debt remediation and dependency upgrades. Use when the task is a pointer to known debt rather than a feature: a suppression (`file:line`), a rule ID (`CS8602`, `no-explicit-any`), a package + target version, or pasted build/lint output; also an audit scope. Classify, enumerate the blast radius, gate, fix in verified batches through the lane workers, commit per batch. An audit scope is `crew:debt-scout`'s, not this skill's."
+description: "lead's debt lane — fix known tech debt in verified batches. Use when the task is a pointer to debt: a suppression (`file:line`), a rule ID (`CS8602`, `no-explicit-any`), a package + target version, or pasted build/lint output. An audit scope is `crew:debt-scout`'s."
 ---
 
 # The debt lane

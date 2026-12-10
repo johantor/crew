@@ -1,6 +1,6 @@
 ---
 name: figma
-description: Reading a Figma design through a Figma MCP server and turning it into CSS facts — the file key and node in a link, fetching one node at a time (outline, context, variables, screenshot), assets, how auto layout, sizing, strokes, text, color, opacity and effects map to CSS, variable modes, components and variants, and which differences are rendering noise. Load when a delegation names a Figma link or node and a Figma MCP is available.
+description: Reading a Figma design through a Figma MCP server and turning it into CSS facts (nodes, variables, auto layout, variants). Load when a delegation names a Figma link or node and a Figma MCP is available.
 ---
 
 # Figma

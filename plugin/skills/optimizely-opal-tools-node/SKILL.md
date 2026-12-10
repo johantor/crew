@@ -1,6 +1,6 @@
 ---
 name: optimizely-opal-tools-node
-description: Mark (formerly Opal) custom tools in Node/TypeScript with `@optimizely-opal/opal-tools-sdk` — Express setup (and the JSON body parser it does not add), registerTool with Zod schemas (not validated at runtime), the @tool decorator, the registry bearer token, user auth, endpoint naming, errors, tests. Load when a project depends on `@optimizely-opal/opal-tools-sdk`; load `optimizely-opal` too.
+description: Mark (formerly Opal) custom tools in Node/TypeScript with `@optimizely-opal/opal-tools-sdk`, on Express. Load when a project depends on `@optimizely-opal/opal-tools-sdk`; load `optimizely-opal` too.
 ---
 
 # Mark (Opal) tools: Node

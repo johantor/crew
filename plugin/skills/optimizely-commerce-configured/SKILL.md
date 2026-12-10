@@ -1,6 +1,6 @@
 ---
 name: optimizely-commerce-configured
-description: Optimizely Configured Commerce (formerly Insite Commerce, `Insite.*` namespaces) conventions — the extensions repository, handler chains, pipelines and DI, custom properties and tables, the Spire front end (blueprints, widgets, front-end handlers), integration jobs and the WIS, the LTS/STS cadence and the .NET 8+ move, the library allowlist, payments, Admin and Storefront API auth, PIM, sandbox and production deploys. Load when a project references `Insite.*` namespaces, `InsiteCommerce.Web`, `@insite/client-framework`, `@insite/mobius`, `src/FrontEnd/modules/blueprints/`, `VersionInfo.yaml`, or an `insitesandbox.com` host.
+description: Optimizely Configured Commerce (formerly Insite Commerce) conventions. Load when a project references `Insite.*` namespaces, `InsiteCommerce.Web`, `@insite/client-framework`, `@insite/mobius`, `src/FrontEnd/modules/blueprints/`, `VersionInfo.yaml`, or an `insitesandbox.com` host.
 ---
 
 # Optimizely Configured Commerce

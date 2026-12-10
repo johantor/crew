@@ -1,6 +1,6 @@
 ---
 name: frontend-react
-description: React frontend stack conventions — React 18 and 19, effects and when not to use one, where state lives, keys, Redux slices and selectors, React 19 actions and refs, the React Compiler and memoization, vanilla JS, HTML, SCSS/CSS, and Vite/npm build specifics. Load when the resolved frontend stack is react.
+description: React frontend stack conventions — React 18 and 19, effects, state, Redux slices and selectors, vanilla JS, HTML, SCSS/CSS, Vite/npm build specifics. Load when the resolved frontend stack is react.
 ---
 
 # Frontend: React

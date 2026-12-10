@@ -1,6 +1,6 @@
 ---
 name: accessibility
-description: "Web accessibility to WCAG 2.2 level AA, the bar the European Accessibility Act (EN 301 549) sets for public websites and e-commerce in the EU: semantics, names and roles, keyboard and focus, contrast, forms and errors, motion, and how to test it. Load when you build, specify or review markup, components, styles or copy."
+description: "Web accessibility to WCAG 2.2 level AA, the bar of the European Accessibility Act (EN 301 549) for public sites and e-commerce in the EU. Load when you build, specify or review markup, components, styles or copy."
 ---
 
 # Accessibility

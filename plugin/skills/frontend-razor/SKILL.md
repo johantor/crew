@@ -1,6 +1,6 @@
 ---
 name: frontend-razor
-description: Razor view (`.cshtml`) conventions for ASP.NET Core MVC — layouts and sections, partials and view components, tag helpers, encoding and XSS, antiforgery, view models, compilation — plus the Optimizely CMS 12/13 view rules (PropertyFor and epi-property, ContentArea and display options, XhtmlString, client resources, edit-mode checks, Visual Builder tag helpers). Load when a .NET project's server-rendered views are `.cshtml`, for the markup (frontend) or the server-side parts of a view (backend).
+description: Razor view (`.cshtml`) conventions for ASP.NET Core MVC, plus the Optimizely CMS 12/13 view rules (PropertyFor, epi-property, ContentArea, XhtmlString, Visual Builder tag helpers). Load when a .NET project's server-rendered views are `.cshtml`, for the markup (frontend) or server side (backend).
 ---
 
 # Razor views

@@ -1,6 +1,6 @@
 ---
 name: optimizely-graph
-description: Optimizely Graph (GraphQL delivery and search for Optimizely CMS) conventions — sync from CMS 12 and 13, the per-type and unified `_Content` schemas, keys and auth, querying from .NET and from a headless front end, preview, caching, search and facets, verifying sync. Load when a project references `Optimizely.Graph.*` or `Optimizely.ContentGraph.*`, `@optimizely/cms-sdk`, or queries `cg.optimizely.com`.
+description: Optimizely Graph (GraphQL delivery and search for Optimizely CMS) conventions. Load when a project references `Optimizely.Graph.*` or `Optimizely.ContentGraph.*`, `@optimizely/cms-sdk`, or queries `cg.optimizely.com`.
 ---
 
 # Optimizely Graph

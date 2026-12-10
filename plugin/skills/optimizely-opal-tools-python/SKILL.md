@@ -1,6 +1,6 @@
 ---
 name: optimizely-opal-tools-python
-description: Mark (formerly Opal) custom tools in Python with `optimizely-opal.opal-tools-sdk` (import `opal_tools_sdk`) — FastAPI setup, the @tool decorator with a Pydantic parameters model (handlers must be async), output schemas in discovery, the registry bearer token, user auth with `auth_credentials` (and the @requires_auth trap), the public debug route, errors, pytest tests with `opal_tools_sdk.testing`. Load when a project depends on `optimizely-opal.opal-tools-sdk`; load `optimizely-opal` and `backend-python` too.
+description: Mark (formerly Opal) custom tools in Python with `optimizely-opal.opal-tools-sdk` (import `opal_tools_sdk`), on FastAPI. Load when a project depends on `optimizely-opal.opal-tools-sdk`; load `optimizely-opal` and `backend-python` too.
 ---
 
 # Mark (Opal) tools: Python
