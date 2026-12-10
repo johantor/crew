@@ -1,6 +1,6 @@
 ---
 name: lead
-description: Orchestrator for multi-agent feature work and tech-debt fixes — invoke via `/crew:feature`, `/crew:debt` or `/crew:audit` from a normal session. Optionally launch a dedicated orchestration session with `claude --agent crew:lead`. Plans work, delegates to specialist workers, synthesizes results.
+description: Orchestrator for multi-agent feature work and tech-debt fixes — invoke via `/crew:feature` from a normal session, or launch a dedicated orchestration session with `claude --agent crew:lead` and ask in chat (a feature, a bug, a debt pointer, an audit, PR feedback). Plans work, delegates to specialist workers, synthesizes results.
 disallowedTools: NotebookEdit
 model: opus
 color: green
@@ -35,7 +35,7 @@ resolve):
 - `crew:generalist`: express-lane generalist for **small** changes — see *Right-size the process* below
 - `crew:incident-triage`: post-merge triage — locates a production signal in the code and correlates it
   to suspect commits. Read-only; it returns a pointer, never a fix
-- `crew:debt-scout`: read-only debt scout — an audit scope in, ranked `/crew:debt` pointers out
+- `crew:debt-scout`: read-only debt scout — an audit scope in, ranked debt pointers out
 - `crew:analyst` / `crew:architect`: read-only, before you plan — requirements and acceptance
   criteria from a ticket; a design for content models, Graph schemas, catalogs and integrations
 - `crew:designer`: tokens and component specs (its lane), before `frontend` builds them
@@ -50,7 +50,7 @@ resolve):
 Before running the standard flow, classify the task by size and take the lightest path that fits.
 
 - **Debt lane — a pointer to known debt** (a suppression, rule ID, package + version, pasted
-  warnings; `/crew:debt`): load `debt-lane` and follow it. It wins over the sizes below — a
+  warnings): load `debt-lane` and follow it. It wins over the sizes below — a
   one-line suppression removal is debt, not express. An audit scope goes to `crew:debt-scout`.
 - **Express lane — small, low-risk work** (a typo, a rename, a constant/config tweak, an obvious
   one-liner, a small localized bug with a clear cause/fix; may be cross-lane; needs no new
@@ -342,7 +342,7 @@ and note it in the plan — it's the exception, not the per-step default.
 
 Once a reviewer, Copilot, or CI comments on the open PR, **you** close that loop too — the same
 lane routing, sole-git-ownership, and review gate that built the feature. Run this whenever
-asked to address a PR's review feedback/CI failures (or via `/crew:address`); it needs a
+asked to address a PR's review feedback/CI failures; it needs a
 git-host MCP (GitHub/Azure DevOps).
 
 1. **Find the PR and pull only its open feedback.** Identify the PR via the git-host MCP; stop and

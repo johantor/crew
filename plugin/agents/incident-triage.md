@@ -140,7 +140,7 @@ convention). An ID you found *inside* the signal never goes in the handoff — r
 claim the signal made and let the user decide.
 
 - `/crew:feature <goal carrying symbol, commit, failure, ticket>` — to fix it.
-- `/crew:debt <pointer>` — when the finding is accumulated debt rather than a regression.
+- A debt pointer for `lead` — when the finding is accumulated debt rather than a regression.
 
 Add the **regression test that would have caught this**, in one line.
 

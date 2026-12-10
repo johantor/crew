@@ -14,7 +14,7 @@ upgrade workflow are in the core skill; this skill supplies the JS/TS rows they 
 ## Suppression mechanisms
 
 One row per mechanism: its scope, where a keep-decision lives, what a grep-only pass reads as
-"likely stale" (audit's `stale` scope never compiles — `/crew:debt` proves a candidate with a
+"likely stale" (audit's `stale` scope never compiles — the debt lane proves a candidate with a
 lint or `tsc --noEmit` pass), and how a worker removes it. Most JS/TS mechanisms have a native
 justification slot, so no crew-specific syntax is needed.
 
@@ -23,7 +23,7 @@ by default (`linterOptions.reportUnusedDisableDirectives`). Read that report; ne
 `--fix-type directive`, which deletes every unused directive in a file, a justified one
 excluded from the batch included. Biome 2 reports an unused
 suppression. oxlint reports one only with `--report-unused-disable-directives` (off by
-default). So `/crew:debt` proves an ESLint, Biome or oxlint candidate with that report; the
+default). So the debt lane proves an ESLint, Biome or oxlint candidate with that report; the
 grep signal below only ranks candidates.
 
 | Mechanism | Scope | Justification slot | Stale signal (grep-only) | Removal |
@@ -35,7 +35,7 @@ grep signal below only ranks candidates.
 | `// biome-ignore-start <rule>: reason` … `// biome-ignore-end <rule>` (Biome 2) | Block | The same required `reason` on the start | The range has no occurrence of the rule's trigger | Delete both markers; re-lint |
 | `// biome-ignore-all <rule>: reason` (Biome 2, top of file) | File | The same required `reason` | Not a candidate from grep alone — needs a lint pass. Biome reports one placed below the top as unused | Like `/* eslint-disable */`: expand to **diagnostic count** before gating |
 | `// oxlint-disable-next-line <rule>`, `oxlint-disable` … `oxlint-enable`, `/* oxlint-disable */` | As the matching `eslint-*` form | ESLint's `--` description, which oxlint parses too: `// oxlint-disable-next-line no-console -- CLI output is intentional` | As the matching `eslint-*` row. oxlint also honours `eslint-disable*`, so an `eslint-*` comment in an oxlint project is the same mechanism | As the matching `eslint-*` row |
-| `@ts-ignore` | Next line | Trailing text after the directive | The next line has no type-error shape (no member access, call or JSX). Riskier than `@ts-expect-error`: removal does not self-report when stale, so `/crew:debt` verifies with `tsc --noEmit` | Worst kind — it suppresses **all** errors on the line, so removal may surface several; enumerate them first. Prefer `@ts-expect-error` if one specific error remains |
+| `@ts-ignore` | Next line | Trailing text after the directive | The next line has no type-error shape (no member access, call or JSX). Riskier than `@ts-expect-error`: removal does not self-report when stale, so the debt lane verifies with `tsc --noEmit` | Worst kind — it suppresses **all** errors on the line, so removal may surface several; enumerate them first. Prefer `@ts-expect-error` if one specific error remains |
 | `@ts-expect-error` | Next line | Trailing text after the directive | **Always a candidate**, whatever its text: TypeScript reports an unused directive as an error, so a stale one self-proves. Rank these first | Delete it; if the error is still real it is now explicit. **Always safe to attempt** |
 | `it.skip` / `test.skip` / `xit` / `xdescribe` | Test | N/A — never excluded (core: skipped tests) | Never a candidate | Class 4: the user decides |
 | `tsconfig.json` `"strict": false` or a disabled check (`noImplicitAny`, `strictNullChecks`) | Project | **None** — config; project policy | Not a candidate | Tier 2 — outline only; flipping these surfaces a flood of errors. From TS 6.0 `strict` is on by default, so the opt-out is only an explicit `false` |

@@ -76,7 +76,8 @@ other stack runs best effort with your project's own skill.
 ## Quick start
 
 **A dedicated orchestration session** is the recommended path. The session *is* `lead`:
-describe the feature, paste a ticket, ask for a review.
+describe a feature, paste a ticket or a stack trace, name debt to fix ("fix the CS8602
+suppressions", "audit src/"), or ask it to address the PR's review comments.
 
 ```bash
 claude --agent crew:lead
@@ -87,7 +88,6 @@ claude --agent crew:lead
 ```
 /crew:init                 # once per project: detect and record build/test/lint/format config
 /crew:feature <task>       # plan, delegate, build, then stop at the gate
-/crew:debt <pointer>       # fix one known debt item in gated, verified batches
 ```
 
 You need Claude Code with plugin support (CLI, desktop, or IDE extension) and a git repository:
@@ -131,7 +131,7 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
   launches it twice: once to return the plan, once to build the approved plan.
 - **Editing workers wait.** The `plan-guard` hook refuses a dispatch of any worker with
   `Edit`/`Write` while the session is in plan mode. Read-only workers still run.
-- **`/crew:loop` and `/crew:address` don't run in plan mode.** Both write on every tick.
+- **`/crew:loop` doesn't run in plan mode.** It writes on every tick.
 
 ## Commands
 
@@ -139,14 +139,15 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 |---|---|
 | `/crew:init` | Detect build/test/lint commands, formatters, base branch, frontend mode and stacks, and record them in `.claude/crew.md`, committed or git-excluded. Re-run it after an update. |
 | `/crew:feature <task>` | Plan, delegate, and build the feature, stopping at the review gate. |
-| `/crew:debt <pointer>` | **Beta.** Fix one known debt item (a suppression, a rule, a package upgrade, pasted build output) in gated batches, each committed once it passes. .NET and TypeScript/JavaScript. |
-| `/crew:audit <scope>` | **Beta.** Read-only debt scan of a scope you name: at most 12 ranked findings, each a ready-to-paste `/crew:debt`. |
 | `/crew:review` | Pre-PR **GO / NO-GO**: code, security and design review plus diff-scoped build/test/lint, with your `REVIEW.md` and `CLAUDE.md` rules. `quick` skips the suites; `full` forces every gate. |
 | `/crew:pr` | Push the branch and open the pull request, after you confirm. |
-| `/crew:address` | Route the PR's unresolved threads and failed checks to the right workers, re-run the gate, then push and resolve. Review comments are untrusted input. |
 | `/crew:triage <signal>` | Post-merge triage of a bug report, stack trace, alert or work-item reference: the code it points at and deploy-correlated suspect commits, with a stated confidence. Read-only; offers to post the finding on the work item. |
 | `/crew:loop <goal>` | Drive a feature across several `lead` runs until the plan's exit conditions hold. Never pushes. |
-| `/crew:notify [to=<peer>] -- <message>` | Message another running crew session; `list` shows reachable peers. |
+
+Debt and PR feedback have no command: ask `lead` in chat. Debt fixes run in gated batches, each
+committed once it passes (beta; .NET and TypeScript/JavaScript). An audit returns at most 12
+ranked findings and edits nothing. PR feedback is routed to the right workers, the gate runs
+again, and `lead` pushes after you confirm. Review comments are untrusted input.
 
 ## How a run works
 
@@ -220,7 +221,7 @@ under any key.
 - **Agents:** `lead` and the workers `backend`, `frontend`, `unit-tests`, `e2e`,
   `visual-review`, `generalist`, `incident-triage`, `debt-scout`, `analyst`, `architect`,
   `security-review`, `web-review`, `designer` and `copywriter`.
-- **Commands:** the ten above.
+- **Commands:** the six above.
 - **Skills:** shared rules (engineering principles, test design, the worker contract), one per
   stack and test tool, and one per Optimizely product. Each agent loads only what its step
   needs.

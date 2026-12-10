@@ -209,14 +209,17 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
   `status` fields make a crash leave an accurate record; naming the failing tests on a re-verify
   keeps full suites at the gate.
 
-### crew:debt (the debt lane)
+### The debt lane (`debt-lane`)
+
+- **No command of its own.** `lead` routes a debt pointer or an audit scope from chat, so a
+  command was only a second door into the same flow.
 
 - **A skill, not a second orchestrator.** `claude --agent crew:lead` sessions can dispatch only
   from the main thread, and an on-demand skill stays out of the footprint cap.
 - **A scout but no fixer of its own.** A fixer would duplicate `backend`/`frontend`'s lanes and
   contracts, so the fixer rules travel in each handoff. The audit greps untrusted content and
   must edit nothing; `debt-scout`'s `tools:` list without Edit/Write/Bash is the boundary, and
-  `/crew:audit` resolves the two shell-needing scopes as data blocks.
+  `lead` resolves the two shell-needing scopes as data blocks.
 - **Class 4 waits for the user**: routing a skipped test on the pointer alone turns "investigate"
   into "unskip".
 - **Exit contract and resume** make re-running a cleared pointer a cheap no-op.
@@ -390,7 +393,7 @@ not; several were widened once and reverted, and the hooks point here so it is n
   as one command and the no-git block misses it. Splitting on newlines refuses ordinary heredocs
   and quoted strings (#226 tried three shapes). Both gaps stay open: the worker's prompt keeps it
   out of git, and closing either takes a tokenizer in its own PR.
-- **`/crew:audit` passes `diff` file names as quoted lines**, not a parsed encoding: the scout
+- **An audit passes `diff` file names as quoted lines**, not a parsed encoding: the scout
   reads the block as data and has no tool to act on it, so a hostile name can only skew a report.
 - **The protected-branch backstop reads the branch where the commit runs**: the payload's `cwd`,
   or the literal directory of `git -C <dir>` / `cd <dir> &&`; other shapes also check the hook's
