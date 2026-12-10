@@ -1,6 +1,6 @@
 ---
 name: optimizely-cms12
-description: Optimizely CMS 12 (PaaS, ASP.NET Core) conventions — content types, blocks, IContentLoader/IContentRepository, rendering, scheduled jobs, init modules, caching, DXP deploys. Load when a project references `EPiServer.CMS*` 12.x. For 13.x load `optimizely-cms13`; for an upgrade from 12 to 13 load `optimizely-cms-upgrade`.
+description: Optimizely CMS 12 (PaaS, ASP.NET Core) conventions. Load when a project references `EPiServer.CMS*` 12.x. For 13.x load `optimizely-cms13`; for an upgrade from 12 to 13 load `optimizely-cms-upgrade`.
 ---
 
 # Optimizely CMS 12

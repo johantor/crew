@@ -1,6 +1,6 @@
 ---
 name: optimizely-opal-tools-dotnet
-description: Mark (formerly Opal) custom tools in C# with `Optimizely.Opal.Tools` — setup on ASP.NET Core, defining a tool and its parameters, the registry bearer token (and the middleware without which every token passes), user auth and `AuthCredentials`, discovery naming quirks, errors, tests. Load when a project references `Optimizely.Opal.Tools`; load `optimizely-opal` too.
+description: Mark (formerly Opal) custom tools in C# with `Optimizely.Opal.Tools`, on ASP.NET Core. Load when a project references `Optimizely.Opal.Tools`; load `optimizely-opal` too.
 ---
 
 # Mark (Opal) tools: .NET

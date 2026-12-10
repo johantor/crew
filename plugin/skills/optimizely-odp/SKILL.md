@@ -1,6 +1,6 @@
 ---
 name: optimizely-odp
-description: Optimizely Data Platform (ODP, formerly Zaius) conventions — the data model (objects, fields, identifiers, identity resolution), sending events and profiles (REST, GraphQL, the JavaScript tag, the Node SDK), real-time audiences and how CMS, Feature Experimentation and Web Experimentation consume them, keys, consent and PII, rate limits, testing without polluting production. Load when a project references `Optimizely.Cms.Odp`, `UNRVLD.ODP.VisitorGroups`, `EPiServer.Commerce.ODP`, `@zaiusinc/node-sdk`, the `zaius` web tag, or an ODP API host.
+description: Optimizely Data Platform (ODP, formerly Zaius) conventions. Load when a project references `Optimizely.Cms.Odp`, `UNRVLD.ODP.VisitorGroups`, `EPiServer.Commerce.ODP`, `@zaiusinc/node-sdk`, the `zaius` web tag, or an ODP API host.
 ---
 
 # Optimizely Data Platform

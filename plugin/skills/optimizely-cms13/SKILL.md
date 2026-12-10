@@ -1,6 +1,6 @@
 ---
 name: optimizely-cms13
-description: Optimizely CMS 13 (.NET 10, PaaS) conventions — content types, Visual Builder experiences/sections/elements, IContentLoader/IContentRepository, applications, Graph delivery, rendering, scheduled jobs, caching, DXP deploys. Load when a project references `EPiServer.CMS*` 13.x. For an upgrade from 12, load `optimizely-cms-upgrade` too.
+description: Optimizely CMS 13 (.NET 10, PaaS) conventions. Load when a project references `EPiServer.CMS*` 13.x. For an upgrade from 12, load `optimizely-cms-upgrade` too.
 ---
 
 # Optimizely CMS 13

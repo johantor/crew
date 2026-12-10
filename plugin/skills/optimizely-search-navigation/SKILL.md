@@ -1,6 +1,6 @@
 ---
 name: optimizely-search-navigation
-description: Optimizely Search & Navigation (formerly Find) on CMS 12 and Customized Commerce — indexing and the conventions API, typed and unified search, filters, facets, best bets and synonyms, limits, and the migration to Optimizely Graph that CMS 13 requires. Load when a project references `EPiServer.Find*`.
+description: Optimizely Search & Navigation (formerly Find) on CMS 12 and Customized Commerce, and the move to Optimizely Graph for CMS 13. Load when a project references `EPiServer.Find*`.
 ---
 
 # Optimizely Search & Navigation

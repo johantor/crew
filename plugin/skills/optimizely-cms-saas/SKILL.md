@@ -1,6 +1,6 @@
 ---
 name: optimizely-cms-saas
-description: Optimizely SaaS CMS conventions — content types defined in code with `@optimizely/cms-sdk` and pushed with `@optimizely/cms-cli`, Visual Builder experiences, sections, elements and display templates, live preview and on-page editing in a Next.js front end, webhooks, environments, keys. Load when a project has `optimizely.config.mjs` or a CMS URL on `*.cms.optimizely.com` and no `EPiServer.CMS*` package. Load `optimizely-graph` too.
+description: Optimizely SaaS CMS conventions (`@optimizely/cms-sdk`, `@optimizely/cms-cli`, Visual Builder, Next.js front end). Load when a project has `optimizely.config.mjs` or a CMS URL on `*.cms.optimizely.com` and no `EPiServer.CMS*` package. Load `optimizely-graph` too.
 ---
 
 # Optimizely SaaS CMS

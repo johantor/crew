@@ -1,6 +1,6 @@
 ---
 name: optimizely-opal
-description: Optimizely Mark (formerly Opal, the Optimizely Agent Platform) concepts and the custom-tool contract that does not depend on an SDK — agents, specialized and workflow agents, skills (formerly instructions), tool types, the discovery endpoint and its JSON, the call and response shapes, registering a tool registry, the registry bearer token and user OAuth with per-requirement `auth_credentials`, hosting, naming, limits, testing, and the SDK table. Load when a project builds or changes a Mark or Opal custom tool (`Optimizely.Opal.Tools`, `@optimizely-opal/opal-tools-sdk`, `optimizely-opal.opal-tools-sdk`, or a hand-written `/discovery` endpoint); when an SDK is used, load its skill too.
+description: Optimizely Mark (formerly Opal) concepts and the SDK-free tool contract. Load when a project builds a Mark or Opal custom tool (`Optimizely.Opal.Tools`, `@optimizely-opal/opal-tools-sdk`, `optimizely-opal.opal-tools-sdk`, or a hand-written `/discovery` endpoint); with an SDK, load its skill too.
 ---
 
 # Optimizely Mark (formerly Opal)

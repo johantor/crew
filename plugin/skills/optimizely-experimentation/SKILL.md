@@ -1,6 +1,6 @@
 ---
 name: optimizely-experimentation
-description: Optimizely Feature Experimentation and Web Experimentation conventions — SDK setup (.NET, JavaScript 6, React 4, Python), datafiles and secure environments, user contexts and decide, bucketing and sticky bucketing, events and shutdown, avoiding flicker, the Web snippet and Performance Edge, QA with allowlists and forced decisions, testing code behind a flag, flag cleanup, CMS content variations. Load when a project references `Optimizely.SDK`, `@optimizely/optimizely-sdk`, `@optimizely/react-sdk`, the Python `optimizely-sdk`, the Web snippet `cdn.optimizely.com/js/<project id>.js`, or a Performance Edge `/edge-client/v1/` script.
+description: Optimizely Feature and Web Experimentation conventions. Load when a project references `Optimizely.SDK`, `@optimizely/optimizely-sdk`, `@optimizely/react-sdk`, the Python `optimizely-sdk`, the Web snippet `cdn.optimizely.com/js/<project id>.js`, or a Performance Edge `/edge-client/v1/` script.
 ---
 
 # Optimizely Experimentation

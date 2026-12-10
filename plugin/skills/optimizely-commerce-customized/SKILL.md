@@ -1,6 +1,6 @@
 ---
 name: optimizely-commerce-customized
-description: Optimizely Commerce Connect (formerly Customized Commerce and Episerver Commerce) on CMS 12 and 13 — versions 14 and 15, catalog content types and MetaDataPlus, markets, prices, inventory, carts and orders with the processor APIs, promotions, payment and shipping plugins, Graph and Search & Navigation for the catalog, the ODP export, PCI and PII, testing, upgrades and deploys. Load when a project references `EPiServer.Commerce*`, `Mediachase.Commerce*`, `Optimizely.Graph.Commerce`, `EPiServer.Find.Commerce`, or an `EcfSqlConnection` connection string.
+description: Optimizely Commerce Connect (formerly Customized Commerce, Episerver Commerce) on CMS 12 and 13. Load when a project references `EPiServer.Commerce*`, `Mediachase.Commerce*`, `Optimizely.Graph.Commerce`, `EPiServer.Find.Commerce`, or an `EcfSqlConnection` connection string.
 ---
 
 # Optimizely Commerce Connect
