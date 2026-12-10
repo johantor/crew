@@ -1,6 +1,6 @@
 ---
 name: tests-playwright
-description: Playwright e2e test conventions — one-shot runs and the HTML report that never exits, discovery with --list, user-facing locators and web-first assertions, network mocking with page.route (GraphQL included), auth through a setup project and storageState, isolation and fixtures, traces and screenshot baselines, and the flags that weaken a run. Load when the resolved frontend e2e tool is playwright.
+description: "Playwright e2e test conventions: one-shot runs, user-facing locators, network mocking with `page.route`, auth through a setup project. Load when the resolved frontend e2e tool is playwright."
 ---
 
 # Frontend e2e tests: Playwright

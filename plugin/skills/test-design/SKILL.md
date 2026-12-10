@@ -1,6 +1,6 @@
 ---
 name: test-design
-description: How to choose and shape the tests a change needs, for any stack and test tool — never thin the existing suite (no deleted, skipped or loosened test without a named behavior change), derive cases from the behavior and its acceptance criteria, cover the edge and failure paths and not only the happy path, prove each test can fail, keep tests deterministic and readable, pick the cheapest level that proves a case, and hand back a case map. Preloaded by unit-tests and e2e; not for standalone use.
+description: How to choose and shape the tests a change needs, for any stack and test tool, and never thin the existing suite. Preloaded by unit-tests and e2e; not for standalone use.
 ---
 
 # Test design
