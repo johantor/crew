@@ -25,10 +25,13 @@ returns `functions` with `endpoint` and `http_method`) loads `optimizely-opal` a
 `/crew:init` proposes: build is the static gate — `mypy .` from a `[tool.mypy]`/`mypy.ini`,
 `pyright` from a `[tool.pyright]`/`pyrightconfig.json`, `none` when neither is configured (a
 confirmed absence, not an open question); test `pytest` when the project has it (a
-`[tool.pytest.ini_options]` table, a `pytest.ini`, or pytest in the dependencies),
-`python -m unittest discover` for a `unittest`-only project, `none` when neither; lint `ruff check .` / `flake8` plus `black --check .` where configured. Every command is
-prefixed with the project's runner when it has one (`poetry run`, `uv run`, `pdm run`, `pipenv
-run`) — a bare `pytest` resolves against whatever interpreter is active. Format matrix rows,
+pytest config file or table — `tests-pytest` lists them — or pytest in the dependencies),
+`python -m unittest discover` for a `unittest`-only project, `none` when neither; lint `ruff check .` / `flake8` plus `black --check .` where configured, and
+`ruff format --check .` when the format matrix gets a `ruff format` row. Every command is
+prefixed with the project's runner when it has one (`poetry run`, `uv run --locked`, `pdm run`,
+`pipenv run`) — a bare `pytest` resolves against whatever interpreter is active. A plain
+`uv run` locks and syncs first, so a gate could rewrite `uv.lock`; `--locked` fails instead
+when the lockfile is out of date. Format matrix rows,
 extensions `py,pyi`, from the package that holds the config: `ruff check --force-exclude --fix
 {file}` for a `[tool.ruff]`/`ruff.toml`/`.ruff.toml`; `ruff format --force-exclude {file}` only with an
 explicit `[tool.ruff.format]`/`[format]` (lint config alone is not a formatting choice);
@@ -39,8 +42,10 @@ or generated directory gets no row rather than a row that reformats it.
 
 The dependency manifest tells you which tool the project uses; use that one and no other:
 
-- `[tool.poetry]` in `pyproject.toml` → Poetry (`poetry run …`, `poetry add`).
-- `uv.lock`, or `[tool.uv]` → uv (`uv run …`, `uv add`).
+- `poetry.lock`, or `[tool.poetry]` in `pyproject.toml` → Poetry (`poetry run …`, `poetry
+  add`). Poetry 2 can keep everything in `[project]` with no `[tool.poetry]` table, so the table
+  alone misses it. The build backend names no manager: uv can build with `poetry.core`.
+- `uv.lock`, or `[tool.uv]` → uv (`uv run --locked …`, `uv add`).
 - `[tool.pdm]`/`pdm.lock` → PDM.
 - `Pipfile`/`Pipfile.lock` → Pipenv (`pipenv run …`, `pipenv install`).
 - `requirements*.txt` with no `pyproject.toml` → pip against the project's venv.

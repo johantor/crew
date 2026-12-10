@@ -7,8 +7,10 @@ description: Python backend test conventions — pytest layout and naming, conft
 
 Detect the test framework from the project:
 
-- `pytest.ini`, a `[tool.pytest.ini_options]` table in `pyproject.toml`, a `[pytest]` section in
-  `setup.cfg`/`tox.ini`, or a `conftest.py` → **pytest**.
+- `pytest.ini`/`.pytest.ini`, `pytest.toml`/`.pytest.toml` (pytest 9), a `[tool.pytest]`
+  (pytest 9, native TOML) or `[tool.pytest.ini_options]` table in `pyproject.toml`, a `[pytest]`
+  section in `tox.ini`, a `[tool:pytest]` section in `setup.cfg`, or a `conftest.py` →
+  **pytest**.
 - Only `unittest.TestCase` subclasses and no pytest configuration → the project is on stdlib
   `unittest`. Write `unittest` tests; pytest can still run them, but don't introduce pytest-only
   constructs into a suite that doesn't use it.
@@ -37,6 +39,13 @@ genuinely expensive, genuinely read-only setup, and never to make an order-depen
 Use `pytest.mark.parametrize` for the same assertion over several inputs rather than a loop inside
 one test — a loop reports one failure and hides the rest.
 
+## Async tests
+
+Since pytest 8.4 an `async def` test fails when no async plugin (pytest-asyncio, anyio) is
+installed; before, it was skipped with a warning. Add the plugin the project already uses, never
+a sync wrapper. pytest-asyncio 1.0 removed the `event_loop` fixture: set the loop's scope with
+`loop_scope=` on the `asyncio` mark, and get the running loop with `asyncio.get_running_loop()`.
+
 ## Running
 
 - **Targeted rerun:** a node id or a `-k` expression — `pytest path/to/test_mod.py::test_name`,
@@ -47,3 +56,6 @@ one test — a loop reports one failure and hides the rest.
 - **Summary line:** a run that collected zero tests exits 5 — the zero-tests failure. `xfail`,
   `xpass` and `skip` counts are results too.
 - **Skip mechanism:** `skip`/`xfail` marks.
+- **Strict mode:** pytest 9's `strict = true` turns on `strict_config`, `strict_markers`,
+  `strict_parametrization_ids` and `strict_xfail`. Never turn it or one of them off to get
+  green: an unknown mark or a passing `xfail` is the finding.

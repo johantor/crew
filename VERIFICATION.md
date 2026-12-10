@@ -123,7 +123,9 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   confirming, a `/crew:feature` dispatch names `backend-<stack>` for `backend` and the matching
   `tests-*` for `unit-tests`. (#285, Python: init proposed `python`, `pytest`, `ruff check .` and
   a `ruff check --fix` format row from a `pyproject.toml` with `[tool.pytest.ini_options]` and
-  `[tool.ruff]`.)
+  `[tool.ruff]`. #377: a Poetry 2 `[project]`-only repo with `poetry.lock` and `pytest.toml` →
+  `poetry run pytest` and `ruff format --check .`; a uv repo with `[tool.pytest]` →
+  `uv run --locked` on every command.)
 - [x] **The CMS version picks the Optimizely skill** — a dotnet scratch repo with
   `EPiServer.CMS` `12.*` → `backend` loads `optimizely-cms12`; the same at `13.*` →
   `optimizely-cms13`; a task to move 12 to 13 also loads `optimizely-cms-upgrade`. (#272: each
