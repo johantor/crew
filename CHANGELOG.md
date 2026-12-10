@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- The `/crew:debt`, `/crew:audit`, `/crew:address` and `/crew:notify` commands. Ask `lead` in a `claude --agent crew:lead` session instead: it routes a debt pointer, an audit scope and PR feedback itself; `debt-lane` now carries the audit dispatch.
+- The `/crew:debt`, `/crew:audit`, `/crew:address` and `/crew:notify` commands. Ask `lead` in a `claude --agent crew:lead` session instead: it routes a debt pointer, an audit scope and PR feedback itself; `debt-lane` now carries the audit dispatch (#421).
 
 ## [12.14.11] - 2026-12-10
 
