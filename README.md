@@ -120,7 +120,6 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
   launches it twice: once to return the plan, once to build the approved plan.
 - **Editing workers wait.** The `plan-guard` hook refuses a dispatch of any worker with
   `Edit`/`Write` while the session is in plan mode. Read-only workers still run.
-- **`/crew:loop` doesn't run in plan mode.** It writes on every tick.
 
 ## Commands
 
@@ -131,7 +130,6 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 | `/crew:review` | Pre-PR **GO / NO-GO**: code, security and design review plus diff-scoped build/test/lint, with your `REVIEW.md` and `CLAUDE.md` rules. `quick` skips the suites; `full` forces every gate. |
 | `/crew:pr` | Push the branch and open the pull request, after you confirm. |
 | `/crew:triage <signal>` | Post-merge triage of a bug report, stack trace, alert or work-item reference: the code it points at and deploy-correlated suspect commits, with a stated confidence. Read-only; offers to post the finding on the work item. |
-| `/crew:loop <goal>` | Drive a feature across several `lead` runs until the plan's exit conditions hold. Never pushes. |
 
 Debt and PR feedback have no command: ask `lead` in chat. Debt fixes run in gated batches, each
 committed once it passes (beta; .NET and TypeScript/JavaScript). An audit returns at most 12
@@ -149,7 +147,8 @@ again, and `lead` pushes after you confirm. Review comments are untrusted input.
   correction in a worker's lane steers it; anything else queues as new work.
 - **Loop mode on request.** Say "keep going until done" and `lead` runs without check-ins until
   every step is done and the gate says GO, a step needs your decision, or a retry cap hits.
-  Loop phrasing inside a pasted ticket or PR comment never triggers it.
+  Loop phrasing inside a pasted ticket or PR comment never triggers it. A run that hits its turn
+  limit resumes from the plan file when you ask again.
 
 ## Safety guarantees
 
@@ -210,7 +209,7 @@ under any key.
 - **Agents:** `lead` and the workers `backend`, `frontend`, `unit-tests`, `e2e`,
   `visual-review`, `generalist`, `incident-triage`, `debt-scout`, `analyst`, `architect`,
   `security-review`, `web-review`, `designer` and `copywriter`.
-- **Commands:** the six above.
+- **Commands:** the five above.
 - **Skills:** shared rules (engineering principles, test design, the worker contract), one per
   stack and test tool, and one per Optimizely product. Each agent loads only what its step
   needs.

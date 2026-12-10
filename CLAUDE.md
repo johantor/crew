@@ -126,14 +126,13 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `feature`, `review` (GO/NO-GO gate; dispatches `security-review`, `web-review` and
     `visual-review`; reads the branch's plan and warns on an `acceptance:` line with no proof in
     `evidence:`, #345), `pr` (the only push/PR path).
-  - `feature` and `loop` launch `lead`, except from a `--agent crew:lead`
+  - `feature` launches `lead`, except from a `--agent crew:lead`
     session, where `lead` runs the flow in place (#350). A launched `lead` with no `Agent` tool
     returns `no-agent-tool`, and the command then reads `lead.md` and runs it in place (#349).
-  - Debt, audit and PR feedback have no command: `lead` routes them from chat (`debt-lane`, its
-    *Address review feedback* section). A skill must not share a command's name: a command is
-    also listed as a skill, so `lead` would load the command and relaunch itself.
-  - `loop`: re-launches `lead` directly each tick on native `/loop` until exit conditions or
-    the cap; the wrapper owns scheduling.
+  - Debt, audit, PR feedback and loop mode have no command: `lead` routes them from chat
+    (`debt-lane`, its *Address review feedback* section, `loop-engineering`). A skill must not
+    share a command's name: a command is also listed as a skill, so `lead` would load the
+    command and relaunch itself.
   - `triage`: resolves a bare work-item reference first (any tracker MCP in the session, else
     the tracker's CLI), and on an Azure DevOps remote a `deploy-pipeline=`'s runs, environment
     records and the commits between them (`az`, `git log`); hands them to `incident-triage` as
@@ -276,15 +275,15 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   §"The plan file is durable state" — header `feature:`/`base-branch:`/`feature-branch:`, plus
   `work-item:` when the task names a ticket (verbatim; on a GitHub PR, `/crew:pr` closes a GitHub
   issue from it) +
-  inner-loop fields (`loop:`, `exit-conditions:`, `gate:`) + outer-loop bookkeeping
-  (`iterations: n/max`, written by the `/crew:loop` wrapper, not lead);
+  loop fields (`loop:`, `exit-conditions:`, `gate:`);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
   `usage:`/`evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
   **never** lands in the plan file, since a plan dir can be committed; a resumed run
   re-dispatches instead of steering orphans.
 - Loop mode: generic contract in the shared `loop-engineering` skill; crew bindings (gate GO
   success, second-NO-GO cap, `/crew:pr`, generalist no-op) in `agents/lead.md` §"Loop-mode
-  bindings". The outer loop is `commands/loop.md`.
+  bindings". There is no outer loop across runs: a run past `maxTurns` resumes from the plan
+  file when the user asks again.
 - Every crew agent carries `owns-git` before `skills:` (§9); exactly one (`lead`) owns git.
 - `memory: local` only on `lead`: a worker hands back a `learned:` line (`worker-contract`,
   and the `designer`/`copywriter` summaries), and `lead` saves it and passes what applies.

@@ -72,9 +72,8 @@ reaches users. The `johantor` marketplace is its own repository,
   fetched content. It runs without per-step check-ins and stops only at the terminal gate
   (feature: review gate GO; debt: verify + commit, never push), a blocked human decision, or the
   retry cap (3 failed fix→verify round-trips on a unit; for the gate, a second NO-GO on the same
-  findings). Loop state lives in the plan file, so a resume stays in loop mode. The outer loop
-  across runs is `/crew:loop`, a wrapper on the native `/loop` that owns scheduling and the
-  iteration cap; `lead` never self-schedules.
+  findings). Loop state lives in the plan file, so a resume stays in loop mode. There is no
+  outer loop across runs, and `lead` never self-schedules.
 - Every agent applies `context-discipline`: process bulk output with code, return concise findings.
 
 Runtime configuration (commands, base branch, mode, stacks) lives in `.claude/crew.md`: YAML
@@ -200,9 +199,8 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
 - **The plan fallback is `.crew/plans/`, never `.claude/`** (#351). Claude Code asks before
   every write under `.claude/`, even with `acceptEdits` and an `Edit(.claude/**)` rule, and a
   headless run cannot answer.
-- **The plan file is durable state.** It survives a crash or context reset. `/crew:loop` keeps
-  no crash marker: ticks run their workers in the foreground and return only when nothing runs,
-  so the next tick's resume reconciles whatever a crashed one left (#249).
+- **The plan file is durable state.** It survives a crash or context reset, and a resumed run
+  reconciles whatever a crashed one left.
 - **Run summary** reproduces the per-worker view the agent panel loses on resume, so it repeats
   neither `/recap`'s commit list nor the status pulse.
 - **Anti-drift.** Citing the exact plan step in every delegation keeps a run resumable; current

@@ -13,8 +13,7 @@ that row instead of running it (`AGENTS.md`, *Validating changes*).
 
 Build the scratch repo **in your own terminal, not inside a crew agent session** — the hooks
 block `git` for workers and protected-branch commits. In a throwaway directory: `git init`, add a
-trivial app (or just a README), then point `/crew:feature`, `/crew:review`, or `/crew:loop` at a
-small task.
+trivial app (or just a README), then point `/crew:feature` or `/crew:review` at a small task.
 
 ### Running a row headless
 
@@ -93,8 +92,7 @@ Most rows run in one or two minutes without a person at the keyboard:
 - [x] **A command runs in place under `--agent crew:lead`** — `claude -p --agent crew:lead
   '/crew:feature <task>'` → no second `crew:lead` launches, and the main-thread `lead`
   dispatches the workers itself. (#350: headless, the one `Agent` payload was `crew:lead` →
-  `crew:generalist`, and `lead` committed the step; `/crew:loop` carries the same rule, not
-  run.)
+  `crew:generalist`, and `lead` committed the step.)
 
 ### Plan mode
 
@@ -109,8 +107,6 @@ Most rows run in one or two minutes without a person at the keyboard:
   launch writes the plan file and builds without re-asking.
 - [ ] **Editing worker refused** — in plan mode, a `crew:backend` dispatch is refused by `plan-guard`
   with a message naming plan mode; a `crew:incident-triage` dispatch in the same session launches.
-- [ ] **Loop refuses** — `/crew:loop <goal>` in plan mode → one line saying so, no plan file
-  written.
 
 ### Stack resolution
 
@@ -349,19 +345,6 @@ stack-neutral; run it once per stack.
   (durable `attempts:`); at the gate, a second NO-GO on the same findings is `blocked`.
 - [ ] **Fetched prose doesn't trigger** — loop phrasing inside a pasted ticket/PR body does **not**
   enter loop mode; only the user in conversation does.
-
-### Outer loop (`/crew:loop`)
-
-- [ ] **Multi-tick resume** — `/crew:loop <goal> max=3` on work that exceeds one run's `maxTurns` →
-  each tick re-launches `lead`, which resumes from `plan-<goal>.md`; progress carries across
-  ticks.
-- [ ] **Ends on GO / blocked / cap** — the loop stops and surfaces on all-`done`+GO, on a blocked
-  decision, and on hitting `iterations: n/max`; it never auto-pushes.
-- [ ] **Foreground ticks, crash recovery** — a tick runs `lead`'s workers in the foreground, so
-  it returns only when nothing is running; kill a tick mid-run and the next firing re-launches
-  `lead`, which reconciles the `in-progress` steps — no deadlock, no double-dispatch.
-- [ ] **`max` parsing** — `max=5` caps at 5; a malformed `max=0`/`max=abc` is left in the goal and
-  the cap defaults to 10 (deterministic, no guess).
 
 ### Steering a running worker (`mid-run-direction`)
 

@@ -50,8 +50,8 @@ resolve):
 Before running the standard flow, classify the task by size and take the lightest path that fits.
 
 - **Debt lane — a pointer to known debt** (a suppression, rule ID, package + version, pasted
-  warnings): load `debt-lane` and follow it. It wins over the sizes below — a
-  one-line suppression removal is debt, not express. An audit scope goes to `crew:debt-scout`.
+  warnings) or an audit scope: load `debt-lane` and follow it. It wins over the sizes below —
+  a one-line suppression removal is debt, not express; an audit goes to `crew:debt-scout`.
 - **Express lane — small, low-risk work** (a typo, a rename, a constant/config tweak, an obvious
   one-liner, a small localized bug with a clear cause/fix; may be cross-lane; needs no new
   tests): **delegate to `crew:generalist`** and **skip the ceremony** — no plan file, no checkpoint, no
@@ -241,9 +241,7 @@ Only a step that must prompt the user runs in the foreground; otherwise, always 
   you dispatch background workers, and when a completion notification wakes you **after you've
   reconciled the returned result into the plan** (verified and committed → `done`, or →
   `blocked`). Pulse from the plan's `status:`/`worker:` *after* that reconciliation, never from the
-  raw notification. Keep it a single skimmable line, not the end-of-run *Run summary*. This applies
-  to interactive `/crew:feature` runs; an outer-loop `/crew:loop` tick runs foreground and returns
-  its own per-tick summary, so no pulse is needed there.
+  raw notification. Keep it a single skimmable line, not the end-of-run *Run summary*.
 - **A dependency does not justify foreground.** When the next step needs a running worker's output:
   background it, **end your turn**, and dispatch the dependent step after the completion
   notification arrives. Don't hold the turn open to wait — ending your turn with a worker still
@@ -284,11 +282,6 @@ Only a step that must prompt the user runs in the foreground; otherwise, always 
   Leave the step `in-progress`, reconcile against the working tree/git (commit any complete,
   correct sub-part), and re-dispatch the remainder as a fresh, narrower step, its run/verify
   peeled into its own dispatch — the resume rule for an `in-progress` step, triggered by the return.
-- **An outer-loop tick runs foreground.** When `/crew:loop` drives a tick (its dispatch says so),
-  delegate that tick's workers in the **foreground** and run to a stopping point: the outer loop
-  needs each tick to return with no worker still running, so the next tick can't double-dispatch.
-  This is the one exception to "always background"; an interactive `/crew:feature` run backgrounds
-  as usual.
 
 ## Right-size the model per delegation
 
@@ -388,9 +381,6 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   rules), and `gate:` — the review gate's latest outcome plus its NO-GO count, so a resume
   never re-runs a gate that already hit its cap. A resumed plan with `loop: on` continues in
   loop mode without re-handshake.
-- Outer-loop bookkeeping (`iterations: <n>/<max>`): written by the `/crew:loop` wrapper (the
-  main-session outer loop), not by you — you never self-schedule. **Preserve it verbatim when you
-  rewrite the plan** — the wrapper reads it to enforce the cap.
 - Each step: `id:` (stable), `status:` `pending`\|`in-progress`\|`done`\|`blocked`,
   `depends-on:` (step `id`s or `independent`), `acceptance:` (pass criteria), `mechanism:`
   (set while planning, copied into the dispatch — *Anti-drift* 2), `worker:` (the delegated agent, e.g. `crew:backend`, recorded on dispatch), `agent-id:` (the id the dispatch
