@@ -40,8 +40,19 @@ coordinate the markup/data contract instead of avoiding the file.
 
 ## Build
 
-Watch/dev forms that never terminate: `nodemon`, a framework's dev server. The lock signature is
-`EBUSY`/`EPERM`/`EACCES`, or a locked `dist`/build output.
+Watch/dev forms that never terminate: `nodemon`, `node --watch`, a framework's dev server. The
+lock signature is `EBUSY`/`EPERM`/`EACCES`, or a locked `dist`/build output.
+
+### Running `.ts` with plain `node`
+
+From Node 22.18 and 23.6, `node file.ts` strips the types and runs the rest, with no type check: only
+`tsc` checks types. It reads no `tsconfig.json`, so `paths` aliases fail (use `#` subpath
+imports or a build step). An `enum`, a `namespace` with runtime code, a parameter property and
+an import alias fail with `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` unless the command passes
+`--experimental-transform-types`. Decorators (NestJS) are a parse error: Node does not transform them. Imports
+need the `.ts` extension, type-only imports need `import type`, and `.tsx` and files under
+`node_modules` are never stripped. A project with any of these runs through its build output or
+a loader such as `tsx`; follow the one it uses.
 
 ### Parallel gates
 
