@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.10] - 2026-12-10
+
+### Fixed
+
+- `tests-node` covers the `node:test` runner (name filter, default globs, `todo` and `--test-force-exit`) and spells Jest 30's `--testPathPatterns`; `backend-node` states the limits of running `.ts` with plain `node` (#376).
+
 ## [12.14.9] - 2026-12-10
 
 ### Fixed
