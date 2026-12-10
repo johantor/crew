@@ -123,7 +123,8 @@ either, and nothing is written into the source tree. Reuse the same `<path>` per
 session and the second run is incremental.
 
 - Build: `dotnet build <sln> --artifacts-path <path>`
-- Test: `dotnet test <sln> --artifacts-path <path>`
+- Test: `dotnet test <sln> --artifacts-path <path>`; in MTP mode (`tests-xunit`, "Two modes"),
+  `dotnet test --solution <sln> --artifacts-path <path>`
 - Lint: `UseArtifactsOutput=true ArtifactsPath=<path> dotnet format <sln> --verify-no-changes`
   (`dotnet format` has no `--artifacts-path`; MSBuild reads the environment instead)
 
@@ -131,7 +132,8 @@ Use the recipe only when **all** of these hold; otherwise run the gates one at a
 run under it passes `nocache` to the gate runner: a result the tree check may still discard is
 never cached, and never answered from the cache.
 
-- The SDK is 8.0 or newer.
+- The SDK is 8.0 or newer, and 11 or newer in MTP mode: before 11, MTP's `dotnet test` has no
+  `--artifacts-path`.
 - The **tree check** has passed this session and not failed since. A repo property
   (`UseArtifactsOutput=false`, `BaseIntermediateOutputPath`, `MSBuildProjectExtensionsPath`, …)
   can send outputs back into the tree, and no list of such properties is complete, so check the
@@ -141,8 +143,8 @@ never cached, and never answered from the cache.
   for the rest of the session, and report the new files without deleting them (they may be the
   developer's).
 - Each configured gate command is exactly `dotnet build`, `dotnet test` or
-  `dotnet format --verify-no-changes`, optionally followed by one solution or project path, and
-  nothing else. Any other flag (`--no-build`, `--no-restore`, `-c Release`, …) or a wrapper script
+  `dotnet format --verify-no-changes`, optionally followed by one solution or project path (in
+  MTP mode, `--solution <sln>` or `--project <csproj>`), and nothing else. Any other flag (`--no-build`, `--no-restore`, `-c Release`, …) or a wrapper script
   means serial. The list is closed on purpose: a flag it does not name is never judged safe.
 
 ### The lock signature
@@ -164,6 +166,8 @@ were building against a location you were not given exclusively.
 - **`--no-restore`.** It reuses whatever restore assets are already on disk (and fails
   outright when there are none), so a stale `project.assets.json` builds against a different
   analyzer set than the developer's own build resolves. Let the gate restore.
+- **An ignored exit code.** In MTP mode, `--ignore-exit-code` (or `TESTINGPLATFORM_EXITCODE_IGNORE`)
+  turns the listed codes into 0: `8` hides a run of zero tests, `2` hides failures.
 - **Verbosity below the default.** `dotnet build`'s default (`minimal`) prints warnings;
   `-v q`/`--verbosity quiet` hides them.
 - **A no-op build.** MSBuild does not re-emit warnings for projects it finds up to date, so

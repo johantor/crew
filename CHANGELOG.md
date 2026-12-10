@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.14.9] - 2026-12-10
+
+### Fixed
+
+- `tests-xunit` and `backend-dotnet` know the MTP mode of `dotnet test`: `--solution`, the xUnit v3 filters, `--artifacts-path` from .NET 11, exit 8 for zero tests and `--ignore-exit-code` as a weakening flag; the VSTest zero-test signal and the xUnit v3 skips are corrected (#375).
+
 ## [12.14.8] - 2026-12-09
 
 ### Fixed
