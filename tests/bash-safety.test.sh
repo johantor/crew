@@ -66,6 +66,25 @@ assert_block "rm -rf / glued to a redirect"  "$HOOK" "$(payload_bash 'rm -rf --n
 assert_block "git push --force"   "$HOOK" "$(payload_bash 'git push --force' crew:lead)"   "unsafe command"
 assert_block "git push -f"        "$HOOK" "$(payload_bash 'git push -f' crew:lead)"         "unsafe command"
 assert_allow "git push --force-with-lease" "$HOOK" "$(payload_bash 'git push --force-with-lease' crew:lead)"
+# A `+` refspec forces the push without a flag.
+for cmd in 'git push origin +main' 'git push origin +HEAD:main' 'git push origin +refs/heads/a:refs/heads/a'; do
+  assert_block "$cmd" "$HOOK" "$(payload_bash "$cmd" crew:lead)" "unsafe command"
+done
+assert_allow "git push -o with a quoted +"            "$HOOK" "$(payload_bash 'git push origin main -o "note +1"' crew:lead)"
+assert_allow "git push --push-option with a quoted +" "$HOOK" "$(payload_bash "git push origin main --push-option='title=a +b'" crew:lead)"
+assert_allow "git push origin main (no +)"           "$HOOK" "$(payload_bash 'git push origin main' crew:lead)"
+assert_allow "git push origin main:release (no +)"    "$HOOK" "$(payload_bash 'git push origin main:release' crew:lead)"
+
+# --- Fail closed on an unforeseen crash ------------------------------------------
+# Claude Code passes any exit but 0 or 2. A copy of the hooks dir whose lib makes
+# guard_agent_type exit 3 (a failure the hook has no branch for) must still block.
+crash_dir="$(new_tmpdir)/hooks"
+cp -R "$HOOKS_DIR" "$crash_dir"
+printf '\nguard_agent_type() { exit 3; }\n' >> "$crash_dir/lib/guard-lib.sh"
+real_hooks="$HOOKS_DIR"
+HOOKS_DIR="$crash_dir"
+assert_block "an unforeseen exit 3 becomes a block" "$HOOK" "$(payload_bash 'git status' crew:lead)" "failed unexpectedly (exit 3)"
+HOOKS_DIR="$real_hooks"
 
 # --- Redirects / .git writes ---------------------------------------------------
 assert_block "redirect into .env"        "$HOOK" "$(payload_bash 'echo secret > .env' crew:backend)"       "unsafe command"

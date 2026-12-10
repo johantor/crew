@@ -35,10 +35,7 @@ reaches users. The `johantor` marketplace is its own repository,
 - `VERIFICATION.md`: the manual scenario matrix. `CLAUDE.md`: how Claude works here, then the code
   map: every agent, command, skill and hook, and how they fit.
 - `.claude/crew.md`: this repo's own crew configuration. The repo carries no hook wiring of its
-  own: work here with `claude --plugin-dir plugin`. `.claude/settings.json` sets `"agent":
-  "crew:lead"`, so a session here starts as `lead` when the crew is loaded (`--plugin-dir
-  plugin`, or for a cloud session the crew on your account, per README). Without the crew it
-  starts as the default agent, with no warning. Pass `--agent` to start as another agent.
+  own: work here with `claude --plugin-dir plugin`.
 - `.github/`: `workflows/validate.yml` runs the checks in *Validating changes*;
   `auto-release.yml` tags; `evals.yml` runs the evals when a person starts it or labels a PR `eval`; never a merge gate. `ISSUE_TEMPLATE/` holds the bug and feature forms. `skills/` holds
   the repo's own skills, never shipped: `code-review` (the one review rubric, which Copilot reads
@@ -423,6 +420,13 @@ not; several were widened once and reverted, and the hooks point here so it is n
   `dotnet watch --help`) stays refused; ask the top-level CLI (`npx playwright help codegen`).
 - **`rm -rf` refuses every target starting with `/`, `~` or `*`**, build dirs included. A
   whole-token match let `/*/` and `/tmp/../*` through (#264). Out-of-tree cleanup is `rm -r`.
+- **The force-push rules read any `git push` text, not a command position, and parse no push
+  arguments.** So `printf %s git push -f …` is refused, and since #425 a `+` word after `git push`
+  counts as a `+refspec` force push: `git push origin +main` and a push option value starting
+  with `+` (`-o +ci.skip`) are refused. The check reads the quote-masked command, so
+  `-o "note +1"` passes; open gap: a quoted refspec (`"+main"`) passes too. Placing arguments by
+  position needs a parser, which this floor avoids; write a printed or `+`-valued command with
+  `Write`.
 - **The `git mv` carve-out reads line starts because it is an allowance**: a false separator can
   only wave through a `git mv` inside a string, never refuse anything. The floor decides *what* a
   `git mv` is, not *whose*: it lets any agent run a plain one. `bash-safety.sh`'s no-git roster

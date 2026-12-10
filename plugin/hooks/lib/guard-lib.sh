@@ -123,6 +123,9 @@ _g_rm_rf="rm[[:space:]]+(${_g_flag}[[:space:]]+)*(${_g_comb}|${_g_rec}[[:space:]
 # the noclobber override, without which its target hides behind the `|` and the
 # redirect reads as targetless.
 _g_dotgit='\.git/'
+# A `+refspec` token (`+main` force-updates the ref) is its own pattern: it matches the
+# quote-masked command, so a `+` inside a push option's quoted text is not a refspec.
+GUARD_RE_PLUS_REFSPEC='git[[:space:]]+push[^;&|]*[[:space:]]\+[^[:space:]]'
 GUARD_RE_DESTRUCTIVE="${_g_rm_rf}"'|git[[:space:]]+push[^;&|]*[[:space:]](--force([^-]|$)|-[A-Za-z]*f)|>>?\|?[[:space:]]*\.env|>>?\|?[^|;&]*'"${_g_dotgit}"'|(^|[[:space:];|&(])rm[[:space:]][^|;&]*'"${_g_dotgit}"
 
 # A command position: start of line, or just after a separator. guard_normalize
@@ -243,6 +246,13 @@ GUARD_RE_TOKEN_MINT="${_g_tokpos}"'(([^[:space:]]*/)?az(\.cmd|\.exe)?[[:space:]]
 
 guard_block_destructive() {
   if [[ $guard_cmd =~ $GUARD_RE_DESTRUCTIVE ]]; then
+    echo "Blocked: unsafe command." >&2
+    exit 2
+  fi
+  # The +refspec arm reads the quote-masked command, so `-o "note +1"` passes and a
+  # quoted `"+main"` passes too (accepted: floors, not sandboxes).
+  guard_mask_quotes "$guard_cmd"
+  if [[ $guard_masked =~ $GUARD_RE_PLUS_REFSPEC ]]; then
     echo "Blocked: unsafe command." >&2
     exit 2
   fi
