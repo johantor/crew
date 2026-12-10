@@ -178,8 +178,11 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     **Deploy and verify**, **Sources** (the docs URL). Each product skill stands alone, so one
     load covers it; a migration between versions is its own skill (`optimizely-cms-upgrade`), a
     move off a product stays in that product's skill (`optimizely-search-navigation` → Graph). Facts
-    come from docs.optimizely.com: re-check a skill's sources when you touch it. Name a
-    neighbour skill only once it ships; a missing skill makes the `Skill` call fail.
+    come from docs.optimizely.com: re-check a skill's sources when you touch it. Any page there
+    reads as Markdown with `.md` added to its URL; `https://docs.optimizely.com/llms.txt` indexes
+    every page but is about 1.3 MB, so grep it, do not read it whole. A skill's `## Sources` keeps
+    the page URL, not the `.md` one. Name a neighbour skill only once it ships; a missing skill
+    makes the `Skill` call fail.
     A non-.NET worker loads `optimizely-graph`, `optimizely-cms-saas`, `optimizely-odp`,
     `optimizely-experimentation`, `optimizely-ocp` and (Spire) `optimizely-commerce-configured`:
     `frontend-headless` names the markers of the first four, `backend-node` those of Graph, ODP,
