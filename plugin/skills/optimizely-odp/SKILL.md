@@ -14,7 +14,8 @@ in the product: the `zaius` global, `zaius_id`, `api.zaius.com`, `app.zaius.com`
 - **Web tag:** a snippet that defines the `zaius` global, loads `/v2/<tracker id>/zaius-min.js`
   (from `cloudfront.net` in the ODP docs; the CMS package uses `tag.odp.optimizely.com`), and
   calls `zaius.event('pageview')`. Cookies: `vuid`, `z_customer_id`.
-- **.NET:** `Optimizely.Cms.Odp` (official; 1.0 supports CMS 12, 1.1+ supports CMS 12 and 13),
+- **.NET:** `Optimizely.Cms.Odp` (official; 1.0 and 1.2.x are CMS 12 only, 1.1.x is CMS 12 and 13,
+  2.x is CMS 13 only; a CMS 13 site on 1.1.x moves to 2.x, not 1.2.x),
   the community `UNRVLD.ODP.VisitorGroups`, and `EPiServer.Commerce.ODP`.
 - **Node:** `@zaiusinc/node-sdk` (3.x needs Node 22+; main export `odp`), keyed by
   `ODP_SDK_API_KEY` (legacy `ZAIUS_SDK_API_KEY`).
@@ -134,5 +135,6 @@ in the product: the `zaius` global, `zaius_id`, `api.zaius.com`, `app.zaius.com`
 ## Sources
 
 https://docs.optimizely.com/data-platform/docs and https://docs.optimizely.com/data-platform/api
-(the API reference), and the Feature and Web Experimentation docs for audience targeting. Hosts
+(the API reference), https://nuget.optimizely.com/packages/optimizely.cms.odp (which CMS each
+package version supports), and the Feature and Web Experimentation docs for audience targeting. Hosts
 and package versions move: re-check them before you rely on one.
