@@ -1,6 +1,6 @@
 ---
 name: design-tokens
-description: Reading a project's design tokens and reporting visual findings in token terms rather than raw pixels — where tokens live per system (CSS custom properties, Tailwind, SCSS, a tokens JSON, Figma variables), which of them survive to runtime, and how to map a measured value back to the token it should have been. Load when checking rendered UI against a design reference.
+description: Reading a project's design tokens (CSS custom properties, Tailwind, SCSS, tokens JSON, Figma variables) and reporting visual findings in token terms, not raw pixels. Load when checking rendered UI against a design reference.
 ---
 
 # Design tokens

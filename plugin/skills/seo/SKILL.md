@@ -1,6 +1,6 @@
 ---
 name: seo
-description: "Search-engine optimization for a public website: titles and meta descriptions, canonical URLs, robots rules, hreflang for locales, structured data (JSON-LD), Open Graph, sitemaps, AI Overviews controls, headings and link text, and what a headless or CMS-driven site gets wrong. Load when you write or review page metadata, routing, page templates or copy on a public site."
+description: "Search-engine optimization for a public website: meta tags, canonical URLs, hreflang, structured data (JSON-LD), sitemaps, and headless/CMS pitfalls. Load when you write or review page metadata, routing, page templates or copy on a public site."
 ---
 
 # SEO

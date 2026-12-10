@@ -1,6 +1,6 @@
 ---
 name: frontend-nextjs
-description: Next.js frontend stack conventions — App Router, Server and Client Components and what may cross the boundary, async request APIs, caching and revalidation in 15 and 16, draft mode for CMS preview, Server Actions as public endpoints, proxy (formerly middleware), metadata, next/image and next/font, environment variables, and build specifics (Turbopack, no next lint in 16). Load when the resolved frontend stack is nextjs.
+description: Next.js frontend stack conventions — App Router, Server and Client Components, caching and revalidation, draft mode, Server Actions, metadata, Turbopack build specifics. Load when the resolved frontend stack is nextjs.
 ---
 
 # Frontend: Next.js
