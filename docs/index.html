@@ -128,17 +128,14 @@
 
     <div class="sec-head" style="margin-top:72px">
       <h2>Commands</h2>
-      <p>Or open a <code>claude --agent crew:lead</code> session and just describe the work.</p>
+      <p>Or open a <code>claude --agent crew:lead</code> session and just describe the work: a feature, a bug, a debt pointer to fix, PR comments to address.</p>
     </div>
     <ul class="cmds">
       <li><code>/crew:init</code><span>Once per project: record the stack, the build, test and lint commands, and the formatters.</span></li>
       <li><code>/crew:feature</code><span>Plan, delegate, build, and stop at the review gate.</span></li>
       <li><code>/crew:review</code><span>GO or NO-GO: code, security and design review, plus build, test and lint.</span></li>
       <li><code>/crew:pr</code><span>Push the branch and open the pull request. The only way out of the machine.</span></li>
-      <li><code>/crew:address</code><span>Route review comments and CI failures back to the crew, then run the gate again.</span></li>
-      <li><code>/crew:debt</code><span>Fix one debt pointer: a suppression, an analyzer rule, a package upgrade. <span class="tag beta">Beta</span></span></li>
       <li><code>/crew:triage</code><span>A bug report, trace or alert → the code and the suspect commits.</span></li>
-      <li><code>/crew:loop</code><span>Run the lead again each tick until the plan's exit conditions are met.</span></li>
     </ul>
   </div>
 </section>

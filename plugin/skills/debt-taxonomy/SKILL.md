@@ -89,10 +89,10 @@ or a framework major is tier 2 — outline, don't apply.
 
 ## Stale-suppression heuristic (audit `stale` scope)
 
-The `/crew:audit stale` scope fans out across every suppression mechanism each loaded
+The audit's `stale` scope fans out across every suppression mechanism each loaded
 per-stack skill declares, filtered to suppressions that look removable. Audit is grep-only
 (`context-discipline`) — true staleness requires a compile, which is too expensive for a
-scout pass. So `stale` reports **candidates**; final proof is left to `/crew:debt`,
+scout pass. So `stale` reports **candidates**; final proof is left to the debt lane,
 where a worker can compile/build and confirm.
 
 Each `debt-taxonomy-<stack>` skill declares, per mechanism, a **grep-only stale signal** — a
@@ -102,7 +102,7 @@ with no parser, no compiler, no AST.
 
 Findings from `stale` scope are classified through the same rubric as any other audit —
 typically rubric class 2 (trivially fixable) and behavior-preserving — and ranked the same
-way. Every finding still emits a ready-to-paste `/crew:debt <pointer>` so the user can
+way. Every finding still emits a ready-to-paste pointer so the user can
 ask a worker to prove the candidate stale and remove it.
 
 ## Classification rubric
@@ -155,8 +155,8 @@ comment is not a legitimacy justification; skipped tests stay **rubric class 4**
 (needs-investigation) and stay in the report however they are annotated.
 
 **`open` respects it too.** When *every* site a pointer resolves to carries a justification,
-`/crew:debt` exits with a one-liner quoting the rationale — same shape as the 0-findings
-exit — and `--force` (a **`/crew:debt`-only** flag; audit has no override, it lists exclusions instead)
+the debt lane exits with a one-liner quoting the rationale — same shape as the 0-findings
+exit — and `--force` (the user's ask, for a fix only; audit has no override, it lists exclusions instead)
 overrides to work it anyway. When only *some* sites are justified, proceed
 with the rest and note the excluded count; a partly-justified rule is still real work.
 

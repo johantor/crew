@@ -109,8 +109,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `frontend` (client-facing layer), `unit-tests`, `e2e`, `visual-review` (no Bash; measures
     computed styles through the browser MCP; `Skill` to load `figma`), `generalist` (express path), `incident-triage`
     (post-merge; no Write/Edit/Bash, history via the git-host MCP), `debt-scout` (no
-    Write/Edit/Bash — `Grep`/`Glob` only, so `/crew:audit` hands it `diff` and `outdated`
-    results as data). Before the plan, read-only: `analyst` (requirements, acceptance criteria,
+    Write/Edit/Bash — `Grep`/`Glob` only, so `lead` hands it `diff` and `outdated`
+    results as data, per `debt-lane`). Before the plan, read-only: `analyst` (requirements, acceptance criteria,
     content needs, tracking plan) and `architect` (`model: opus`; content models, Graph
     schemas, catalogs, integrations). Lane workers with no Bash: `designer` (tokens and specs,
     Figma MCP) and `copywriter` (copy and resource files). Review gates, read-only, dispatched
@@ -125,30 +125,23 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     reads only that file); §5 writes and reconciles; §6 reports MCP namespaces.
   - `feature`, `review` (GO/NO-GO gate; dispatches `security-review`, `web-review` and
     `visual-review`; reads the branch's plan and warns on an `acceptance:` line with no proof in
-    `evidence:`, #345), `pr` (the only push/PR path), `address`.
-  - `feature`, `address`, `debt`, `audit` and `loop` launch `lead`, except from a `--agent crew:lead`
+    `evidence:`, #345), `pr` (the only push/PR path).
+  - `feature` launches `lead`, except from a `--agent crew:lead`
     session, where `lead` runs the flow in place (#350). A launched `lead` with no `Agent` tool
     returns `no-agent-tool`, and the command then reads `lead.md` and runs it in place (#349).
-  - `debt`: routes into `lead`'s debt lane (the `debt-lane` skill), in the foreground so its
-    gates can prompt. The skill must not share a command's name: a command is also listed as a
-    skill, so `lead` would load the command and relaunch itself.
-  - `audit`: launches `debt-scout` (`diff`'s file list and `outdated`'s package-manager output are
-    resolved here first — the scout has no Bash), relays the report, then launches `lead`
-    directly per picked pointer with `debt`'s open-mode instructions, never by nesting
-    `/crew:debt`.
-  - `loop`: re-launches `lead` directly each tick on native `/loop` until exit conditions or
-    the cap; the wrapper owns scheduling.
+  - Debt, audit, PR feedback and loop mode have no command: `lead` routes them from chat
+    (`debt-lane`, its *Address review feedback* section, `loop-engineering`). A skill must not
+    share a command's name: a command is also listed as a skill, so `lead` would load the
+    command and relaunch itself.
   - `triage`: resolves a bare work-item reference first (any tracker MCP in the session, else
     the tracker's CLI), and on an Azure DevOps remote a `deploy-pipeline=`'s runs, environment
     records and the commits between them (`az`, `git log`); hands them to `incident-triage` as
-    data, as `audit` does for the scout; returns `git show` output when the agent ends with
+    data, as `debt-lane` does for the scout; returns `git show` output when the agent ends with
     `diffs-wanted:` (by `SendMessage` with the steer token); then relays the report. Its one
     write: when it resolved a `work-item:`, it offers to post the finding as a comment there,
     behind `AskUserQuestion` (headless posts nothing), and a re-run updates its own
     `crew:triage finding` comment (#186).
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
-  - `notify`: peer-session messaging (#177). A command, since `lead` has no `ListAgents`, so
-    a `--agent crew:lead` session needs an explicit `to=`.
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers).
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice`
@@ -159,7 +152,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     carries, the `<plan-dir>/debt-<slug>.md` ledger with its per-batch `snapshot:`),
     `debt-taxonomy` (rubric, gate, tiers), and `debt-taxonomy-dotnet`/`-typescript`
     (mechanisms, justification slots, recipes). `debt-scout` loads the taxonomy skills too; the
-    audit flow lives in its own prompt.
+    audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
   - Also: `engineering-principles` (the code rules `/crew:review` grades a user's project
     against, with the project's `REVIEW.md` and `CLAUDE.md` rules and, on a backend change,
     the `backend-<stack>` skill's *Design judgment* section on top; this repo's own
@@ -282,15 +275,15 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   §"The plan file is durable state" — header `feature:`/`base-branch:`/`feature-branch:`, plus
   `work-item:` when the task names a ticket (verbatim; on a GitHub PR, `/crew:pr` closes a GitHub
   issue from it) +
-  inner-loop fields (`loop:`, `exit-conditions:`, `gate:`) + outer-loop bookkeeping
-  (`iterations: n/max`, written by the `/crew:loop` wrapper, not lead);
+  loop fields (`loop:`, `exit-conditions:`, `gate:`);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
   `usage:`/`evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
   **never** lands in the plan file, since a plan dir can be committed; a resumed run
   re-dispatches instead of steering orphans.
 - Loop mode: generic contract in the shared `loop-engineering` skill; crew bindings (gate GO
   success, second-NO-GO cap, `/crew:pr`, generalist no-op) in `agents/lead.md` §"Loop-mode
-  bindings". The outer loop is `commands/loop.md`.
+  bindings". There is no outer loop across runs: a run past `maxTurns` resumes from the plan
+  file when the user asks again.
 - Every crew agent carries `owns-git` before `skills:` (§9); exactly one (`lead`) owns git.
 - `memory: local` only on `lead`: a worker hands back a `learned:` line (`worker-contract`,
   and the `designer`/`copywriter` summaries), and `lead` saves it and passes what applies.

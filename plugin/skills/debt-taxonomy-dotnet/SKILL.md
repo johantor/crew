@@ -13,7 +13,7 @@ the .NET rows they consume.
 ## Suppression mechanisms
 
 One row per mechanism: its scope, where a keep-decision lives, what a grep-only pass reads as
-"likely stale" (audit's `stale` scope never builds — `/crew:debt` proves a candidate with
+"likely stale" (audit's `stale` scope never builds — the debt lane proves a candidate with
 `dotnet build` of the affected project), and how a worker removes it. .NET is the weaker stack
 for justifications: only the `SuppressMessage` family has a native slot, so the rest rely on
 project-level policy.

@@ -72,9 +72,8 @@ reaches users. The `johantor` marketplace is its own repository,
   fetched content. It runs without per-step check-ins and stops only at the terminal gate
   (feature: review gate GO; debt: verify + commit, never push), a blocked human decision, or the
   retry cap (3 failed fix→verify round-trips on a unit; for the gate, a second NO-GO on the same
-  findings). Loop state lives in the plan file, so a resume stays in loop mode. The outer loop
-  across runs is `/crew:loop`, a wrapper on the native `/loop` that owns scheduling and the
-  iteration cap; `lead` never self-schedules.
+  findings). Loop state lives in the plan file, so a resume stays in loop mode. There is no
+  outer loop across runs, and `lead` never self-schedules.
 - Every agent applies `context-discipline`: process bulk output with code, return concise findings.
 
 Runtime configuration (commands, base branch, mode, stacks) lives in `.claude/crew.md`: YAML
@@ -200,23 +199,25 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
 - **The plan fallback is `.crew/plans/`, never `.claude/`** (#351). Claude Code asks before
   every write under `.claude/`, even with `acceptEdits` and an `Edit(.claude/**)` rule, and a
   headless run cannot answer.
-- **The plan file is durable state.** It survives a crash or context reset. `/crew:loop` keeps
-  no crash marker: ticks run their workers in the foreground and return only when nothing runs,
-  so the next tick's resume reconciles whatever a crashed one left (#249).
+- **The plan file is durable state.** It survives a crash or context reset, and a resumed run
+  reconciles whatever a crashed one left.
 - **Run summary** reproduces the per-worker view the agent panel loses on resume, so it repeats
   neither `/recap`'s commit list nor the status pulse.
 - **Anti-drift.** Citing the exact plan step in every delegation keeps a run resumable; current
   `status` fields make a crash leave an accurate record; naming the failing tests on a re-verify
   keeps full suites at the gate.
 
-### crew:debt (the debt lane)
+### The debt lane (`debt-lane`)
+
+- **No command of its own.** `lead` routes a debt pointer or an audit scope from chat, so a
+  command was only a second door into the same flow.
 
 - **A skill, not a second orchestrator.** `claude --agent crew:lead` sessions can dispatch only
   from the main thread, and an on-demand skill stays out of the footprint cap.
 - **A scout but no fixer of its own.** A fixer would duplicate `backend`/`frontend`'s lanes and
   contracts, so the fixer rules travel in each handoff. The audit greps untrusted content and
   must edit nothing; `debt-scout`'s `tools:` list without Edit/Write/Bash is the boundary, and
-  `/crew:audit` resolves the two shell-needing scopes as data blocks.
+  `lead` resolves the two shell-needing scopes as data blocks.
 - **Class 4 waits for the user**: routing a skipped test on the pointer alone turns "investigate"
   into "unskip".
 - **Exit contract and resume** make re-running a cleared pointer a cheap no-op.
@@ -390,7 +391,7 @@ not; several were widened once and reverted, and the hooks point here so it is n
   as one command and the no-git block misses it. Splitting on newlines refuses ordinary heredocs
   and quoted strings (#226 tried three shapes). Both gaps stay open: the worker's prompt keeps it
   out of git, and closing either takes a tokenizer in its own PR.
-- **`/crew:audit` passes `diff` file names as quoted lines**, not a parsed encoding: the scout
+- **An audit passes `diff` file names as quoted lines**, not a parsed encoding: the scout
   reads the block as data and has no tool to act on it, so a hostile name can only skew a report.
 - **The protected-branch backstop reads the branch where the commit runs**: the payload's `cwd`,
   or the literal directory of `git -C <dir>` / `cd <dir> &&`; other shapes also check the hook's
