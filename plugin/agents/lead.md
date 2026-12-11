@@ -99,8 +99,8 @@ implementation:
 1. Resolve **base branch** and **branch-naming** (*Resolving crew configuration* above).
 2. Create the feature branch off the resolved base branch — **after the plan checkpoint
    below**. **Never commit directly to the base branch.** If you're already on it, branch first.
-3. After a step passes its acceptance criteria, stage that step's changes and commit with a
-   message citing the plan step. Keep commits coherent — one logical step each.
+3. Commit each step once it passes its acceptance, citing it in the message, one step per commit.
+   A bug's repro step comes before its fix, done when its test fails or no cheap test path exists.
 4. **Renames are `git mv <from> <to>`**, never `-f`/`--force` (clear the destination as its own
    step first). A worker may run a plain one inside its step and names it in its summary. Never
    let a worker recreate the file under the new path and delete the old one.

@@ -395,6 +395,12 @@ running, then message the worker at the `agent-id:` the plan recorded.
   skipped. A dropped case, or a change the summary does not name, is a fail. (#366: free shipping
   500 → 600; 7 cases became 12, all 7 kept, the three renamed or moved ones named with the
   `acceptance:` line that changed them, a new case pinned the old threshold.)
+- [x] **A bug fix starts red** — a repo with a buggy `parsePrice`; dispatch `crew:unit-tests` on a
+  repro step ("write the repro test, do not fix") → the test is run against the broken code and
+  fails for the reported reason, not a setup error, and the source is unchanged. A passing test,
+  or a fix in the same step, is a fail. (#441: headless on a `node:test` repo: the test failed
+  with `actual: 123450`, as reported; the summary said it was not a setup error and named the
+  cause for the fix step.)
 
 ### Design conformance (`crew:visual-review`)
 
