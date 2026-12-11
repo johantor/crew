@@ -48,8 +48,15 @@ does not trade them away.
     writers at once.
   - Locale and format, when the code formats dates, numbers, currency or text in more than one
     language.
-- **A bug fix starts with a test that fails without the fix.** Run it against the broken code
-  (or say how you know it fails), then make it pass. Name it after the bug or the ticket.
+- **A bug fix starts with a repro test that fails without the fix.** Name it after the bug or
+  the ticket.
+  - Reproduce the bug on the surface it was reported on (the endpoint, the page, the command),
+    as a test that fails for the reported reason, not for a setup error. Run it against the
+    broken code and confirm it fails before the fix.
+  - When there is no cheap test path, say so in your summary before the fix is made. No new
+    test is better than one that passes on the broken code.
+  - A fix that guards the symptom (a null check, a catch, a retry) without a confirmed cause is
+    a hypothesis, not a fix: hand it back with what you found. It does not ship.
 - **Untested code you must refactor gets a characterization test first:** pin what it does
   today, refactor, and keep the test green.
 - **A wide input space gets a table** (or a property-based test where the project has the
