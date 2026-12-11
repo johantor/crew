@@ -106,6 +106,8 @@ lens before they push.
   A new case must fail on the base code.
 - **Any other behavior change without a test** that would catch its regression is a Warning.
 - **Plugin `CLAUDE.md`** must match the code in the same PR.
+- **A changed fact in a skill adds or confirms its source** in the skill's `## Sources`
+  (`CLAUDE.md`, *Map*). A changed fact with no source there is a Warning.
 
 ## Security and design
 
