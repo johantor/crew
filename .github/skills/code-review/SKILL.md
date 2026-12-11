@@ -86,6 +86,14 @@ lens before they push.
 - **Cross-file wording agrees.** Grep every term the diff changed across the command, its agent
   and the README/AGENTS/CLAUDE/CHANGELOG copies.
 
+## Skill facts (`skills/`)
+
+- **A claim about an external tool, standard or product states where it stops**: the version it
+  holds from and the exceptions its source lists. Open the source the PR, issue or skill cites
+  and read the passage; check "always", "never", "only" and a bare list of options against it.
+- A claim wider than the passage is a Warning. It is Blocking when it makes an agent give a
+  wrong verdict: a conforming control reported as a failure, a setting that does the opposite.
+
 ## Release, tests, docs
 
 - **A change under `plugin/` without a bump**: Warning; Blocking if users miss a fix.
