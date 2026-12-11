@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.0.5] - 2026-12-11
+
+### Fixed
+
+- `optimizely-cms-saas` and `optimizely-graph` cover the `@optimizely/cms-sdk` and `cms-cli` 3.x breaking changes, and front-end hosting deploys with `optimizely-cms-cli deploy` (#380).
+
 ## [13.0.4] - 2026-12-10
 
 ### Fixed
