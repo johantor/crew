@@ -90,6 +90,13 @@ CMS 12. The content model that feeds it belongs to `optimizely-cms12`, `optimize
   `new GraphClient(singleKey, { graphUrl })`, `getContentByPath()`, `getPreviewContent()`. The
   SDK reads no environment variables; the app passes the key and URL in, by convention from
   `OPTIMIZELY_GRAPH_SINGLE_KEY` and `OPTIMIZELY_GRAPH_GATEWAY`. An empty key throws.
+- SDK 3.x groups the client options of `config()`, `new GraphClient()` and `getClient()`:
+  `fragment` (`expandContracts`, `dam`, `richTextFormat`, and `maxThreshold`, the former
+  `maxFragmentThreshold`) and `query` (`cache`, `slot`, `host`). An option left at the top
+  level is ignored: TypeScript reports it, plain JavaScript does not.
+- SDK 3.x fetches only the `json` of a Rich Text property, so code that renders its `html`
+  shows nothing. Render `json` with `<RichText>` (`@optimizely/cms-sdk/react/richText`), or set
+  `fragment.richTextFormat` to `'html'` or `'both'`.
 - Generate types from the live schema (GraphQL Code Generator against the endpoint with the
   single key) rather than writing response types by hand; regenerate after a content type
   change.
@@ -144,6 +151,7 @@ CMS 12. The content model that feeds it belongs to `optimizely-cms12`, `optimize
 
 ## Sources
 
-https://docs.optimizely.com/graph/docs, https://docs.optimizely.com/cms-13/docs/cms-13-and-12-graph-comparison
-and https://docs.optimizely.com/cms-12/docs/install-and-configure-optimizely-graph-on-your-site.
+https://docs.optimizely.com/graph/docs, https://docs.optimizely.com/cms-13/docs/cms-13-and-12-graph-comparison,
+https://docs.optimizely.com/cms-12/docs/install-and-configure-optimizely-graph-on-your-site
+and, for the SDK, https://github.com/episerver/content-js-sdk (`docs/`).
 Limits and SDK method names change between releases: re-check them before you rely on one.

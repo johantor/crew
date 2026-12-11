@@ -21,6 +21,16 @@ caching, sync) is `optimizely-graph`.
   front end whose CMS is CMS 13 uses the SDK sections below (content types, Visual Builder,
   preview); its environments, keys and deploy follow `optimizely-cms13`.
 
+## Version 3
+
+`@optimizely/cms-sdk` and `@optimizely/cms-cli` 3.x break 2.x code; upgrade both together.
+
+- Client options and Rich Text queries changed: `optimizely-graph`, *Headless front ends*.
+- `config push` refuses a content property whose constraint 2.x only warned about
+  (*Content types in code*).
+- A `_section` type's properties are flat on `content`: `content.title`, not
+  `content.component.title`.
+
 ## Content types in code
 
 - Define each type with `contentType({ key, displayName, baseType, properties })` and a shared
@@ -30,8 +40,9 @@ caching, sync) is `optimizely-graph`.
   ['elementEnabled']`; `'sectionEnabled'` makes it usable as a section.
 - Property types: `string`, `richText`, `boolean`, `integer`, `float`, `dateTime`, `url`,
   `link`, `binary`, `json`, `content`, `contentReference`, `array`, `component`. Each `content`
-  or `contentReference` property needs a constraint, either `contentType` alone or
-  `allowedTypes` and/or `restrictedTypes`, or the push fails.
+  or `contentReference` property, array items included, needs exactly one form of constraint,
+  or the push fails: a non-empty `allowedTypes` or `restrictedTypes`, or `contentType` alone on
+  a `contentReference` (on a `content` property it is rejected).
 - **The key is the identity.** It must start with a letter and hold only letters, digits and
   `_`. Never change or reuse a key.
 - Push with the CLI: `config push`, `config pull` to bring the CMS state
@@ -94,9 +105,9 @@ caching, sync) is `optimizely-graph`.
 
 ## Security
 
-- Public: the Graph single key (published content only). Server-side only: the Graph secret, the
-  CMS client ID and secret, the webhook secret. The preview token reaches the editor's browser;
-  keep it out of logs and caches.
+- Public: the Graph single key (published content only). Server-side or CI only: the Graph
+  secret, the CMS client ID and secret, the DXP client secret, the webhook secret. The preview
+  token reaches the editor's browser; keep it out of logs and caches.
 - The SDK refuses HMAC auth in a browser; do not work around it.
 - The management API is rate-limited (100 requests per 10 seconds per IP). A script that pushes
   or deletes in bulk waits on a 429.
@@ -114,10 +125,18 @@ caching, sync) is `optimizely-graph`.
 
 ## Deploy and verify
 
-- Targets: Optimizely Frontend Hosting (Next.js or Astro, deployed with the EpiCloud PowerShell
-  module as a `<name>.head.app.<version>.zip` holding exactly one `package-lock.json` or
-  `yarn.lock`, without `node_modules` or build output; a pnpm project does not deploy there),
-  Vercel or Netlify.
+- Targets: Optimizely front-end hosting (Next.js or Astro), Vercel or Netlify.
+- Front-end hosting: `optimizely-cms-cli deploy --env <env>` (cms-cli 3.1+) builds locally,
+  packages, uploads and completes the deployment. It reads `OPTIMIZELY_DXP_PROJECT_ID`,
+  `OPTIMIZELY_DXP_CLIENT_KEY` and `OPTIMIZELY_DXP_CLIENT_SECRET` (an API key from the DXP
+  portal, not the CMS client that `config push` uses).
+- The project needs `build` and `start` scripts, no `workspace:`, `link:` or `file:`
+  dependency, and exactly one `package-lock.json` or `yarn.lock`. A pnpm project deploys once
+  `npm install --package-lock-only` writes an npm lock file next to `pnpm-lock.yaml`. `/` must
+  return a page: a 404 there adds about 10 minutes to each deployment.
+- The platform sets `OPTIMIZELY_CMS_URL` and `OPTIMIZELY_GRAPH_*` at build and run time. After
+  the first deploy to an environment, add its hostname to the application's `hosts` in
+  `optimizely.config.mjs`, `config push`, and run the Graph reindex job.
 - Push content types to an instance before the front end that needs them deploys there.
 - After a deploy, open a page in the CMS preview, change a field, and confirm the edit
   appears; then publish and confirm the public page updates through the webhook.
