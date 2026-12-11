@@ -144,7 +144,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers, within validator §15's cap). This map says who loads a skill and when,
-  never what it says: the skill is the one copy.
+  never what it says: the skill is the one copy. A skill that states facts about an external
+  tool, standard or product ends with `## Sources`: URLs of primary pages only. Re-check a
+  skill's sources when you touch it. A skill that holds only crew's own rules has none.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
@@ -178,7 +180,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     **Deploy and verify**, **Sources** (the docs URL). Each product skill stands alone, so one
     load covers it; a migration between versions is its own skill (`optimizely-cms-upgrade`), a
     move off a product stays in that product's skill (`optimizely-search-navigation` → Graph). Facts
-    come from docs.optimizely.com: re-check a skill's sources when you touch it. Any page there
+    come from docs.optimizely.com. Any page there
     reads as Markdown with `.md` added to its URL; `https://docs.optimizely.com/llms.txt` indexes
     every page but is about 1.3 MB, so grep it, do not read it whole. A skill's `## Sources` keeps
     the page URL, not the `.md` one. Name a neighbour skill only once it ships; a missing skill
