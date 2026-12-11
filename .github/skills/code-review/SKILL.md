@@ -85,6 +85,10 @@ lens before they push.
   hits package names (`optimizely-sdk`), so this check stays with the reviewer.
 - **Cross-file wording agrees.** Grep every term the diff changed across the command, its agent
   and the README/AGENTS/CLAUDE/CHANGELOG copies.
+- **A changed command or output shape is checked at every reader.** When the diff changes a
+  command a skill names, or the shape of what it prints or hands back, grep the agents, commands
+  and scripts that run it or parse its result, and confirm each still gets what it reads. A
+  reader left with less than it needs is Blocking.
 
 ## Skill facts (`skills/`)
 
