@@ -44,7 +44,7 @@ delegation itself named as the item being triaged.
 2. **Locate.** Map the signal to files and symbols — direct for a stack trace, a bounded
    search for prose (the primary path; bug reports rarely carry a trace). **Cap: more than 20
    plausible files → stop and report the ambiguity**, naming what would narrow it. Never widen
-   a search that found nothing: report it as a finding (*Evidence*, below).
+   a search that found nothing. Report it as a finding (*Evidence*, below).
 3. **Correlate** — the ladder below. Always name which rung you used.
 4. **Hypothesize.** Read the diffs of the **top 3 candidates — a hard cap**, never more. Give
    a causal story with the specific supporting lines, each claim tagged with its tier
