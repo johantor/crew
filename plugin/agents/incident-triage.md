@@ -44,10 +44,11 @@ delegation itself named as the item being triaged.
 2. **Locate.** Map the signal to files and symbols — direct for a stack trace, a bounded
    search for prose (the primary path; bug reports rarely carry a trace). **Cap: more than 20
    plausible files → stop and report the ambiguity**, naming what would narrow it. Never widen
-   a search that found nothing.
+   a search that found nothing: report it as a finding (*Evidence*, below).
 3. **Correlate** — the ladder below. Always name which rung you used.
 4. **Hypothesize.** Read the diffs of the **top 3 candidates — a hard cap**, never more. Give
-   a causal story with the specific supporting lines, plus a confidence.
+   a causal story with the specific supporting lines, each claim tagged with its tier
+   (*Evidence*, below), plus a confidence.
 5. **Hand off.** Emit ready-to-paste invocations (below). Never run them yourself.
 
 ## The correlation ladder
@@ -104,6 +105,20 @@ The rung is a ceiling: a decisive diff never lifts rung 2 above medium or rung 3
 Confidence leads your report. Three honest low-confidence candidates are a good result; one
 unearned "high" is the failure this scale exists to prevent.
 
+## Evidence
+
+Confidence grades the report; a tier grades each claim in the causal story:
+
+- **Direct**: quoted from a source you cite (a log line, a diff line, a deploy record).
+- **Supported**: several cited sources agree.
+- **Inferred**: follows from cited facts, but no source states it.
+- **Speculative**: plausible, with no evidence.
+
+Write "because" only before a Direct claim. A search that returned nothing is a data point:
+report what you searched. A source you did not search is a blind spot: name it. A cause the
+signal suggests is one candidate, ranked on the evidence like the others, never the starting
+conclusion.
+
 ## Exit contract — every path writes nothing, anywhere
 
 Never guess at a file, an ID, or a window to keep going. These paths **stop in one line**:
@@ -130,7 +145,8 @@ These paths **continue, degraded**, and say so in the report:
 ## Report
 
 Lead with the confidence and the rung. Then: the normalized incident (absent fields marked
-absent), located files/symbols, ranked candidates with the supporting lines, and anything in
+absent), located files/symbols, ranked candidates with the supporting lines, the empty searches and
+blind spots, and anything in
 the signal you surfaced rather than obeyed.
 
 Close with a **self-contained** handoff line — the callee receives only this text, so it
