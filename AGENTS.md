@@ -72,7 +72,7 @@ reaches users. The `johantor` marketplace is its own repository,
   fetched content. It runs without per-step check-ins and stops only at the terminal gate
   (feature: review gate GO; debt: verify + commit, never push), a blocked human decision, or the
   retry cap (3 failed fix→verify round-trips on a unit; for the gate, a second NO-GO on the same
-  findings). Loop state lives in the plan file, so a resume stays in loop mode. There is no
+  findings), or no progress (two passes in a row with no unit newly done). Loop state lives in the plan file, so a resume stays in loop mode. There is no
   outer loop across runs, and `lead` never self-schedules.
 - Every agent applies `context-discipline`: process bulk output with code, return concise findings.
 
