@@ -75,3 +75,17 @@ Read the React version in `package.json` first: the 19 rules below do not apply 
 
 Watch/dev/serve forms that never terminate: `npm run dev`, `vite`, `tsc --watch`. The lock
 signature is `EBUSY`/`EPERM`/`EACCES`, or a locked `dist`/bundler cache.
+
+## Sources
+
+- https://react.dev/learn/you-might-not-need-an-effect.md
+- https://react.dev/learn/synchronizing-with-effects.md
+- https://react.dev/reference/react/StrictMode.md
+- https://react.dev/learn/rendering-lists.md
+- https://react.dev/blog/2024/12/05/react-19.md
+- https://react.dev/learn/react-compiler/installation.md
+- https://redux.js.org/toolkit/usage/usage-guide
+- https://redux.js.org/usage/deriving-data-selectors
+
+React APIs, compiler setup and Redux Toolkit guidance change between majors: re-check them
+before you rely on one.
