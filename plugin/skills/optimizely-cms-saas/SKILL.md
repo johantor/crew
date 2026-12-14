@@ -143,6 +143,6 @@ caching, sync) is `optimizely-graph`.
 
 ## Sources
 
-https://docs.optimizely.com/cms-saas/docs and https://github.com/episerver/content-js-sdk
+https://docs.optimizely.com/cms-saas/docs.md and https://github.com/episerver/content-js-sdk
 (`docs/`). The SDK changes quickly between major versions: check the installed version's docs
 before you rely on a method name.

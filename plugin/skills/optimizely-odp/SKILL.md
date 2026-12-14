@@ -134,7 +134,8 @@ in the product: the `zaius` global, `zaius_id`, `api.zaius.com`, `app.zaius.com`
 
 ## Sources
 
-https://docs.optimizely.com/data-platform/docs and https://docs.optimizely.com/data-platform/api
-(the API reference), https://nuget.optimizely.com/packages/optimizely.cms.odp (which CMS each
-package version supports), and the Feature and Web Experimentation docs for audience targeting. Hosts
-and package versions move: re-check them before you rely on one.
+https://docs.optimizely.com/data-platform/docs.md and
+https://docs.optimizely.com/data-platform/api.md (the API reference),
+https://nuget.optimizely.com/packages/optimizely.cms.odp (which CMS each package version
+supports), and the Feature and Web Experimentation docs for audience targeting. Hosts and
+package versions move: re-check them before you rely on one.

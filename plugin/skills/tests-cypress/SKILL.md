@@ -96,3 +96,19 @@ visible and enabled), `Cypress.on('uncaught:exception', () => false)` (hides app
 - Assert on what renders and what the component calls: `const onSave = cy.stub().as('onSave')`,
   mount with it, then `cy.get('@onSave').should('have.been.calledWith', { … })`.
 - Stub the network the component calls with `cy.intercept`, as in e2e.
+
+## Sources
+
+- https://docs.cypress.io/app/references/command-line.md
+- https://docs.cypress.io/app/references/configuration.md
+- https://docs.cypress.io/app/core-concepts/retry-ability.md
+- https://docs.cypress.io/app/core-concepts/variables-and-aliases.md
+- https://docs.cypress.io/app/core-concepts/best-practices.md
+- https://docs.cypress.io/app/core-concepts/test-isolation.md
+- https://docs.cypress.io/app/guides/network-requests.md
+- https://docs.cypress.io/api/commands/session.md
+- https://docs.cypress.io/app/guides/cross-origin-testing.md
+- https://docs.cypress.io/app/component-testing/react/api.md
+
+CLI flags, config defaults and the mount import change between majors: re-check them before you
+rely on one.

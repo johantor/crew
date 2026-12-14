@@ -178,3 +178,19 @@ were building against a location you were not given exclusively.
 
 `dotnet build` exits 0 with warnings present. Report every warning — compiler (`CSxxxx`),
 analyzer, and code-style (`IDExxxx`) — and report zero warnings only when the build printed none.
+
+## Sources
+
+- https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection
+- https://learn.microsoft.com/dotnet/core/extensions/dependency-injection/guidelines
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-build
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-run
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-format
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-test-mtp
+- https://learn.microsoft.com/dotnet/core/sdk/artifacts-output
+- https://learn.microsoft.com/visualstudio/msbuild/errors/msb3027
+- https://learn.microsoft.com/nuget/reference/cli-reference/cli-ref-environment-variables
+- https://csharpier.com/docs/CLI
+
+CLI flags, SDK version gates and MSBuild properties change between .NET releases: re-check them
+before you rely on one.

@@ -109,11 +109,11 @@ page views that are miscounted.
 
 ## Sources
 
-- https://docs.optimizely.com/dxp/docs/application-performance-management
-- https://docs.optimizely.com/dxp/docs/consumption-metrics
-- https://docs.optimizely.com/dxp/docs/logging
-- https://docs.optimizely.com/dxp/docs/access-application-insights-api-for-querying-telemetry
-- https://docs.optimizely.com/dxp/cms12-docs/create-an-optimizely-cloud-account
+- https://docs.optimizely.com/dxp/docs/application-performance-management.md
+- https://docs.optimizely.com/dxp/docs/consumption-metrics.md
+- https://docs.optimizely.com/dxp/docs/logging.md
+- https://docs.optimizely.com/dxp/docs/access-application-insights-api-for-querying-telemetry.md
+- https://docs.optimizely.com/dxp/cms12-docs/create-an-optimizely-cloud-account.md
 - https://nuget.optimizely.com/packages/episerver.cloudplatform.cms
 - https://learn.microsoft.com/azure/azure-monitor/app/asp-net-core
 - https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-add-modify

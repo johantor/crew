@@ -74,3 +74,19 @@ skip mechanism), `test.fail` on a test that should pass, a raised `retries` or t
 - **Screenshot baselines** (`toHaveScreenshot`) are per browser and operating system, and the
   first run writes the baseline and fails. Generate baselines where CI runs, mask changing content
   (`mask: [locator]`), and never update a baseline to make a red run green.
+
+## Sources
+
+- https://playwright.dev/docs/running-tests
+- https://playwright.dev/docs/test-cli
+- https://playwright.dev/docs/test-reporters
+- https://playwright.dev/docs/test-webserver
+- https://playwright.dev/docs/test-retries
+- https://playwright.dev/docs/locators
+- https://playwright.dev/docs/test-assertions
+- https://playwright.dev/docs/network
+- https://playwright.dev/docs/auth
+- https://playwright.dev/docs/test-snapshots
+
+CLI flags, reporter behavior and config defaults change between releases: re-check them before you
+rely on one.

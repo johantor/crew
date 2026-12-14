@@ -31,3 +31,13 @@ Search the repo for Optimizely Graph markers yourself: `cg.optimizely.com`, `@op
 - **Routing/states:** client-side routing; handle loading/empty/error/404 explicitly.
 - **SSR/SEO:** respect the repo's Next.js strategy (SSR/SSG/ISR); don't mix paradigms. Metadata comes from the content's SEO fields (`seo` skill).
 - No Razor/`.cshtml`. Coordinate the data contract with the backend agent.
+
+## Sources
+
+- https://docs.optimizely.com/graph/docs/query.md
+- https://docs.optimizely.com/graph/docs/authentication.md
+- https://docs.optimizely.com/graph/docs/webhooks.md
+- https://docs.optimizely.com/graph/docs/live-preview-with-nextjs-headless.md
+- https://docs.optimizely.com/graph/docs/query-a-specific-locale.md
+
+Graph keys, webhooks and preview flows change between releases: re-check them before use.

@@ -76,3 +76,17 @@ Blocking Time as the lab proxy.
 Compare before and after on the changed page: a DevTools performance trace or Lighthouse run
 (mobile, throttled), the network waterfall (count, bytes, cache headers), and the LCP element.
 Report a regression as a number and the metric it moves.
+
+## Sources
+
+- https://web.dev/articles/vitals.md
+- https://web.dev/articles/lcp.md
+- https://web.dev/articles/inp.md
+- https://web.dev/articles/optimize-cls.md
+- https://html.spec.whatwg.org/multipage/urls-and-fetching.html
+- https://www.rfc-editor.org/rfc/rfc9111.txt
+- https://www.rfc-editor.org/rfc/rfc5861.txt
+- https://www.rfc-editor.org/rfc/rfc8246.txt
+- https://docs.optimizely.com/cms-12/docs/object-caching.md
+
+Metric thresholds and cache-header support change over time: re-check them before you rely on one.

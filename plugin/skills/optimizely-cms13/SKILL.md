@@ -123,5 +123,5 @@ the default editing experience.
 
 ## Sources
 
-Verify against https://docs.optimizely.com/cms-13/docs before you rely on version-specific
+Verify against https://docs.optimizely.com/cms-13/docs.md before you rely on version-specific
 details; Visual Builder and Graph change between minor releases.

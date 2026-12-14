@@ -48,3 +48,16 @@ or `npx vitest run`. Read the installed version in `package.json`: defaults chan
   vi.advanceTimersByTime })`, or user events wait forever. Restore real timers in `afterEach`.
 - **Next.js:** an async Server Component cannot be rendered here; test it in e2e. Test the client
   components and the pure functions.
+
+## Sources
+
+- https://vitest.dev/guide/cli.md
+- https://vitest.dev/guide/environment.md
+- https://vitest.dev/api/vi.md
+- https://vitest.dev/guide/migration.md
+- https://testing-library.com/docs/queries/about/
+- https://testing-library.com/docs/dom-testing-library/api-async/
+- https://testing-library.com/docs/user-event/options/
+
+CLI flags, config defaults and the `vi` API change between majors: re-check them before you
+rely on one.

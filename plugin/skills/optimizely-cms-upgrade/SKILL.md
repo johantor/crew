@@ -102,9 +102,9 @@ described in `optimizely-cms13`.
 
 ## Sources
 
-https://docs.optimizely.com/cms-13/docs/breaking-changes-in-cms-13,
-https://docs.optimizely.com/cms-13/docs/api-replacement-map and
-https://docs.optimizely.com/cms-13/docs/upgrade-to-cms-13,
-https://docs.optimizely.com/cms-13/docs/migrate-dam-from-cms-12-to-cms-13 and
-https://docs.optimizely.com/cms-13/docs/project-migration-for-cms-12-with-optimizely-graph; all
+https://docs.optimizely.com/cms-13/docs/breaking-changes-in-cms-13.md,
+https://docs.optimizely.com/cms-13/docs/api-replacement-map.md and
+https://docs.optimizely.com/cms-13/docs/upgrade-to-cms-13.md,
+https://docs.optimizely.com/cms-13/docs/migrate-dam-from-cms-12-to-cms-13.md and
+https://docs.optimizely.com/cms-13/docs/project-migration-for-cms-12-with-optimizely-graph.md; all
 are updated per release.

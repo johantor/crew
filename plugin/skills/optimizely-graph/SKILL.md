@@ -151,7 +151,8 @@ CMS 12. The content model that feeds it belongs to `optimizely-cms12`, `optimize
 
 ## Sources
 
-https://docs.optimizely.com/graph/docs, https://docs.optimizely.com/cms-13/docs/cms-13-and-12-graph-comparison,
-https://docs.optimizely.com/cms-12/docs/install-and-configure-optimizely-graph-on-your-site
+https://docs.optimizely.com/graph/docs.md,
+https://docs.optimizely.com/cms-13/docs/cms-13-and-12-graph-comparison.md,
+https://docs.optimizely.com/cms-12/docs/install-and-configure-optimizely-graph-on-your-site.md
 and, for the SDK, https://github.com/episerver/content-js-sdk (`docs/`).
 Limits and SDK method names change between releases: re-check them before you rely on one.

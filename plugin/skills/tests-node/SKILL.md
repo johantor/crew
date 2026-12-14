@@ -40,3 +40,14 @@ it resolves to. When the dispatch says the build and lint gates run beside you (
   test runs but never changes the exit code, so marking a failing test `todo` hides it.
   `--test-force-exit` exits while handles stay open, which hides a leak or a hung test: ask
   why it is there.
+
+## Sources
+
+- https://nodejs.org/api/test.md
+- https://nodejs.org/api/cli.md
+- https://vitest.dev/guide/cli.md
+- https://jestjs.io/docs/cli
+- https://jestjs.io/docs/configuration
+
+Runner flags and the node:test default globs change between majors: re-check them before you
+rely on one.

@@ -127,3 +127,13 @@ too.
 - Corner smoothing (Figma's squircle corners): CSS has no equivalent, so compare the radius only.
 - A hidden layer in the frame: it is not shown in this state. It can be another state's part, so
   ask before you build it.
+
+## Sources
+
+- https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/
+- https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/
+- https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma
+- https://help.figma.com/hc/en-us/articles/360040451373-Guide-to-auto-layout-in-Figma
+
+Tool names, parameters and defaults change between server versions: re-check them before you
+rely on one.

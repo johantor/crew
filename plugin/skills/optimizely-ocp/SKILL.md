@@ -148,6 +148,6 @@ CMP, ODP) and third parties. The Zaius name remains: `@zaiusinc/*` packages, `fu
 
 ## Sources
 
-https://docs.optimizely.com/optimizely-connect-platform/docs (old docs.developers.optimizely.com
+https://docs.optimizely.com/optimizely-connect-platform/docs.md (old docs.developers.optimizely.com
 links redirect there), the published `@zaiusinc/app-sdk` 3.5.1 and `@optimizely/ocp-cli` 1.4.3,
 and github.com/ZaiusInc/shopify-sync-source-reference-ocp-app. Re-check versions and CLI names.

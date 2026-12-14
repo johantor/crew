@@ -47,3 +47,17 @@ not run.
 - **Skip mechanism:** `Skip = "…"` on the attribute. xUnit v3 adds `SkipUnless`/`SkipWhen` beside
   `Skip`, `Assert.Skip`/`Assert.SkipUnless`/`Assert.SkipWhen` in the test body, and
   `Explicit = true`, which runs the test only when asked for.
+
+## Sources
+
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-test-vstest
+- https://learn.microsoft.com/dotnet/core/tools/dotnet-test-mtp
+- https://learn.microsoft.com/dotnet/core/tools/global-json
+- https://learn.microsoft.com/dotnet/core/testing/selective-unit-tests
+- https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-troubleshooting
+- https://xunit.net/docs/getting-started/v3/microsoft-testing-platform.md
+- https://xunit.net/docs/query-filter-language.md
+- https://xunit.net/docs/getting-started/v3/whats-new.md
+
+Test-runner options, exit codes and xUnit v3 attributes change between releases: re-check them
+before you rely on one.

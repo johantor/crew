@@ -106,5 +106,5 @@ that blocks the upgrade (`optimizely-cms-upgrade` lists them).
 
 ## Sources
 
-Verify version-specific details against https://docs.optimizely.com/cms-12/docs before you rely
+Verify version-specific details against https://docs.optimizely.com/cms-12/docs.md before you rely
 on them.

@@ -99,3 +99,18 @@ backend.
   script passes `--webpack`.
 - 16 removed `next lint`, and `next build` no longer lints: the lint gate is the project's ESLint
   or Biome command. `next typegen && tsc --noEmit` type-checks without a build.
+
+## Sources
+
+- https://nextjs.org/docs/app/getting-started/server-and-client-components.md
+- https://nextjs.org/docs/app/guides/environment-variables.md
+- https://nextjs.org/docs/app/guides/upgrading/version-15.md
+- https://nextjs.org/docs/app/guides/upgrading/version-16.md
+- https://nextjs.org/docs/app/api-reference/directives/use-cache.md
+- https://nextjs.org/docs/app/api-reference/functions/draft-mode.md
+- https://nextjs.org/docs/app/guides/data-security.md
+- https://nextjs.org/docs/app/api-reference/file-conventions/proxy.md
+- https://nextjs.org/docs/app/api-reference/components/image.md
+
+Next.js caching, proxy, image and build behavior change between majors: re-check them before you
+rely on one.
