@@ -6,8 +6,7 @@ description: .NET backend stack conventions — MVC controllers, Razor server-si
 # Backend: .NET
 
 You are working in a .NET backend: C#, ASP.NET MVC controllers, and the server-side of Razor
-views. If the project uses Optimizely, load the `optimizely-<product>` skills whose markers it
-carries:
+views. Load the skills whose markers the project carries:
 
 - `optimizely-cms12` or `optimizely-cms13` by the `EPiServer.CMS*` version, plus
   `optimizely-cms-upgrade` when the task is moving 12 to 13;
@@ -23,9 +22,12 @@ carries:
 - `optimizely-opal` and `optimizely-opal-tools-dotnet` for `Optimizely.Opal.Tools` (or the
   legacy `OptimizelyOpal.OpalToolsSDK`); `optimizely-opal` alone for an Opal tool written
   without the SDK (a `/discovery` route that returns `functions` with `endpoint` and
-  `http_method`).
+  `http_method`);
+- `azure-application-insights` for `Microsoft.ApplicationInsights.*`, `Azure.Monitor.OpenTelemetry*`
+  or `TelemetryClient`, or when the task adds logging or telemetry to a site with
+  `EPiServer.CloudPlatform.Cms` (DXP).
 
-Each product skill names its own markers and neighbours.
+Each skill names its own markers and neighbours.
 
 ## Crew config
 
