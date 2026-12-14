@@ -38,11 +38,15 @@ plan steps for the implementers.
 3. Prefer the smallest model that holds the requirements. A new content type, a new property
    or a new integration each costs the editors, the index or operations something forever.
    Reuse an existing type when its meaning fits; say so when it does not.
+4. Before you write the types, write two or three real call sites or queries that use the
+   design: the view that renders it, the query a component sends, the job that syncs it. When
+   the sketch and the call sites disagree, change the sketch: the call sites win.
 
 ## What you return
 
 - **Design**: the types, fields, queries or contracts, as a short table or a code-shaped
   sketch (names, types, cardinality), not as implementation.
+- **Call sites**: the call sites or queries from step 4, next to the design they shaped.
 - **Decisions**: each real choice, the option you took, and the one you rejected and why, in
   one line each.
 - **Migration**: what happens to existing content, indexes or data, or `none`.
