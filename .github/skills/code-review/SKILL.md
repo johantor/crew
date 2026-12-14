@@ -8,12 +8,15 @@ description: Review a pull request or diff in the crew plugin repository — Bas
 This repo ships Bash hooks, Markdown prompts that agents execute, and JSON manifests. `AGENTS.md` is
 the contributor guide and wins on conflict. Code rules: the `engineering-principles` skill
 (`plugin/skills/engineering-principles/SKILL.md`). This file is the one rubric and owns the
-output format; Copilot reads it directly and Claude Code's `crew-review` skill loads it.
+output format. Every reviewer reads it: Claude Code's `crew-review` skill, its cold readers, and
+a requested Copilot review.
 
 ## Scope: one full pass, then only what changed
 
 - **First review: every changed hunk ends as a finding or a Passed line.** Also read what the
-  diff makes newly reachable: a new caller, a pattern now matched against a different input.
+  diff makes newly reachable: a new caller, a pattern now matched against a different input, a
+  skill or prompt that a new route now loads. For a new route, ask whether each instruction is
+  right for every reader the route sends there.
 - **Read each touched file whole, against the standard** (`AGENTS.md`, *What good looks like*),
   and answer three questions per file. Is each rule still stated once, or did the diff add a
   second copy? What did the change make unnecessary (a test, a doc line, a `VERIFICATION.md` row,
@@ -95,6 +98,7 @@ lens before they push.
 - **A claim about an external tool, standard or product states where it stops**: the version it
   holds from and the exceptions its source lists. Open the source the PR, issue or skill cites
   and read the passage; check "always", "never", "only" and a bare list of options against it.
+  A claim whose source you could not reach is listed under Passed as unchecked, never as passed.
 - A claim wider than the passage is a Warning. It is Blocking when it makes an agent give a
   wrong verdict: a conforming control reported as a failure, a setting that does the opposite.
 
