@@ -53,3 +53,17 @@ or `npx jest`. Check `jest.config.*` (or the `jest` key in `package.json`) for `
   `afterEach`.
 - **Next.js:** an async Server Component cannot be rendered here; test it in e2e. Test the client
   components and the pure functions.
+
+## Sources
+
+- https://jestjs.io/docs/cli
+- https://jestjs.io/docs/configuration
+- https://jestjs.io/docs/es6-class-mocks
+- https://jestjs.io/docs/ecmascript-modules
+- https://jestjs.io/docs/jest-object
+- https://testing-library.com/docs/queries/about/
+- https://testing-library.com/docs/dom-testing-library/api-async/
+- https://testing-library.com/docs/user-event/options/
+
+CLI flags and config keys change between majors (`--testPathPatterns` is new in Jest 30):
+re-check them before you rely on one.
