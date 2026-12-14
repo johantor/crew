@@ -58,8 +58,8 @@ does not trade them away.
   - A fix that guards the symptom (a null check, a catch, a retry) without a confirmed cause is
     a hypothesis, not a fix: hand it back with what you found. It does not ship.
 - **Untested code you must refactor gets a characterization test first:** pin what it does
-  today, refactor, and keep the test green. A type check, a lint run or a build is not one: the
-  pin is a test that exercises the behavior, passes before the change and still passes after.
+  today with a test that exercises the behavior (a type check, a lint run or a build is not
+  one), refactor, and keep the test green.
 - **A wide input space gets a table** (or a property-based test where the project has the
   library), not one hand-picked value.
 
