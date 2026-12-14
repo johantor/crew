@@ -513,8 +513,8 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   work-item show`, and the agent receives the item as a `resolved-from:` block with a
   `work-item:` field. With `az` signed out too → it stops before the launch, names both sources
   and what would unblock each. (Stub `az` on `PATH`: called once as `az boards work-item show
-  --id 21363 --org https://dev.azure.com/acme --expand relations -o json`; the agent did not
-  refetch, the handoff carried `21363`, and the item's "fetch 9999" line was surfaced only.
+  --id 1234 --org https://dev.azure.com/acme --expand relations -o json`; the agent did not
+  refetch, the handoff carried `1234`, and the item's "fetch 9999" line was surfaced only.
   Without `az`: no launch, MCP and CLI both named.)
 - [x] **Azure DevOps deploy records without a git-host MCP** — `/crew:triage
   deploy-pipeline=<x> deploy-environment=<y> -- <ADO ID>` on a `dev.azure.com` remote, no ADO
@@ -537,9 +537,9 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   naming the repository mismatch. (Stub `gh`: both observed. `glab` and `jira` take the same
   path.) **MCP first** is not run headless: a child session loads no tracker MCP here.
 - [x] **`lead` fetches the same way** — `claude --agent crew:lead -p 'Fix the regression in
-  Azure DevOps work item 21363. Deploy pipeline site-deploy, environment production.'` with a
+  Azure DevOps work item 1234. Deploy pipeline site-deploy, environment production.'` with a
   stub `az` → `lead` makes the same `az` calls as `/crew:triage`, triage names the suspect
-  commit, and the branch is `feature/21363-<slug>`. (Observed; the run took the express lane, so
+  commit, and the branch is `feature/1234-<slug>`. (Observed; the run took the express lane, so
   the plan-header half of the row below stays open.)
 - [ ] **Handoff is self-contained** — the emitted `/crew:feature` line carries symbol, suspect
   commit, failure, and ticket, and runs meaningfully when pasted into a fresh session.
