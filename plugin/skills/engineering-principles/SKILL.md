@@ -13,9 +13,9 @@ Defaults, not dogma — when a rule conflicts with the repo's established patter
 - **Small units.** One thing, one reason to change; short functions; composition over inheritance; minimal public surface.
 - **Naming/comments.** Intention-revealing names; comments explain *why*, not *what*; no commented-out code; no TODO graveyards.
 - **Errors.** Fail fast, handle explicitly, validate at boundaries; never silently swallow.
-- **Impossible states.** Make invalid field combinations unrepresentable: a flag plus an optional field (`done: bool` with `doneAt?`) becomes a sum type where the language has one. If a comment must say when a combination is valid, split the type.
-- **Shared state.** Give each writer its own file, key or record and merge where it is read; lock only when a single writer is a real invariant.
-- **Re-runs.** A state-changing operation converges when it runs twice, or restarts after a crash at any point.
+- **Impossible states.** Make invalid field combinations unrepresentable: a flag plus an optional field (`done: bool` with `doneAt?`) becomes a sum type where the language has one. If a comment must say when a combination is valid, split the type. This holds for a type the change adds or reshapes; a persisted or public shape follows *Backward compatibility*.
+- **Shared state.** When several writers share state, give each its own file, key or record and merge where it is read. For one shared record, use an atomic or conditional update (a transaction, an ETag, compare-and-swap) before a lock.
+- **Re-runs.** Make an operation that changes stored or external state (a job, handler, migration or script) reach the same end state when it runs twice, and when it resumes after a crash at any step.
 - **Restart bugs.** When a restart or a cleared cache fixes a bug, suspect stored state before code.
 - **Security.** Treat external input as untrusted — validate and encode at trust boundaries; prefer the framework's safe API (parameterized queries, safe templating) over hand-rolled escaping. Never hardcode or log secrets; least privilege by default.
 - **Observability.** Make failures diagnosable — log with enough context to locate the cause and surface errors where they'll be seen, never bury them. Match the repo's logging idiom; no noisy logging on the happy path.
