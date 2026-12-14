@@ -293,12 +293,32 @@ assert_block "redirect after a bracketed exempt target" "$HOOK" "$(payload_bash 
 assert_block "redirect after a starred exempt target"   "$HOOK" "$(payload_bash 'cmd > /tmp/a*b > src/Foo.cs' crew:backend)"    "$gap"
 assert_allow "bracketed exempt target alone"            "$HOOK" "$(payload_bash 'cmd > /tmp/out[1] > /dev/null' crew:backend)"
 assert_block "tee into a file"        "$HOOK" "$(payload_bash 'cat t | tee src/Foo.cs' crew:backend)" "$gap"
-assert_block "cp into the tree"       "$HOOK" "$(payload_bash 'cp /tmp/x src/Foo.cs' crew:backend)"  "$gap"
 assert_block "mv inside the tree"     "$HOOK" "$(payload_bash 'mv src/a.cs src/b.cs' crew:backend)"  "$gap"
+# A plain `cp`, alone, unquoted, into a relative destination outside `.git/`, passes
+# for any agent: it carries a binary asset that Write cannot.
+plaincp="A plain \`cp"
+assert_allow "cp an asset into the tree"   "$HOOK" "$(payload_bash 'cp /home/dev/brand/logo.woff2 assets/fonts/' crew:frontend)"
+assert_allow "cp several sources, flags"   "$HOOK" "$(payload_bash 'cp -n -p ../brand/a.svg ~/brand/b.svg assets/' crew:backend)"
+assert_allow "cp within the tree"          "$HOOK" "$(payload_bash 'cp src/a.cs src/b.cs' crew:generalist)"
+assert_allow "cp into a dotted directory"  "$HOOK" "$(payload_bash 'cp /tmp/ci.yml .github/workflows/ci.yml' crew:backend)"
+assert_block "cp -r"                       "$HOOK" "$(payload_bash 'cp -r /tmp/brand assets/' crew:backend)"      "$plaincp"
+assert_block "cp -t names the destination" "$HOOK" "$(payload_bash 'cp -t assets/ /tmp/a.svg' crew:backend)"     "$plaincp"
+assert_block "cp to an absolute path"      "$HOOK" "$(payload_bash 'cp a.svg /home/dev/proj/assets/' crew:backend)" "$plaincp"
+assert_block "cp out through .."           "$HOOK" "$(payload_bash 'cp a.svg ../other/' crew:backend)"           "$plaincp"
+assert_block "cp into .git"                "$HOOK" "$(payload_bash 'cp /tmp/hook .git/hooks/pre-commit' crew:backend)" "$plaincp"
+assert_block "cp into a nested .GIT"       "$HOOK" "$(payload_bash 'cp /tmp/x sub/.GIT/config' crew:backend)"   "$plaincp"
+assert_block "cp onto a .git file"         "$HOOK" "$(payload_bash 'cp /tmp/x ./.git' crew:backend)"            "$plaincp"
+assert_block "cp with a glob"              "$HOOK" "$(payload_bash 'cp /tmp/brand/*.svg assets/' crew:backend)"  "$plaincp"
+assert_block "cp with a quoted operand"    "$HOOK" "$(payload_bash 'cp "/tmp/a b.svg" assets/' crew:backend)"    "$plaincp"
+# shellcheck disable=SC2016  # the `$HOME` is command text, not to expand here
+assert_block "cp with an expansion"        "$HOOK" "$(payload_bash 'cp $HOME/a.svg assets/' crew:backend)"      "$plaincp"
+assert_block "cp hiding .git behind a comment" "$HOOK" "$(payload_bash 'cp /tmp/evil .git/hooks/pre-commit # x' crew:backend)" "$plaincp"
+assert_block "cp behind another command"   "$HOOK" "$(payload_bash 'cd /tmp && cp a.svg assets/' crew:backend)"  "$plaincp"
+assert_block "cp then a second line"       "$HOOK" "$(payload_bash $'cp a.svg assets/\ncp b .git/x' crew:backend)" "$plaincp"
 assert_block "patch"                  "$HOOK" "$(payload_bash 'patch -p1 < fix.diff' crew:backend)"  "$gap"
 # A heredoc body is scanned, quoted delimiter or not (AGENTS.md, #295); the refusal names the fix.
 assert_block "angle brackets in a quoted heredoc" "$HOOK" "$(payload_bash $'clip <<\'EOF\'\nmcp__plugin_<plugin>_mssql\nEOF' crew:lead)" "heredoc body is scanned"
-run_hook "$HOOK" "$(payload_bash 'cp /tmp/x src/Foo.cs' crew:backend)"
+run_hook "$HOOK" "$(payload_bash 'cp -r /tmp/x src/' crew:backend)"
 if [[ $_stderr == *heredoc* ]]; then _fail "no heredoc hint without a heredoc (got: $_stderr)"; else _pass; fi
 # `git mv` is a rename recorded in the index, not a write: no bytes change, so no
 # formatter has anything to inspect, and the rename lands in a

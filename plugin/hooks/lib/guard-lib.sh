@@ -221,9 +221,9 @@ GUARD_RE_CAT="${_g_cmdpos}${_g_pfx}"'cat[[:space:]]+[^|><;&]+([[:space:]]*($|[;&
 # flag: short spellings bundle it (`-pi`, `-i.bak`), the long one spells it out,
 # and `--expression` cannot match the short form because [A-Za-z] does not cross
 # the second dash. Destinations are deliberately not analysed: `cp`/`mv` are
-# refused outright, one rule instead of an operand table per command. The one
-# carve-out is a plain `git mv`, for any agent -- a rename, not a write; see
-# guard_block_file_writes.
+# refused outright, one rule instead of an operand table per command. The
+# carve-outs, for any agent, are a plain `git mv` -- a rename, not a write -- and
+# a plain `cp` whose whole shape is matched; see guard_block_file_writes.
 _g_anypos='(^|[[:space:];|&(])'
 GUARD_RE_WRITE_CMD="${_g_anypos}"'(tee|patch|cp|mv)([[:space:]]|$)'"|${_g_anypos}"'(sed|perl|ruby|awk|gawk)[[:space:]]+([^;|&]*[[:space:]])?(-[A-Za-z]*i([[:space:]]|[.=]|$)|--in-place)'
 # A redirect and its target, glued or spaced (`>file`, `>> file`, `2>`, `&>`, and
@@ -409,7 +409,8 @@ guard_mask_quotes() {
 # The heredoc hint names the fix for a documented gap (AGENTS.md, #295).
 guard_write_refuse() {
   local hint=''
-  case "$guard_cmd_raw" in *'<<'*) hint=' A heredoc body is scanned too: write its text with Write to a scratch file and pass the file.' ;; esac
+  case "$1" in cp) hint=" A plain \`cp [-npv] <source>... <dest>\` passes: alone in the command, no quotes, glob, expansion or comment, and a relative destination with no \`..\` or \`.git\`." ;; esac
+  case "$guard_cmd_raw" in *'<<'*) hint+=' A heredoc body is scanned too: write its text with Write to a scratch file and pass the file.' ;; esac
   echo "Blocked: $1 writes a file from Bash, which reaches no Edit|Write hook — the .git/ guard and formatting are wired to Edit/Write, so the write would land unguarded. Use Edit/Write for files in the checkout; send scratch output under /tmp.$hint" >&2
   exit 2
 }
@@ -424,7 +425,8 @@ GUARD_GIT_MV_MASK='@gitmv@'
 # checkout. Callers scope it to agent sessions: the operator's own session has
 # no Edit|Write guard, so it has none to route around.
 #
-# `git mv` is the one carve-out, for every agent. It renames a tracked path and
+# A plain `cp` (guard_is_plain_cp) passes whole, for every agent. `git mv` is the
+# other carve-out, for every agent. It renames a tracked path and
 # records the rename in the index; no bytes change, so there is nothing for a
 # formatter to inspect, and the rename lands in a commit, where
 # it is reviewed. Which agents may run git at all is the roster's policy, after
@@ -446,6 +448,7 @@ GUARD_GIT_MV_MASK='@gitmv@'
 # no longer an operator.
 guard_block_file_writes() {
   local cmd rest target what m ops
+  guard_is_plain_cp && return 0
   cmd="$guard_cmd_raw"
   while [[ $cmd =~ $GUARD_RE_GIT_MV ]]; do
     m="${BASH_REMATCH[0]}"
@@ -498,6 +501,21 @@ _g_mvop='[^]/~[:space:];&|<>$`()"'"'"'\\*?[{}-][^][:space:];&|<>$`()"'"'"'\\*?[{
 GUARD_RE_PLAIN_GIT_MV='^[[:blank:]]*git[[:blank:]]+mv([[:blank:]]+(-[knv]+|--dry-run|--verbose))*([[:blank:]]+'"${_g_mvop}"'){2,}[[:blank:]]*$'
 guard_is_plain_git_mv() {
   [[ $guard_cmd_raw =~ $GUARD_RE_PLAIN_GIT_MV ]] && [[ $guard_cmd_raw != *..* ]]
+}
+
+# guard_is_plain_cp -- true when the whole command, as typed, is one
+# `cp [-n|-p|-v] <source>... <dest>`: no `-r`, `-t` or `-i`, no second command or
+# line, no quoting, variable, glob or brace expansion, and no `#` comment, which
+# would hide the real destination behind the one checked. A source may sit anywhere;
+# the destination is relative, with no `..` and no `.git` segment (case-blind, as
+# gitdir-guard). It carries a file Write cannot, such as a binary asset, into the
+# tree; why it is open: AGENTS.md, "The Bash guards are floors, not sandboxes".
+_g_cpsrc='[^][:space:];&|<>$`()"'"'"'\\*?[{}-][^][:space:];&|<>$`()"'"'"'\\*?[{}]*'
+GUARD_RE_PLAIN_CP='^[[:blank:]]*cp([[:blank:]]+-[npv]+)*([[:blank:]]+'"${_g_cpsrc}"')+[[:blank:]]+('"${_g_mvop}"')[[:blank:]]*$'
+GUARD_RE_DOTGIT_SEG='(^|/)\.[Gg][Ii][Tt](/|$)'
+guard_is_plain_cp() {
+  [[ $guard_cmd_raw =~ $GUARD_RE_PLAIN_CP && $guard_cmd_raw != *[[:blank:]]#* ]] || return 1
+  [[ ${BASH_REMATCH[3]} != *..* && ! ${BASH_REMATCH[3]} =~ $GUARD_RE_DOTGIT_SEG ]]
 }
 
 # guard_block_protected_branch_commit <agent_type> <advice>
