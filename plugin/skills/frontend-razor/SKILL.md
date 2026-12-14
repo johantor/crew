@@ -107,5 +107,5 @@ content model is `optimizely-cms12` / `optimizely-cms13`.
 
 https://learn.microsoft.com/aspnet/core/mvc/views/overview (layouts, partials, view components,
 compilation), https://learn.microsoft.com/aspnet/core/security/cross-site-scripting and
-.../anti-request-forgery, and https://docs.optimizely.com/cms-12/docs and
-https://docs.optimizely.com/cms-13/docs (rendering, content templates, client resources).
+.../anti-request-forgery, and https://docs.optimizely.com/cms-12/docs.md and
+https://docs.optimizely.com/cms-13/docs.md (rendering, content templates, client resources).

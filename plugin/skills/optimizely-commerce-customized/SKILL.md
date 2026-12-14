@@ -144,8 +144,8 @@ product: load `optimizely-commerce-configured` for it.
 
 ## Sources
 
-https://docs.optimizely.com/commerce-connect-15/docs (start at *New in Commerce Connect 15*),
-https://docs.optimizely.com/commerce-connect-14/docs,
-https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service,
-https://docs.optimizely.com/configured-commerce/pim, and the `nuget.optimizely.com` listings.
+https://docs.optimizely.com/commerce-connect-15/docs.md (start at *New in Commerce Connect 15*),
+https://docs.optimizely.com/commerce-connect-14/docs.md,
+https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.md,
+https://docs.optimizely.com/configured-commerce/pim.md, and the `nuget.optimizely.com` listings.
 Versions move fast after the 15 release: re-check them before you rely on one.

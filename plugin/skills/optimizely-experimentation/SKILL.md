@@ -145,6 +145,7 @@ await optimizelyClient.onReady();              // rejects after 30 s or on close
 
 ## Sources
 
-https://docs.optimizely.com/feature-experimentation/docs, `/web-experimentation/docs`,
-`/performance-edge/docs`, `/cms-13/docs/create-content-variations`; the packages listed in Detect
-(JS 6.6, React 4.2, .NET 4.5, Python 5.7). Defaults move: re-read the installed package first.
+https://docs.optimizely.com/feature-experimentation/docs.md, `/web-experimentation/docs.md`,
+`/performance-edge/docs.md`, `/cms-13/docs/create-content-variations.md`; the packages listed
+in Detect (JS 6.6, React 4.2, .NET 4.5, Python 5.7). Defaults move: re-read the installed
+package first.

@@ -117,6 +117,6 @@ CMS 12 site with S&N is the baseline to compare against.
 
 ## Sources
 
-https://docs.optimizely.com/cms-12/docs (the S&N pages live there now) and
-https://docs.optimizely.com/graph/docs/migration-documentation-overview. Graph's feature set
+https://docs.optimizely.com/cms-12/docs.md (the S&N pages live there now) and
+https://docs.optimizely.com/graph/docs/migration-documentation-overview.md. Graph's feature set
 grows release by release: re-check the migration gaps before you report one as missing.

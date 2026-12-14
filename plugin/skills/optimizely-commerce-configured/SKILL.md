@@ -148,8 +148,8 @@ partner owns the **Extensions** project and the Spire blueprints, nothing else.
 
 ## Sources
 
-https://docs.optimizely.com/configured-commerce/docs (handlers, pipelines, dependency injection,
+https://docs.optimizely.com/configured-commerce/docs.md (handlers, pipelines, dependency injection,
 custom properties, Spire, integration processors, LTS/STS branches, .NET 8.0+ migration,
-deployment, third-party library policy), https://docs.optimizely.com/configured-commerce/sdk
-(Admin API), and https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.
+deployment, third-party library policy), https://docs.optimizely.com/configured-commerce/sdk.md
+(Admin API), and https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.md.
 Version ranges and target frameworks move each release: re-check them before you rely on one.

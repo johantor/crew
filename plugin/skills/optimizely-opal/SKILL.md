@@ -116,7 +116,7 @@ November 2026). `Optimizely.Commerce.Opal.Tools` is deprecated: update the packa
 
 ## Sources
 
-https://docs.optimizely.com/agent-platform/docs ("Mark (Agent Platform) docs": create custom
+https://docs.optimizely.com/agent-platform/docs.md ("Mark (Agent Platform) docs": create custom
 tools, add a custom tool, manage tools, custom tools FAQ, release notes), the Commerce Connect 15
 release notes (the `Optimizely.Commerce.Mark.Tools` rename), and the published SDK packages
 (`Optimizely.Opal.Tools` 0.7.11, `optimizely-opal.opal-tools-sdk` 0.2.5.dev0,
