@@ -35,7 +35,9 @@ page views that are miscounted.
 
 - On DXP, `ILogger` reaches Application Insights with no extra code. Only Warning and above go
   there by default. To send more, set `Logging:ApplicationInsights:LogLevel`.
-- Add a property to every item with an `ITelemetryInitializer`, not per call.
+- On the classic 2.x SDK, which DXP uses, add a property to every item with an
+  `ITelemetryInitializer`, not per call. SDK 3.x removed that interface: on 3.x or the Distro,
+  add the property as a span attribute in a `BaseProcessor<Activity>`.
 - To control volume, sample. Dropping items in a telemetry processor skews counts and breaks
   correlation.
 
@@ -57,7 +59,8 @@ page views that are miscounted.
 - **Page views count:** they are the DXP consumption metric, and bot traffic that the default
   WAF rules do not block is billable. A SPA must track its own page views, so a missed or a
   doubled call changes the count:
-  `if (typeof appInsights !== 'undefined') appInsights.trackPageView(name)`.
+  `if (typeof appInsights !== 'undefined') appInsights.trackPageView({ name })`. Pass an object,
+  because version 3 of the JavaScript SDK removed the `trackPageView(name)` string form.
 - **How the script reaches the page:** on CMS 12, package 1.8.0 and later adds it to `<head>` on
   CMS content pages rendered with Razor. Earlier versions need
   `@Html.RequiredClientResources("Header")` in the layout. Any other page adds the JavaScript SDK
@@ -113,3 +116,6 @@ page views that are miscounted.
 - https://docs.optimizely.com/dxp/cms12-docs/create-an-optimizely-cloud-account
 - https://nuget.optimizely.com/packages/episerver.cloudplatform.cms
 - https://learn.microsoft.com/azure/azure-monitor/app/asp-net-core
+- https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-add-modify
+- https://github.com/microsoft/ApplicationInsights-dotnet/blob/main/BreakingChanges.md
+- https://github.com/microsoft/ApplicationInsights-JS/blob/main/docs/upgrade/v3_BreakingChanges.md
