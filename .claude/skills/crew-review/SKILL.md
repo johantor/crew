@@ -9,23 +9,24 @@ The rubric is `.github/skills/code-review/SKILL.md`. Read it first and apply all
 skill adds what a Claude Code session can do: the checks, two cold readers, and a reproduction
 of each finding.
 
-1. **Get the diff.** PR number: fetch it through the GitHub MCP tools. Otherwise diff the branch
-   against `main`. List every changed file and hunk (rubric, "Scope").
+1. **Get the diff.** Check out the change's head first (for a PR, its head branch): every later
+   step and both readers read this tree. Diff the tree against the base branch (`main` when there
+   is no PR). After a push to an open PR, diff against the last reviewed head instead (rubric,
+   *Scope*). Write the diff to a file outside the checkout, and list every changed file and hunk.
 2. **Run every `run:` step in `.github/workflows/validate.yml`**, with the PR's base branch as
-   the changelog base (`main` when there is no PR). Name any you cannot run (a missing `shellcheck` or `npm`). A red check is Blocking.
+   the changelog base (`main` when there is no PR). Name any you cannot run (a missing
+   `shellcheck` or `npm`). A red check is Blocking.
 3. **Launch two cold readers**, in parallel, before you write your own findings. Each is a
    subagent that gets the brief below and nothing else: no summary, no reasoning, no list of what
    you checked. One runs on `opus`, the other on the session's own model; a session that runs on
-   Opus puts the second on `sonnet`. Write the diff from step 1 to a file outside the checkout,
-   since a reader runs no git; the checkout must hold the change's head. After a push to an open
-   PR, that file holds the new commits only (rubric, *Scope*). Each reader gets its own scratch
-   folder outside the checkout. The report names each reader that did not run or did not return.
-   With no reader, say so: the review is then the author's alone. Why two readers on two models:
-   `AGENTS.md`, *How we review code*.
+   Opus puts the second on `sonnet`. Each reader gets the diff file from step 1 and its own
+   scratch folder outside the checkout; a reader runs no git. The report names each reader that
+   did not run or did not return. With no reader, say so: the review is then the author's alone.
+   Why two readers on two models: `AGENTS.md`, *How we review code*.
 
    > Review this change as an independent reviewer. You have not seen how it was written, and
    > you get no summary on purpose: read the change itself.
-   > - The repository at the change's head: `<checkout>`. The diff against its base:
+   > - The repository at the change's head: `<checkout>`. The diff under review:
    >   `<diff file>`. Your scratch folder: `<scratch folder>`.
    > - Read `.github/skills/code-review/SKILL.md` first and apply all of it. `AGENTS.md` is the
    >   contributor guide it refers to.
@@ -42,7 +43,8 @@ of each finding.
    `tests/lib.sh` (`payload_bash`, `payload_file`, ...) and pipe it into the hook named in
    the finding. No wrong verdict, no Blocking finding. Verify each reader finding the same way
    before you act on it: open the passage it quotes, or run the input it names. A finding you
-   cannot confirm is reported as unverified, neither fixed nor dropped.
+   cannot confirm is reported as unverified, neither fixed nor dropped. A claim a reader lists as
+   unchecked: check it yourself, or carry it into the report as unchecked.
 5. **Check new tests pin something**: run the changed suite against the base version of every
    changed hook file, `hooks/lib/` included. A new case that still passes is a Warning.
 6. **Run the behavior the diff changes.** For each `VERIFICATION.md` row whose
