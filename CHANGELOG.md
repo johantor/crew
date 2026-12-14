@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.2.4] - 2026-12-14
+
+### Changed
+
+- `architect` writes two or three call sites before the types, and the call sites win (#414).
+
 ## [13.2.3] - 2026-12-14
 
 ### Changed
