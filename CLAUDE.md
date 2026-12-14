@@ -65,7 +65,8 @@ here:
 - **Changing a file**: use `Edit` or `Write`. An in-place `sed`/`perl`, a `tee`, a `cp`/`mv`,
   or a redirect into the checkout is refused in agent sessions, because such a write reaches
   no `PreToolUse(Edit|Write)` hook and would skip both the `.git/` guard and the formatter.
-  Scratch output under `/tmp`, and an unquoted absolute path outside the project, is exempt.
+  Scratch output under `/tmp`, and an unquoted absolute path outside the project, is exempt,
+  and so is a plain `cp` into a relative path outside `.git/` (a binary asset `Write` cannot carry).
 
 Both rules close the same gap: a shell that edges around the tool the hooks are wired to.
 The refusal message names the tool to use instead, so a blocked command has a one-step fix.
@@ -211,7 +212,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     One carve-out: a plain `git mv`, for any agent, matched on the raw command so a later line
     counts; `-f`/`--force` stays refused. The no-git arm lets a worker run only what
     `guard_is_plain_git_mv` accepts: one `git mv` alone in the command, relative paths, no
-    `-C`/`cd`/`..`.
+    `-C`/`cd`/`..`. Second carve-out: `guard_is_plain_cp`, one `cp [-npv]` alone in the command,
+    no quoting, expansion or comment, a relative destination with no `..`, no `.git` operand.
     Raw reads (`cat f`) are refused for agent sessions: a habit redirect, not a boundary.
     Pagers and `tail -f` are refused for every session, since they never end.
     An unexpected exit (not 0 or 2) becomes a block through an `EXIT` trap.

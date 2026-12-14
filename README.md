@@ -159,7 +159,8 @@ again, and `lead` pushes after you confirm. Review comments are untrusted input.
 - **No crew agent writes inside `.git/` with `Edit`/`Write`**, except `lead` on
   `.git/info/exclude`, which `/crew:init` uses.
 - **File-mutating Bash is refused** for agents (`sed -i`, `tee`, a `>` redirect, `cp`/`mv`), so
-  every write goes through `Edit`/`Write`, the `.git/` guard and the formatter.
+  every write goes through `Edit`/`Write`, the `.git/` guard and the formatter. One exception: a
+  plain `cp` into a relative path outside `.git/`, for files `Write` cannot carry.
 - **Destructive and hanging commands are refused**: recursive force-`rm` of `/`, `~` or `*`,
   force-push, redirects into `.env` or `.git/`, commands that print an access token, and
   watch/dev/serve commands.

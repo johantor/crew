@@ -475,6 +475,13 @@ not; several were widened once and reverted, and the hooks point here so it is n
   lets a worker run only a `git mv` alone in the command with relative paths (no `-C`, `cd` or
   `..`), so the rename stays in the tree it was dispatched to (#249, #263). Open gap: a cwd a
   worker moved with an earlier `cd` call is not checked.
+- **A plain `cp` passes for every agent**, because `Write` cannot carry a binary asset (a font,
+  a brand image). The whole command must be one `cp [-npv] <source>... <dest>`: no quoting,
+  expansion, glob or `#` comment; a relative destination with no `..`; and no operand with a
+  `.git` segment, since a copy into a directory keeps the source's name. A source may be
+  anywhere else: reading is not what the floor guards. The copy skips the formatter; the
+  review gate's lint covers it. Open gaps, as for `git mv`: a cwd moved by an earlier `cd`, and a
+  destination that is a symlink.
 
 ### Init is the only detector
 
