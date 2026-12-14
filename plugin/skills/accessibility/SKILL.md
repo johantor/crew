@@ -88,3 +88,13 @@ heading level configurable when it can sit at different depths.
 - Then check by hand: keyboard-only through the changed flow, zoom to 200% and 400%, and the
   accessibility tree (names, roles, states) through the browser's tools or a browser MCP.
 - Report each finding with its success criterion number (`WCAG 1.4.3`).
+
+## Sources
+
+- https://www.w3.org/TR/WCAG22/
+- https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+- https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+- https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf
+
+The EN 301 549 version cited in the Official Journal and the WCAG 2.2 criteria levels can change:
+re-check them before you rely on one.

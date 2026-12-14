@@ -79,3 +79,20 @@ Most SEO defects are a wrong default, not a missing trick.
 Fetch the HTML as a crawler gets it (no JavaScript) and check: title, description, canonical,
 robots, hreflang, `h1`, JSON-LD validity, and the status code. A changed route needs a
 redirect from the old URL.
+
+## Sources
+
+- https://developers.google.com/search/docs/appearance/snippet.md
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls.md
+- https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag.md
+- https://developers.google.com/search/docs/crawling-indexing/robots/intro.md
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.md
+- https://developers.google.com/search/docs/specialty/international/localized-versions.md
+- https://developers.google.com/search/docs/appearance/structured-data/search-gallery.md
+- https://developers.google.com/search/docs/fundamentals/gen-ai-controls.md
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide.md
+- https://ogp.me/
+- https://nextjs.org/docs/app/api-reference/functions/generate-metadata.md
+
+Google's rich-result gallery, robots controls and AI-feature guidance change often: re-check them
+before you rely on one.
