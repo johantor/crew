@@ -6,7 +6,8 @@ description: Review a PR, branch or working diff in this repo against its own ru
 # crew review
 
 The rubric is `.github/skills/code-review/SKILL.md`. Read it first and apply all of it. This
-skill adds only what a session with a shell can do.
+skill adds what a Claude Code session can do: the checks, two cold readers, and a reproduction
+of each finding.
 
 1. **Get the diff.** PR number: fetch it through the GitHub MCP tools. Otherwise diff the branch
    against `main`. List every changed file and hunk (rubric, "Scope").
@@ -15,27 +16,24 @@ skill adds only what a session with a shell can do.
 3. **Launch two cold readers**, in parallel, before you write your own findings. Each is a
    subagent that gets the brief below and nothing else: no summary, no reasoning, no list of what
    you checked. One runs on `opus`, the other on the session's own model; a session that runs on
-   Opus puts the second on `sonnet`. Write the diff to a file outside the checkout first
-   (`git diff <base>...HEAD > <scratch>/pr.diff`), since a reader runs no git. After a push to an
-   open PR, the readers get the new commits only (rubric, *Scope*). Where the session cannot
-   launch a subagent, say so in the report: the review is then the author's alone. Why two
-   readers on two models: `AGENTS.md`, *How we review code*.
+   Opus puts the second on `sonnet`. Write the diff from step 1 to a file outside the checkout,
+   since a reader runs no git; the checkout must hold the change's head. After a push to an open
+   PR, that file holds the new commits only (rubric, *Scope*). Each reader gets its own scratch
+   folder outside the checkout. The report names each reader that did not run or did not return.
+   With no reader, say so: the review is then the author's alone. Why two readers on two models:
+   `AGENTS.md`, *How we review code*.
 
    > Review this change as an independent reviewer. You have not seen how it was written, and
    > you get no summary on purpose: read the change itself.
    > - The repository at the change's head: `<checkout>`. The diff against its base:
-   >   `<diff file>`.
+   >   `<diff file>`. Your scratch folder: `<scratch folder>`.
    > - Read `.github/skills/code-review/SKILL.md` first and apply all of it. `AGENTS.md` is the
    >   contributor guide it refers to.
-   > - Read the diff, then each touched file whole.
-   > - For each fact a changed `plugin/skills/` file states about an external tool, standard or
-   >   product: check it against the owner's own pages, starting with the skill's `## Sources`.
-   >   Fetch with `curl` into a scratch folder and grep the file; never print a whole page. Per
-   >   claim you doubt, quote the passage that limits, excepts or contradicts it. A claim whose
-   >   source you could not reach is `unchecked`, not passed.
-   > - Read what the diff makes newly reachable: who loads a changed prompt or skill, under which
-   >   markers, and whether each instruction in it is right for every reader that route sends
-   >   there.
+   > - To check a skill fact against its source (rubric, *Skill facts*), fetch the page with
+   >   `curl` into `<scratch folder>` and grep the file; never print a whole page. Start with the
+   >   skill's `## Sources`.
+   > - Do not load the `crew-review` skill and launch no subagent: this brief and the rubric are
+   >   your whole instruction.
    > - Change no file, run no git, and do not read this repository's pull requests, issues or
    >   earlier reviews.
    > - Report in the rubric's format, one bullet per finding: `path:line`, the defect, the failing

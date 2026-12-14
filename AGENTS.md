@@ -38,10 +38,10 @@ reaches users. The `johantor` marketplace is its own repository,
   own: work here with `claude --plugin-dir plugin`.
 - `.github/`: `workflows/validate.yml` runs the checks in *Validating changes*;
   `auto-release.yml` tags; `evals.yml` runs the evals when a person starts it or labels a PR `eval`; never a merge gate. `ISSUE_TEMPLATE/` holds the bug and feature forms. `skills/` holds
-  the repo's own skills, never shipped: `code-review` (the one review rubric, which `crew-review`
-  and its cold readers apply; `copilot-instructions.md` points a requested Copilot review at it)
-  and `writing-style`. Each has a thin wrapper in
-  `.claude/skills/` for Claude Code (`crew-review` adds the shell steps).
+  the repo's own skills, never shipped: `code-review` (the one review rubric;
+  `copilot-instructions.md` points a requested Copilot review at it) and `writing-style`. Each
+  has a thin wrapper in `.claude/skills/` for Claude Code (`crew-review` adds the checks and the
+  cold readers).
   `.claude/skills/steward/` says how a session drives a PR.
 - `CONTRIBUTING.md` points here; `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1;
   `SECURITY.md` covers guard bypasses.
@@ -135,20 +135,18 @@ By kind:
 ## How we review code (the crew reviewer)
 
 Reviews of **this repo** (by the `crew-review` skill and its two cold readers, or `/crew:review`
-run here) judge
-code against `engineering-principles` (the code rules), the standard above, and the `code-review`
-skill (this repo's rubric: what to check, severity, the **Blocking** / **Warnings** / **Passed**
-output). In a user's
-project, `/crew:review` applies `engineering-principles`, then the project's `REVIEW.md` and
-`CLAUDE.md` rules, the files Claude Code Review reads, so a team writes its rules once. A prompt change (agents,
-commands, skills) has its own lens in the rubric's *Prompts* section; apply it before you push.
+run here) judge code against `engineering-principles` (the code rules), the standard above, and
+the `code-review` skill (this repo's rubric: what to check, severity, the **Blocking** /
+**Warnings** / **Passed** output). In a user's project, `/crew:review` applies
+`engineering-principles`, then the project's `REVIEW.md` and `CLAUDE.md` rules, the files Claude
+Code Review reads, so a team writes its rules once. A prompt change (agents, commands, skills)
+has its own lens in the rubric's *Prompts* section; apply it before you push.
 
-The author's own read shares the author's reasoning, so a missed exception stays missed.
-`crew-review` therefore launches two subagents that get the diff and the rubric and nothing else,
-on two different models. On #445 each of two such readers found one of the two defects an outside
-reviewer had found, neither found both, and both found defects the author's own review missed
-(#396). Copilot does not review this repo automatically; `.github/copilot-instructions.md` stays
-so that a Copilot review someone requests follows the same rubric.
+A **cold reader** is a subagent that gets the diff and the rubric and nothing else. The author's
+own read shares the author's reasoning, so a missed exception stays missed; a cold reader's does
+not. `crew-review` launches two, on two different models, because readers on one model share
+blind spots: on #445 a reader on each of two models found one of two known defects, and neither
+found both (#396).
 
 ## Prompt design rationale
 
