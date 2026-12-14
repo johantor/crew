@@ -59,3 +59,19 @@ a sync wrapper. pytest-asyncio 1.0 removed the `event_loop` fixture: set the loo
 - **Strict mode:** pytest 9's `strict = true` turns on `strict_config`, `strict_markers`,
   `strict_parametrization_ids` and `strict_xfail`. Never turn it or one of them off to get
   green: an unknown mark or a passing `xfail` is the finding.
+
+## Sources
+
+- https://docs.pytest.org/en/stable/reference/customize.html
+- https://docs.pytest.org/en/stable/explanation/goodpractices.html
+- https://docs.pytest.org/en/stable/how-to/fixtures.html
+- https://docs.pytest.org/en/stable/how-to/parametrize.html
+- https://docs.pytest.org/en/stable/how-to/usage.html
+- https://docs.pytest.org/en/stable/reference/exit-codes.html
+- https://docs.pytest.org/en/stable/reference/reference.html
+- https://docs.pytest.org/en/stable/changelog.html
+- https://pytest-asyncio.readthedocs.io/en/stable/reference/changelog.html
+- https://docs.python.org/3/library/unittest.html
+
+Config file names, strict-mode options and async behaviour change between pytest majors: re-check
+them before you rely on one.

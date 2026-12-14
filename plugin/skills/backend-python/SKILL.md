@@ -72,3 +72,18 @@ the project, so read the summary line.
 
 `ruff check`, `flake8`, `black --check`, and `isort --check-only` are report/verify mode; the
 `--fix`/write forms are not a gate. Use the configured verify command.
+
+## Sources
+
+- https://docs.astral.sh/uv/concepts/projects/sync/index.md
+- https://docs.astral.sh/ruff/configuration/index.md
+- https://docs.astral.sh/ruff/formatter/index.md
+- https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html
+- https://mypy.readthedocs.io/en/stable/command_line.html
+- https://python-poetry.org/docs/pyproject/
+- https://pdm-project.org/latest/usage/project/
+- https://pipenv.pypa.io/en/latest/
+- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+
+Tool flags, config tables and lockfile names change between majors: re-check them before you rely
+on one.

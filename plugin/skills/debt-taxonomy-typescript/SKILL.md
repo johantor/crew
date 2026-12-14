@@ -91,3 +91,21 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 | **TypeScript `6 → 7`** | 2 — outline only | Each 6.0 deprecation is a hard error. TS 7.0 ships no compiler API, so typescript-eslint and other API users need `@typescript/typescript6` beside it: a tool that resolves `typescript` to 7.0 is the conflict signal |
 | CommonJS → ESM | 2 — outline only | Module-system migration |
 | `webpack → vite`, `tsc → swc` | 2 — outline only | Toolchain replacement |
+
+## Sources
+
+- https://eslint.org/docs/latest/use/configure/rules
+- https://eslint.org/docs/latest/use/command-line-interface
+- https://biomejs.dev/guides/suppressions/
+- https://oxc.rs/docs/guide/usage/linter/ignore-comments.md
+- https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html
+- https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html
+- https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+- https://docs.npmjs.com/cli/v11/commands/npm-outdated
+- https://pnpm.io/cli/approve-builds
+- https://pnpm.io/cli/outdated
+- https://yarnpkg.com/cli/up
+- https://yarnpkg.com/cli/npm/info
+
+Suppression syntax, linter defaults, TypeScript deprecations and package-manager commands change
+between majors: re-check them before you rely on one.

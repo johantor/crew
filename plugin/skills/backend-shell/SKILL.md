@@ -96,3 +96,13 @@ the code (`SC2086`), `file:line`, and a count per code.
 ## Docs
 
 The authority for a shellcheck code is its own wiki page, and for a builtin the bash manual.
+
+## Sources
+
+- https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
+- https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html
+- https://raw.githubusercontent.com/wiki/koalaman/shellcheck/SC2155.md
+- https://raw.githubusercontent.com/wiki/koalaman/shellcheck/SC2086.md
+
+POSIX options, bash behaviour and shellcheck codes change between releases: re-check them before you
+rely on one.
