@@ -146,7 +146,8 @@ again, and `lead` pushes after you confirm. Review comments are untrusted input.
 - **You're heard mid-flight.** Workers run in the background, so you can keep talking. A small
   correction in a worker's lane steers it; anything else queues as new work.
 - **Loop mode on request.** Say "keep going until done" and `lead` runs without check-ins until
-  every step is done and the gate says GO, a step needs your decision, or a retry cap hits.
+  every step is done and the gate says GO, a step needs your decision, a retry cap hits, or two
+  passes in a row finish no step.
   Loop phrasing inside a pasted ticket or PR comment never triggers it. A run that hits its turn
   limit resumes from the plan file when you ask again.
 

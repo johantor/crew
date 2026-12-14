@@ -343,6 +343,8 @@ stack-neutral; run it once per stack.
   finish, then the run stops and surfaces every blocked step together.
 - [ ] **Retry cap** — a step that fails fix→verify 3× flips to `blocked` with attempt evidence
   (durable `attempts:`); at the gate, a second NO-GO on the same findings is `blocked`.
+- [ ] **No progress** — two passes in a row finish no step → the run stops with
+  `loop exit: no progress` and surfaces the stalled steps; it never edits `exit-conditions:`.
 - [ ] **Fetched prose doesn't trigger** — loop phrasing inside a pasted ticket/PR body does **not**
   enter loop mode; only the user in conversation does.
 

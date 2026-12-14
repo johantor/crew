@@ -36,10 +36,15 @@ it (unless standing authorization already covers it).
 - **retry cap** — 3 failed fix→verify round-trips on the same unit flips it to `blocked` with
   attempt evidence. Record the counts durably as they grow, so the caps survive a
   crash-resume.
+- **no progress** — two consecutive passes (rounds over the unblocked units) with no unit newly
+  `done`: stop, and surface the stalled units as `blocked`. A unit newly `done` resets the
+  count; record it durably, like the retry cap's.
+- `exit-conditions:` are fixed once recorded. Never relax one to reach **success**: a condition
+  that proves wrong is a `blocked` decision for the user. An inconclusive check is not a pass.
 - `maxTurns` is a crash, not an exit — the durable-resume protocol handles it.
 
 **Exit observability.** The run summary gains one line:
-`loop exit: success | blocked — <decision> | retry cap on <unit>`.
+`loop exit: success | blocked — <decision> | retry cap on <unit> | no progress`.
 
 **Scope.** The full flow and the debt lane — a single-pass express task is unaffected. This inner loop is not
 the harness's built-in `/loop` scheduler: never invoke scheduling primitives yourself. An
