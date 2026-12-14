@@ -172,6 +172,13 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   `@optimizely/react-sdk` → `frontend` loads `optimizely-experimentation`. (#279, #280, #282:
   each worker cited the marker line; the OCP run also loaded `optimizely-odp` for
   `@zaiusinc/node-sdk`.)
+- [x] **A DXP logging task loads the Application Insights skill** — a dotnet scratch repo with
+  `EPiServer.CMS` `12.*` and `EPiServer.CloudPlatform.Cms`, and a delegation to record a failed
+  export for monitoring → `backend` loads `optimizely-cms12` and `azure-application-insights`; a
+  headless React scratch repo with `@microsoft/applicationinsights-web` and a new SPA route on
+  DXP → `frontend` loads `azure-application-insights`. (#435: headless, `backend` cited the
+  package and the logging task and planned `ILogger` with no second setup; `frontend` planned
+  one guarded `trackPageView` per navigation.)
 - [x] **A worker's tool calls arrive namespaced** — a `crew:backend` dispatch's Bash call carries
   `agent_type: crew:backend`, a project agent `.claude/agents/backend.md` carries `backend` and
   runs `git status` unrefused. (#272, observed through a logging `PreToolUse` hook.)

@@ -198,7 +198,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `optimizely-commerce-configured` (`Insite.*`, plus Spire, which `frontend-react` routes).
     `optimizely-experimentation` is named by the .NET, Node and Python backends and the React,
     Next.js, headless and server-rendered frontend skills; `optimizely-ocp`
-    by `backend-node`, `optimizely-odp` and `optimizely-opal`.
+    by `backend-node`, `optimizely-odp` and `optimizely-opal`. `azure-application-insights` is
+    named by `backend-dotnet` (its markers, or a logging or telemetry task on a DXP site) and by
+    `frontend-headless` (a SPA on DXP).
 - `hooks/` — wired in `hooks/hooks.json`, the one copy; in this repo they load through
   `claude --plugin-dir plugin`. `bash-safety` fails closed; `gitdir-guard`, `read-guard`,
   `format`, `dispatch-denied`, `plan-guard` and `dispatch-scope` fail open.
