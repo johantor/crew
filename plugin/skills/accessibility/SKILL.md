@@ -96,5 +96,4 @@ heading level configurable when it can sit at different depths.
 - https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 - https://www.etsi.org/deliver/etsi_en/301500_301599/301549/04.01.01_60/en_301549v040101p.pdf
 
-The EN 301 549 version cited in the Official Journal and the WCAG 2.2 criteria levels can change:
-re-check them before you rely on one.
+Which EN 301 549 version the Official Journal cites changes: re-check it before you rely on it.
