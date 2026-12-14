@@ -46,6 +46,7 @@ matching skill.
 | `optimizely-commerce-configured` | Configured Commerce: handlers, pipelines, Spire, integration jobs |
 | `optimizely-experimentation` | Feature and Web Experimentation: flags, SDKs, the snippet, flicker, cleanup |
 | `optimizely-ocp` | Connect Platform apps: functions, jobs, lifecycle, settings, the CLI |
+| `azure-application-insights` | Application Insights on DXP: logging, sampling, page views, API access |
 
 Stacks: .NET, Node, Python and shell on the backend; React and Next.js on the front end. Any
 other stack runs best effort with your project's own skill.
