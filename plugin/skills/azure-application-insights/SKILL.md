@@ -19,8 +19,7 @@ page views that are miscounted.
 - **Connection string:** `APPLICATIONINSIGHTS_CONNECTION_STRING`, for either SDK.
 - **Distro:** `Azure.Monitor.OpenTelemetry.AspNetCore` (or another `Azure.Monitor.OpenTelemetry*`).
 - **Browser:** an `appInsights` global, or `@microsoft/applicationinsights-web`.
-- Neighbours: `optimizely-cms12` / `optimizely-cms13` describe the DXP registration. Do not
-  repeat it here.
+- Neighbours: `optimizely-cms12` / `optimizely-cms13` describe the DXP registration.
 
 ## SDK position
 
@@ -34,8 +33,8 @@ page views that are miscounted.
 
 ## Telemetry from code
 
-- `ILogger` reaches Application Insights with no extra code. Only Warning and above go there by
-  default. To send more, set `Logging:ApplicationInsights:LogLevel`.
+- On DXP, `ILogger` reaches Application Insights with no extra code. Only Warning and above go
+  there by default. To send more, set `Logging:ApplicationInsights:LogLevel`.
 - Add a property to every item with an `ITelemetryInitializer`, not per call.
 - To control volume, sample. Dropping items in a telemetry processor skews counts and breaks
   correlation.
