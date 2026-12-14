@@ -13,6 +13,10 @@ Defaults, not dogma — when a rule conflicts with the repo's established patter
 - **Small units.** One thing, one reason to change; short functions; composition over inheritance; minimal public surface.
 - **Naming/comments.** Intention-revealing names; comments explain *why*, not *what*; no commented-out code; no TODO graveyards.
 - **Errors.** Fail fast, handle explicitly, validate at boundaries; never silently swallow.
+- **Impossible states.** Make invalid field combinations unrepresentable: a flag plus an optional field (`done: bool` with `doneAt?`) becomes a sum type where the language has one. If a comment must say when a combination is valid, split the type.
+- **Shared state.** Give each writer its own file, key or record and merge where it is read; lock only when a single writer is a real invariant.
+- **Re-runs.** A state-changing operation converges when it runs twice, or restarts after a crash at any point.
+- **Restart bugs.** When a restart or a cleared cache fixes a bug, suspect stored state before code.
 - **Security.** Treat external input as untrusted — validate and encode at trust boundaries; prefer the framework's safe API (parameterized queries, safe templating) over hand-rolled escaping. Never hardcode or log secrets; least privilege by default.
 - **Observability.** Make failures diagnosable — log with enough context to locate the cause and surface errors where they'll be seen, never bury them. Match the repo's logging idiom; no noisy logging on the happy path.
 - **Minimal-scope diffs.** Smallest change that solves the problem; don't sprawl refactors into unrelated files; list unrelated improvements instead of doing them.
