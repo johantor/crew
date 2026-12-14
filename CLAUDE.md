@@ -213,7 +213,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     counts; `-f`/`--force` stays refused. The no-git arm lets a worker run only what
     `guard_is_plain_git_mv` accepts: one `git mv` alone in the command, relative paths, no
     `-C`/`cd`/`..`. Second carve-out: `guard_is_plain_cp`, one `cp [-npv]` alone in the command,
-    no quoting, expansion or comment, a relative destination with no `..` or `.git` segment.
+    no quoting, expansion or comment, a relative destination with no `..`, no `.git` operand.
     Raw reads (`cat f`) are refused for agent sessions: a habit redirect, not a boundary.
     Pagers and `tail -f` are refused for every session, since they never end.
     An unexpected exit (not 0 or 2) becomes a block through an `EXIT` trap.

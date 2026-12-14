@@ -308,6 +308,10 @@ assert_block "cp out through .."           "$HOOK" "$(payload_bash 'cp a.svg ../
 assert_block "cp into .git"                "$HOOK" "$(payload_bash 'cp /tmp/hook .git/hooks/pre-commit' crew:backend)" "$plaincp"
 assert_block "cp into a nested .GIT"       "$HOOK" "$(payload_bash 'cp /tmp/x sub/.GIT/config' crew:backend)"   "$plaincp"
 assert_block "cp onto a .git file"         "$HOOK" "$(payload_bash 'cp /tmp/x ./.git' crew:backend)"            "$plaincp"
+# Into a directory, cp keeps the source's name: a source `.git` lands on the tree's own.
+assert_block "cp a .git source into ."     "$HOOK" "$(payload_bash 'cp /tmp/source/.git .' crew:backend)"      "$plaincp"
+assert_block "cp a .GIT source into a dir" "$HOOK" "$(payload_bash 'cp /tmp/x/.GIT sub/' crew:backend)"         "$plaincp"
+assert_allow "cp a .gitignore"             "$HOOK" "$(payload_bash 'cp /tmp/tpl/.gitignore sub/' crew:backend)"
 assert_block "cp with a glob"              "$HOOK" "$(payload_bash 'cp /tmp/brand/*.svg assets/' crew:backend)"  "$plaincp"
 assert_block "cp with a quoted operand"    "$HOOK" "$(payload_bash 'cp "/tmp/a b.svg" assets/' crew:backend)"    "$plaincp"
 # shellcheck disable=SC2016  # the `$HOME` is command text, not to expand here

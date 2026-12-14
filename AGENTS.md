@@ -477,8 +477,9 @@ not; several were widened once and reverted, and the hooks point here so it is n
   worker moved with an earlier `cd` call is not checked.
 - **A plain `cp` passes for every agent**, because `Write` cannot carry a binary asset (a font,
   a brand image). The whole command must be one `cp [-npv] <source>... <dest>`: no quoting,
-  expansion, glob or `#` comment, and a relative destination with no `..` or `.git` segment. A
-  source may be anywhere: reading is not what the floor guards. The copy skips the formatter; the
+  expansion, glob or `#` comment; a relative destination with no `..`; and no operand with a
+  `.git` segment, since a copy into a directory keeps the source's name. A source may be
+  anywhere else: reading is not what the floor guards. The copy skips the formatter; the
   review gate's lint covers it. Open gaps, as for `git mv`: a cwd moved by an earlier `cd`, and a
   destination that is a symlink.
 

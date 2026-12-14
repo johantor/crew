@@ -409,7 +409,7 @@ guard_mask_quotes() {
 # The heredoc hint names the fix for a documented gap (AGENTS.md, #295).
 guard_write_refuse() {
   local hint=''
-  case "$1" in cp) hint=" A plain \`cp [-npv] <source>... <dest>\` passes: alone in the command, no quotes, glob, expansion or comment, and a relative destination with no \`..\` or \`.git\`." ;; esac
+  case "$1" in cp) hint=" A plain \`cp [-npv] <source>... <dest>\` passes: alone in the command, no quotes, glob, expansion or comment, no \`.git\` in any path, and a relative destination with no \`..\`." ;; esac
   case "$guard_cmd_raw" in *'<<'*) hint+=' A heredoc body is scanned too: write its text with Write to a scratch file and pass the file.' ;; esac
   echo "Blocked: $1 writes a file from Bash, which reaches no Edit|Write hook — the .git/ guard and formatting are wired to Edit/Write, so the write would land unguarded. Use Edit/Write for files in the checkout; send scratch output under /tmp.$hint" >&2
   exit 2
@@ -507,15 +507,17 @@ guard_is_plain_git_mv() {
 # `cp [-n|-p|-v] <source>... <dest>`: no `-r`, `-t` or `-i`, no second command or
 # line, no quoting, variable, glob or brace expansion, and no `#` comment, which
 # would hide the real destination behind the one checked. A source may sit anywhere;
-# the destination is relative, with no `..` and no `.git` segment (case-blind, as
-# gitdir-guard). It carries a file Write cannot, such as a binary asset, into the
-# tree; why it is open: AGENTS.md, "The Bash guards are floors, not sandboxes".
+# the destination is relative, with no `..`. No operand has a `.git` segment
+# (case-blind, as gitdir-guard): a copy into a directory keeps the source's name,
+# so a source named `.git` would land on the tree's own. It carries a file Write
+# cannot, such as a binary asset, into the tree; why it is open: AGENTS.md, "The
+# Bash guards are floors, not sandboxes".
 _g_cpsrc='[^][:space:];&|<>$`()"'"'"'\\*?[{}-][^][:space:];&|<>$`()"'"'"'\\*?[{}]*'
 GUARD_RE_PLAIN_CP='^[[:blank:]]*cp([[:blank:]]+-[npv]+)*([[:blank:]]+'"${_g_cpsrc}"')+[[:blank:]]+('"${_g_mvop}"')[[:blank:]]*$'
-GUARD_RE_DOTGIT_SEG='(^|/)\.[Gg][Ii][Tt](/|$)'
+GUARD_RE_DOTGIT_WORD='(^|[[:blank:]/])\.[Gg][Ii][Tt]([[:blank:]/]|$)'
 guard_is_plain_cp() {
-  [[ $guard_cmd_raw =~ $GUARD_RE_PLAIN_CP && $guard_cmd_raw != *[[:blank:]]#* ]] || return 1
-  [[ ${BASH_REMATCH[3]} != *..* && ! ${BASH_REMATCH[3]} =~ $GUARD_RE_DOTGIT_SEG ]]
+  [[ $guard_cmd_raw =~ $GUARD_RE_DOTGIT_WORD || $guard_cmd_raw == *[[:blank:]]#* ]] && return 1
+  [[ $guard_cmd_raw =~ $GUARD_RE_PLAIN_CP && ${BASH_REMATCH[3]} != *..* ]]
 }
 
 # guard_block_protected_branch_commit <agent_type> <advice>
