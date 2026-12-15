@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.2.5] - 2026-12-15
+
+### Changed
+
+- `worker-contract`'s `learned:` line keeps only what holds on the next run and names a lint, test or hook that could enforce it; `designer` and `copywriter` follow it (#416).
+
 ## [13.2.4] - 2026-12-14
 
 ### Changed
