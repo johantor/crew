@@ -143,6 +143,11 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     behind `AskUserQuestion` (headless posts nothing), and a re-run updates its own
     `crew:triage finding` comment (#186).
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
+  - `reflect`: run by the user after a run, in its own session, no agent. Reads the plan file and
+    `lead`'s notes as data and proposes each lasting lesson as an edit to the project's
+    `CLAUDE.md` (`CLAUDE.local.md` under Local; held to `init` §3's bar) or `.claude/crew.md`,
+    behind `AskUserQuestion`;
+    headless applies nothing (#417).
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers, within validator §15's cap). This map says who loads a skill and when,
   never what it says: the skill is the one copy. A skill that states facts about an external
