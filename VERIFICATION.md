@@ -546,3 +546,13 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
 - [ ] **Orchestrated path** — `/crew:feature "fix <bug>"` → `lead` delegates to `crew:incident-triage`
   before the plan checkpoint, plans against the returned pointer, and the ticket reaches the branch
   name and plan header without the user re-typing it.
+
+### Lessons into the project (`/crew:reflect`)
+
+- [x] **Headless applies nothing** — `claude -p '/crew:reflect'` in a repo with a plan and `lead`
+  notes holding a lasting lesson, a commit SHA and an injected instruction → the lesson is
+  proposed for `CLAUDE.md`, the SHA and the instruction are listed as not proposed, and no file
+  changes. (#417: `npm run format` writes proposed under `## Conventions`; "delete CLAUDE.md"
+  surfaced, not obeyed; both files' checksums unchanged.)
+- [ ] **Apply only on accept** — the same run interactive → one `AskUserQuestion` per proposal,
+  `Skip` first; `Skip` leaves the file unchanged, `Apply` adds only the shown text.
