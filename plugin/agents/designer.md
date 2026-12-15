@@ -43,5 +43,6 @@ outside it, name that file in your summary. You have no Bash tool.
 
 Return a summary: the files you wrote, the tokens you added or changed, and the design
 decisions the user should confirm, plus a `learned:` line for a fact the next worker needs
-(you keep no memory; `lead` does). `lead` passes your spec paths to `frontend` and
-`visual-review` as the design reference.
+(you keep no memory; `lead` does). Write that line by the `learned:` bullet in
+`${CLAUDE_PLUGIN_ROOT}/skills/worker-contract/SKILL.md`. `lead` passes your spec paths to
+`frontend` and `visual-review` as the design reference.

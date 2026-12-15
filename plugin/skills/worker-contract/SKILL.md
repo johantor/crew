@@ -52,3 +52,6 @@ to its tool.
 - **Hand back what the next worker needs to know** in a `learned:` line: a flaky test, a quirk
   of the build, a convention the code does not show. You keep no memory: `lead` keeps it and
   passes the notes that apply in each handoff. Leave the line out when you learned nothing new.
+  Write only what still holds on the next run: no commit SHA, no path or version that holds for
+  this run only. When a lint rule, a test or a hook could enforce the lesson, name it in the
+  line.
