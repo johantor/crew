@@ -14,16 +14,23 @@ If the scope is unclear, state how you read it and go on. The user can redirect.
 
 ## 1. Explore
 
-When the area spans more than a few files, launch one read-only `Explore` agent with the user's
-question and this brief, so the search does not fill this session's context. For a smaller area,
-or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the same brief.
+When the area spans more than a few files, hand the reading to read-only `Explore` agents, so
+the search does not fill this session's context. One is usually enough; when the area has parts
+that can be read apart (a client and a server, two services), launch one per part, together,
+each with its part named in the brief. For a smaller area, or with no `Agent` tool, explore
+yourself with `Read`, `Grep` and `Glob` to the same brief.
 
-> Explain how this area of the codebase works, for a senior engineer who has not worked in it. Read the project's `CLAUDE.md` and `AGENTS.md` first for its conventions, then the code; do
-> not guess from names. Cover: what the area is for, its main parts and
-> what each owns, how a typical request or call flows through them, where it meets the rest of
-> the system, and the conventions a change here must follow. Cite `path:line` for each claim.
-> For a placement question, name where the thing should live and why, against the existing
-> layering. Change nothing.
+> Explain how this area of the codebase works, for a senior engineer who has not worked in it.
+> Read the project's `CLAUDE.md` and `AGENTS.md` first for its conventions, then the code; do
+> not guess from names. Cover: what the area is for, its main parts and what each owns, how a
+> typical request or call flows through them, where it meets the rest of the system, and the
+> conventions a change here must follow. Cite `path:line` for each claim. For a placement
+> question, name where the thing should live and why, against the existing layering. Change
+> nothing.
+
+When the code leans on a library, framework or platform whose behaviour decides the answer,
+look that up in its own docs (a docs MCP, or the web) rather than guess from memory, and say
+which version you read about.
 
 ## 2. Present
 
