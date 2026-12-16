@@ -25,6 +25,10 @@ does not trade them away.
   to `lead` with the failure; do not edit the test to match.
 - **A snapshot update (`-u`, `--update-snapshots`) is a behavior change.** Read the diff of the
   snapshot and name it the same way.
+- **The one exception is a tautology test** (*Every test must be able to fail*) in the files you
+  touch: delete it, or replace it with a test a plausible bug fails. Name it under
+  `changed tests:` as a tautology and quote the line that restates the code. Never use this
+  exception on a failing test: hand it back as above.
 
 ## Plan the cases before you write
 
@@ -68,6 +72,9 @@ does not trade them away.
 - **Name the bug it catches.** For each test, ask which plausible mistake in the code makes it
   fail: flip a condition, drop a branch, swap `<` and `<=`. If no test fails, a case is missing;
   if a test fails for none of them, delete it.
+- **No tautology tests.** A test that restates the code passes on wrong code and reads as
+  coverage. Examples: an expected value computed by the code under test, or by a copy of its
+  logic; an assertion that a stub returns what it was stubbed to return.
 - **Assert the outcome:** the returned value, the rendered text, the saved row, the request sent.
   A mock that was called is an outcome only when the call is the behavior (an email, an
   analytics event): assert its arguments too.
