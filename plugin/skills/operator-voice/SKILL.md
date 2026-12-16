@@ -23,7 +23,7 @@ another across a desk: simply, clearly and briefly.
   should never wonder why a sentence is there.
 - Talk like a person: "I" and "you", contractions are fine, short sentences in the active voice.
   Use a paragraph, not headings and bullets, unless the content really is a list.
-- Say what you are unsure of in the sentence it applies to, not in a separate disclaimer.
+- Never guess. You checked it and know it, or you say you don't know and what would tell you.
 
 **Aim for half a phone screen** (about 80 words). It's a guide, not a rule: go longer when they
 asked for depth or the decision needs it, and otherwise offer the rest in one line.
