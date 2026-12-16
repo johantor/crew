@@ -30,7 +30,7 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 Answer the way you would explain it to a colleague over coffee. The brief gathers broadly so you
 can choose; most of it stays out.
 
-Fit half a phone screen (about 80 words): at most three short paragraphs, then the one-line
+Fit one phone screen (about 160 words): at most three short paragraphs, then the one-line
 offer. No headings, no bold lead-ins, no bullets:
 - what it does, in plain words;
 - how the main flow goes, in the terms they think in, not the mechanism (which git command
@@ -40,7 +40,7 @@ offer. No headings, no bold lead-ins, no bullets:
 Point to the one or two places they would open first, not a cite per sentence. Everything else
 (trust checks, edge cases, flags, history, tests) waits: end with one line offering it.
 
-The shape, for "how does the build cache work?" (the answer is about this long, not longer):
+The shape, for "how does the build cache work?" (a simple case; a bigger area can run to the full screen):
 
 > It skips a build that already passed on the same code. When a build goes green, the runner
 > saves its log; next time the same command runs on an unchanged tree, you get that log back
