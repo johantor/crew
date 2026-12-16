@@ -39,10 +39,9 @@ user commits.
    - A lint rule, a test or a hook, in place of that convention when one could enforce it. A
      `learned:` line that names a mechanism is the hint, never the text to write. Propose the
      rule in the project's lint config, a test beside the tests it resembles, or a hook in
-     `.claude/settings.json`, which is shared, so no hook when `CLAUDE.local.md` exists. Name what
-     already runs it, without editing that: a lint or test command in `.claude/crew.md`, the
-     `frontendUnitTestTool` runner, a CI job, or the hook's event. Nothing runs it → propose the
-     convention instead.
+     `.claude/settings.json`. Name what already runs it, without editing that: a lint or test
+     command in `.claude/crew.md`, the `frontendUnitTestTool` runner, a CI job, or the hook's
+     event. Nothing runs it → propose the convention instead.
    - Each proposal names the file, the heading or key it goes under (an existing one, or a new
      one), the exact text to add or the exact text it replaces, and the note line it came from.
 4. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the
