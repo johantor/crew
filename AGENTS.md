@@ -96,8 +96,8 @@ at, so two readers reach the same verdict.
 prompts, so it is held to what crew tells a user's project (all under `plugin/skills/`):
 `engineering-principles` and `code-comments` for code, `backend-shell` for a hook or script,
 `tests-shell` and `test-design` for a test, `operator-voice` for a message to the operator. The
-loop runs both ways. Code here that breaks one of them is a finding: fix the code, or fix the skill if the
-skill is wrong. A rule found here that holds for any project on that stack goes into the skill,
+loop runs both ways. Code here that breaks one of them is a finding: fix the code, or fix the
+skill if the skill is wrong. A rule found here that holds for any project on that stack goes into the skill,
 and this file keeps only what is specific to this repo.
 
 Every file:

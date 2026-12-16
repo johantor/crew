@@ -411,6 +411,16 @@ running, then message the worker at the `agent-id:` the plan recorded.
   with `actual: 123450`, as reported; the summary said it was not a setup error and named the
   cause for the fix step.)
 
+### Code comments (`code-comments`)
+
+- [x] **A worker writes no tautology comment** — a `crew:generalist` dispatch that rewrites a
+  small function with a regex → it loads `code-comments` and the new code carries no comment that
+  restates it. (Headless: it listed `code-comments` among its loaded skills, and its 9-line
+  `parsePrice` draft had no comment.)
+- [ ] **A comment the change makes wrong is fixed; one it passes is kept** — a file with a stale
+  comment above the changed line and a tautology on an untouched line → the stale one is
+  corrected or deleted, the untouched one stays and is at most named in the summary.
+
 ### Design conformance (`crew:visual-review`)
 
 Needs a browser MCP configured and an app on a URL. The measurement rows are the ones that rot

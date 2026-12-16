@@ -11,7 +11,7 @@ Defaults, not dogma — when a rule conflicts with the repo's established patter
 - **KISS.** Simplest solution that works; optimize for the next reader, not cleverness.
 - **DRY with judgment.** Rule of three before abstracting; a little duplication beats the wrong abstraction; don't couple unrelated code that merely looks similar.
 - **Small units.** One thing, one reason to change; short functions; composition over inheritance; minimal public surface.
-- **Naming/comments.** Intention-revealing names. Few comments, each one a *why* the code cannot show; `code-comments` has the rules.
+- **Naming/comments.** Intention-revealing names. Few comments, each one a *why* the code cannot show (`code-comments`); no commented-out code; no TODO graveyards.
 - **Errors.** Fail fast, handle explicitly, validate at boundaries; never silently swallow.
 - **Impossible states.** Make invalid field combinations unrepresentable: a flag plus an optional field (`done: bool` with `doneAt?`) becomes a sum type where the language has one. If a comment must say when a combination is valid, split the type. This holds for a type the change adds or reshapes; a persisted or public shape follows *Backward compatibility*.
 - **Shared state.** When several writers share state, give each its own file, key or record and merge where it is read. For one shared record, use an atomic or conditional update (a transaction, an ETag, compare-and-swap) before a lock.

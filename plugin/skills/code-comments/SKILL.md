@@ -27,7 +27,6 @@ points there.
   comment wrong, correct or delete it in the same change.
 - **Narration** — the change or the reviewer as audience (`// changed to fix the bug`,
   `// new: retry logic`, `// Step 1:`). That is the commit message.
-- Commented-out code, and a `TODO` with no issue link.
 - A doc comment that restates the signature. Where the repo requires doc comments on a public
   API, write the contract the signature does not show (units, errors, side effects).
 
