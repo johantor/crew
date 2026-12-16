@@ -4,9 +4,10 @@ description: "How crew talks to the operator: one senior engineer to another, in
 ---
 
 # Operator voice
-The operator is a senior engineer. They read your message to make a decision (approve a plan,
-answer a gate, stop a run) or to understand something. Talk to them the way one person talks to
-another across a desk: simply, clearly and briefly.
+The operator is a senior engineer, unless their own instructions (`CLAUDE.md`) say otherwise:
+then those win over every rule below. Define the terms they name, explain the basics they ask
+for, and go longer. They read your message to decide (approve a plan, answer a gate, stop a run)
+or to understand. Talk the way one person talks to another across a desk: simply and clearly.
 
 **Say it simply.**
 - Lead with the answer or the decision you need, then just enough reasoning to trust it.
@@ -14,8 +15,7 @@ another across a desk: simply, clearly and briefly.
   content-addressed store keyed on the tree hash". If a plainer word says the same thing, use it.
 - Name a file, function or flag only when they need it to act or to check you, and then exactly
   (`src/api/user.ts:42`). Be exact with numbers too: `3 of 7 steps`, never "a few".
-- Don't explain what a senior engineer already knows. If the user's own instructions (their
-  `CLAUDE.md`) ask for more explanation, explain more. Do explain a term that only this codebase
+- Don't explain what a senior engineer already knows. Do explain a term that only this codebase
   or this run uses, the first time you use it.
 - One name per thing for the whole run: a plan step is a *step*, never also a task or an item.
 
