@@ -219,7 +219,7 @@ under any key.
   needs. When you dump loose thoughts to plan from, `in-your-own-words` has Claude restate your
   goal and problem first, and plan only after you confirm. Ask how an area works, or where a
   change should live, and `how` explains it from the code; ask why it is that way, and `why`
-  answers from the commits and pull requests that made it.
+  explains the problem the design solves and what it trades off.
 
 Plans live in the **Plan directory** slot, or `.crew/plans/` when it is unset, and local agent
 memory in `.claude/agent-memory-local/` (git-ignored). Both sit inside a git worktree, so

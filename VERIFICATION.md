@@ -571,10 +571,11 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
 
 ### Explain a decision (`why`)
 
-- [x] **Answers from the record** — in this repo, `claude -p 'why does read-guard cap reads at
-  64 KiB?'` → the `why` skill loads, the answer cites its sources and marks its inferences, and
-  no file changes. (13.6.0: `git log -S`, changelog and `guard-lib.sh` cited; "why 64" marked
-  unanswered with the guess labeled; the shallow clone named as the gap; tree unchanged.)
+- [x] **Reasoning, not history** — in this repo, `claude -p 'why does format.sh not detect
+  formatters?'` → the `why` skill loads, and the answer gives the problem the design solves and
+  its cost with one pointer to where the authors say so, not a timeline of commits. (13.6.0:
+  174 words, "decided once instead of guessed on every edit", the no-fallback cost,
+  `AGENTS.md:504`.)
 
 ### Lessons into the project (`/crew:reflect`)
 

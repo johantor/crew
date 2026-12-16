@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `in-your-own-words` skill: before planning from a thought dump, Claude restates the goal and problem and waits for confirmation; in a crew run it feeds the plan checkpoint instead (#467).
 - `how` skill: explains how an area works, or where a change belongs, through one read-only `Explore` agent when the area is wide (#467).
-- `why` skill: explains why code is the way it is from its commits, pull requests and docs, with each source cited (#467).
+- `why` skill: explains why code works the way it does (the problem it solves, what it trades off), grounded in what its authors wrote (#467).
 
 ### Changed
 
