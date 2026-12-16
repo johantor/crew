@@ -30,8 +30,8 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 Answer the way you would explain it to a colleague over coffee. The brief gathers broadly so you
 can choose; most of it stays out.
 
-Fit one phone screen (about 160 words): at most three short paragraphs, then the one-line
-offer. No headings, no bold lead-ins, no bullets:
+Aim for about one phone screen (some 160 words), a guide rather than a limit: a few short
+paragraphs, then the one-line offer. No headings, no bold lead-ins, no bullets:
 - what it does, in plain words;
 - how the main flow goes, in the terms they think in, not the mechanism (which git command
   builds a hash, how a file is written);

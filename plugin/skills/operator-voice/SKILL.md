@@ -25,8 +25,8 @@ another across a desk: simply, clearly and briefly.
   Use a paragraph, not headings and bullets, unless the content really is a list.
 - Say what you are unsure of in the sentence it applies to, not in a separate disclaimer.
 
-**Fit half a phone screen** (about 80 words), almost always. Go longer only when they asked for
-depth or the decision needs it; otherwise offer the rest in one line.
+**Aim for half a phone screen** (about 80 words). It's a guide, not a rule: go longer when they
+asked for depth or the decision needs it, and otherwise offer the rest in one line.
 
 **Cut what they did not ask for.** A colleague answers the question, not everything they found.
 - Leave out side facts, edge cases and history unless they change the answer or the next
