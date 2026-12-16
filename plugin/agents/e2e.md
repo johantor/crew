@@ -10,6 +10,7 @@ skills:
   - context-discipline
   - worker-contract
   - test-design
+  - code-comments
   - mid-run-direction
 ---
 

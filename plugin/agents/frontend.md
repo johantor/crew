@@ -8,6 +8,7 @@ color: cyan
 owns-git: false
 skills:
   - engineering-principles
+  - code-comments
   - context-discipline
   - worker-contract
   - mid-run-direction
