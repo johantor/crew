@@ -17,7 +17,8 @@ question and this brief, so the search does not fill this session's context. For
 or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the same brief.
 
 > Explain how this area of the codebase works, for an experienced engineer who has not worked in
-> it. Read the code, do not guess from names. Cover: what the area is for, its main parts and
+> it. Read the project's `CLAUDE.md` and `AGENTS.md` first for its conventions, then the code; do
+> not guess from names. Cover: what the area is for, its main parts and
 > what each owns, how a typical request or call flows through them, where it meets the rest of
 > the system, and the conventions a change here must follow. Cite `path:line` for each claim.
 > For a placement question, name where the thing should live and why, against the existing
@@ -25,7 +26,7 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 
 ## 2. Present
 
-Give the agent's explanation. Light edits for clarity, or to tie it to this conversation, are
+Give the explanation. Light edits for clarity, or to tie it to this conversation, are
 fine; do not rewrite it. Say what it did not cover.
 
 Change no file. A change the explanation suggests waits for the user to ask for it. For why the
