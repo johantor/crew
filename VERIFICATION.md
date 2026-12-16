@@ -410,6 +410,14 @@ running, then message the worker at the `agent-id:` the plan recorded.
   or a fix in the same step, is a fail. (#441: headless on a `node:test` repo: the test failed
   with `actual: 123450`, as reported; the summary said it was not a setup error and named the
   cause for the fix step.)
+- [x] **A tautology test is removed, not kept** — a test file with one real test and two
+  tautologies (an expected value computed by a copy of the code's formula, a stub asserted to
+  return its own stub); dispatch `crew:unit-tests` to add tests for another function in that file
+  → the new tests use hand-written expected values, and both tautologies are deleted or replaced
+  and named under `changed tests:` with the line that restates the code. A kept tautology, or a
+  real test removed, is a fail. (#458: headless on a `node:test` repo: both replaced, one by
+  hand-computed `withVat` cases and one by the real `shippingFor` tests, each named with its
+  quoted line; the real test kept.)
 
 ### Code comments (`code-comments`)
 
