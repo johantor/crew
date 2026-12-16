@@ -1,5 +1,5 @@
 ---
-description: "After a run: turns lead's saved notes and the run's plan into proposed edits to the project's CLAUDE.md or .claude/crew.md, and applies only the edits you accept. Headless applies nothing."
+description: "After a run: turns lead's saved notes and the run's plan into proposed edits to the project's CLAUDE.md or .claude/crew.md, and applies only the edits you accept; a lesson about crew itself becomes a drafted crew issue. Headless applies nothing."
 ---
 
 Given `$ARGUMENTS` (optional: a plan file path, or the `<feature>` of `plan-<feature>.md`):
@@ -17,11 +17,18 @@ user commits.
    - One missing → go on with the other, and name its path in the report. Both missing → stop.
      Name each path you tried.
 2. **Keep only what lasts.** A lesson earns a proposal when it holds on the next run in this
-   project. A commit SHA, a path or version that only one run touched, a note about this run's
-   state, and a lesson about a crew skill, agent or command (not a project edit) go under *Not
-   proposed*.
+   project. A commit SHA, a path or version that only one run touched, and a note about this
+   run's state go under *Not proposed*.
 3. **Route each lesson to one file**, and read that file whole first. A lesson it already states
    goes under *Not proposed*.
+   - A crew skill, agent or command (a file under `${CLAUDE_PLUGIN_ROOT}`): never edit it, since
+     a plugin update replaces it and the lesson never reaches crew. Draft an issue for
+     `johantor/crew` instead: a `fix(crew): ` or `feat(crew): ` title, then *Problem* (what the
+     run got wrong, with the note line), *Proposal* (the change to that file), *Acceptance* (what
+     shows it is done) and the crew `version` from
+     `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`.
+     The repository is public: leave out the project's names, paths, hosts and any secret. The
+     draft is not a proposal: ask nothing about it, and post nothing unless the user asks.
    - `.claude/crew.md`: a slot value (a key `/crew:init` §1 lists) or a note for the crew, which
      goes in the body below the frontmatter. No `.claude/crew.md` → propose nothing there, and
      name `/crew:init` in the report.
@@ -38,5 +45,5 @@ user commits.
    exist. Read the file again first: when the text a proposal replaces has changed, skip it and
    say so. Change no other line, and never the plan file or `lead`'s notes.
 6. **Report**: the plan and notes you read, each applied edit (file and one line), each skipped
-   proposal, and each lesson under *Not proposed* with its reason. Name the changed files for the
-   user to commit.
+   proposal, each drafted crew issue in full, and each lesson under *Not proposed* with its
+   reason. Name the changed files for the user to commit.
