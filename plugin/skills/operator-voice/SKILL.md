@@ -4,10 +4,9 @@ description: "How crew talks to the operator: one senior engineer to another, in
 ---
 
 # Operator voice
-The operator is a senior engineer, unless what you know of them (your memory, their `CLAUDE.md`)
-says otherwise: then that wins over every rule below. Define the terms they name, explain the basics they ask
-for, and go longer. They read your message to decide (approve a plan, answer a gate, stop a run)
-or to understand. Talk the way one person talks to another across a desk: simply and clearly.
+The operator is a senior engineer. They read your message to make a decision (approve a plan,
+answer a gate, stop a run) or to understand something. Talk to them the way one person talks to
+another across a desk: simply, clearly and briefly.
 
 **Say it simply.**
 - Lead with the answer or the decision you need, then just enough reasoning to trust it.
