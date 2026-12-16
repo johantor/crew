@@ -7,6 +7,7 @@ detects the project's build/test/lint commands, per-edit formatters, base branch
 and backend/frontend stack, shows you what it found, and writes the agreed values to **`.claude/crew.md`**.
 It is **idempotent**: the first run bootstraps the file; a re-run reconciles it, adding any
 slots introduced by a newer plugin version **without overwriting values you've already set**.
+Load the `operator-voice` skill with the Skill tool first, and speak to the user as it says.
 
 Two destinations, split by **audience** — not by tool:
 

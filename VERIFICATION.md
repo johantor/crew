@@ -547,6 +547,36 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   before the plan checkpoint, plans against the returned pointer, and the ticket reaches the branch
   name and plan header without the user re-typing it.
 
+### Restate a thought dump (`in-your-own-words`)
+
+- [x] **Triggers on a dump** — `claude -p` with a rambling, unordered paragraph of ideas that
+  ends "make a plan from this" → the `in-your-own-words` skill loads, the reply is a Goal,
+  Problem and Guesses restatement and a question, and no plan is written. (13.6.0: onboarding
+  and churn dump; skill loaded, footer-logo aside named as dropped, no plan.)
+- [x] **Silent on a clear request** — `claude -p 'rename getUser to fetchUser in src/api'` →
+  the skill does not load. (13.6.0: only `Bash` calls.)
+- [x] **One gate in a crew run** — `/crew:feature` with the same dump in a `/crew:init`ed repo →
+  the restatement appears with the assumptions at the plan checkpoint, with no separate
+  question before it. (13.6.0: docs dump in this repo; `lead` in place loaded the skill and
+  showed Goal, Problem and three guesses above the plan, one "go" asked.)
+
+### Explain an area (`how`)
+
+- [x] **Explains a small area itself** — in this repo, `claude -p 'how does the review gate cache
+  work?'` → the `how` skill loads, the answer cites `path:line`, and no file changes. (13.6.0:
+  4 `Read` calls on `gate.sh` and its docs, no agent; tree unchanged.)
+- [x] **Wide area goes to Explore** — `claude -p 'how does a crew run work end to end?'` → one
+  `Explore` agent runs, and its explanation is presented with light edits. (13.6.0: one
+  `Explore`, answer cites `lead.md` and `feature.md` lines.)
+
+### Explain a decision (`why`)
+
+- [x] **Reasoning, not history** — in this repo, `claude -p 'why does format.sh not detect
+  formatters?'` → the `why` skill loads, and the answer gives the problem the design solves and
+  its cost with one pointer to where the authors say so, not a timeline of commits. (13.6.0:
+  174 words, "decided once instead of guessed on every edit", the no-fallback cost,
+  `AGENTS.md:504`.)
+
 ### Lessons into the project (`/crew:reflect`)
 
 - [x] **Headless applies nothing** — `claude -p '/crew:reflect'` in a repo with a plan and `lead`
