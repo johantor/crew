@@ -5,8 +5,8 @@ description: "Explain how part of the codebase works. Use for \"how does X work\
 
 # How
 
-The user wants a mental model of an area, not a list of files. Explain it so an experienced
-engineer new to the area could start work in it.
+The user is a senior engineer who wants a mental model of an area, not a list of files. Explain
+it so they could start work in it.
 
 If the scope is unclear, state how you read it and go on. The user can redirect.
 
@@ -16,8 +16,7 @@ When the area spans more than a few files, launch one read-only `Explore` agent 
 question and this brief, so the search does not fill this session's context. For a smaller area,
 or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the same brief.
 
-> Explain how this area of the codebase works, for an experienced engineer who has not worked in
-> it. Read the project's `CLAUDE.md` and `AGENTS.md` first for its conventions, then the code; do
+> Explain how this area of the codebase works, for a senior engineer who has not worked in it. Read the project's `CLAUDE.md` and `AGENTS.md` first for its conventions, then the code; do
 > not guess from names. Cover: what the area is for, its main parts and
 > what each owns, how a typical request or call flows through them, where it meets the rest of
 > the system, and the conventions a change here must follow. Cite `path:line` for each claim.
@@ -26,8 +25,11 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 
 ## 2. Present
 
-Give the explanation. Light edits for clarity, or to tie it to this conversation, are
-fine; do not rewrite it. Say what it did not cover.
+Tell it the way you would walk a senior colleague through the code at a whiteboard, in the voice
+the `operator-voice` skill sets: the big picture in two or three sentences, then the flow, in
+short paragraphs with the `path:line` cites inline. No section headings and no nested bullets;
+a short list only where the parts really are a list. Leave out what they would not ask about.
+Recast an agent's report into that voice, keeping its facts and cites. Say what it did not cover.
 
 Change no file. A change the explanation suggests waits for the user to ask for it. For why the
 code is this way, use the `why` skill.

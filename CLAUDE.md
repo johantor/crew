@@ -157,6 +157,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   touch it. A skill that holds only crew's own rules has none.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
+    `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
+    `pr`, `triage`, `reflect`) and named by `how` and `why`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
     detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
     too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.

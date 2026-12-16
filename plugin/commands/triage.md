@@ -2,7 +2,8 @@
 description: "Post-merge triage. Takes a work item reference, a pasted stack trace or alert, or prose; returns the code it points at, ranked suspect commits, a confidence and a handoff. Read-only on code; posts a work item comment only after confirmation."
 ---
 
-Given `$ARGUMENTS`:
+Given `$ARGUMENTS` (load the `operator-voice` skill with the Skill tool first, and speak to the
+user as it says):
 
 ```
 /crew:triage [deploy-workflow=<x> | deploy-pipeline=<x>] [deploy-environment=<y>] -- <signal>

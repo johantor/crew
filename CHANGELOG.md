@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `how` skill: explains how an area works, or where a change belongs, through one read-only `Explore` agent when the area is wide (#467).
 - `why` skill: explains why code is the way it is from its commits, pull requests and docs, with each source cited (#467).
 
+### Changed
+
+- `operator-voice` talks to the operator as one senior engineer to another, in plain spoken English, in place of ASD-STE-100; the user-facing commands now load it (#467).
+
 ## [13.5.1] - 2026-12-16
 
 ### Fixed
