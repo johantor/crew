@@ -131,7 +131,7 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 | `/crew:review` | Pre-PR **GO / NO-GO**: code, security and design review plus diff-scoped build/test/lint, with your `REVIEW.md` and `CLAUDE.md` rules. `quick` skips the suites; `full` forces every gate. |
 | `/crew:pr` | Push the branch and open the pull request, after you confirm. |
 | `/crew:triage <signal>` | Post-merge triage of a bug report, stack trace, alert or work-item reference: the code it points at and deploy-correlated suspect commits, with a stated confidence. Read-only; offers to post the finding on the work item. |
-| `/crew:reflect [plan]` | After a run, propose its lasting lessons as edits to your `CLAUDE.md` or `.claude/crew.md`. Applies only the edits you accept. A lesson about crew itself comes back as a drafted crew issue. |
+| `/crew:reflect [plan]` | After a run, propose its lasting lessons as edits to your `CLAUDE.md` or `.claude/crew.md`, or as a lint rule, test or hook when one could enforce it. Applies only the edits you accept. A lesson about crew itself comes back as a drafted crew issue. |
 
 Debt and PR feedback have no command: ask `lead` in chat. Debt fixes run in gated batches, each
 committed once it passes (beta; .NET and TypeScript/JavaScript). An audit returns at most 12
