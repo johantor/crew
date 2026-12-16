@@ -39,8 +39,8 @@ user commits.
    - A lint rule, a test or a hook, in place of that convention when one could enforce it. A
      `learned:` line that names a mechanism is the hint, never the text to write. Propose the
      rule in the project's lint config, a test beside the tests it resembles, or a hook in
-     `.claude/settings.local.json` under Local, else `.claude/settings.json`. Name what already
-     runs it, without editing that: a lint or test command in `.claude/crew.md`, the
+     `.claude/settings.json`, which is shared, so no hook when `CLAUDE.local.md` exists. Name what
+     already runs it, without editing that: a lint or test command in `.claude/crew.md`, the
      `frontendUnitTestTool` runner, a CI job, or the hook's event. Nothing runs it → propose the
      convention instead.
    - Each proposal names the file, the heading or key it goes under (an existing one, or a new
@@ -49,7 +49,8 @@ user commits.
    proposal in full. Options: `Skip` first, then `Apply`. Anything but `Apply` → skip it. No
    `AskUserQuestion` (a headless run) → apply nothing, and report every proposal as not applied.
 5. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read
-   the file again first: when the text a proposal replaces has changed, skip it and say so. Change no other line, and never the plan file or `lead`'s notes.
+   the file again first: when the text a proposal replaces has changed, skip it and say so.
+   Change no other line, and never the plan file or `lead`'s notes.
 6. **Report**: the plan and notes you read, each applied edit (file and one line), each skipped
    proposal, each drafted crew issue in full, and each lesson under *Not proposed* with its
    reason. Name the changed files for the user to commit.
