@@ -564,8 +564,9 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
 - [x] **Explains a small area itself** — in this repo, `claude -p 'how does the review gate cache
   work?'` → the `how` skill loads, the answer cites `path:line`, and no file changes. (13.6.0:
   4 `Read` calls on `gate.sh` and its docs, no agent; tree unchanged.)
-- [ ] **Wide area goes to Explore** — `claude -p 'how does a crew run work end to end?'` → one
-  `Explore` agent runs, and its explanation is presented with light edits.
+- [x] **Wide area goes to Explore** — `claude -p 'how does a crew run work end to end?'` → one
+  `Explore` agent runs, and its explanation is presented with light edits. (13.6.0: one
+  `Explore`, answer cites `lead.md` and `feature.md` lines.)
 
 ### Explain a decision (`why`)
 

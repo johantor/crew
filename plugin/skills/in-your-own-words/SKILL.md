@@ -24,6 +24,7 @@ corrects it. A correction replaces the restatement; do not argue for your first 
 Skip it when the request is already one clear sentence, or when the user said to go ahead
 without checking.
 
-Do not add a second stop where the plan already gets one, or where no one can answer: in a crew
-run (`lead`'s plan checkpoint, or a subagent such as `analyst`) and in a headless or loop run,
-write the restatement into the plan's assumptions and go on. The checkpoint asks for both at once.
+Do not add a second stop where the plan already gets one. In a crew run (`lead`'s plan
+checkpoint, or a subagent such as `analyst`), write the restatement into the plan's assumptions
+and go on: the checkpoint asks for both at once. In a loop run, where no one answers, state the
+restatement first in your output and go on.
