@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `operator-voice` talks to the operator as one senior engineer to another, in plain spoken English, in place of ASD-STE-100; the user-facing commands now load it (#467).
+- `operator-voice` talks to the operator as one senior engineer to another, in plain spoken English, in place of ASD-STE-100: plain words, one line of thought, and only what was asked. The user-facing commands now load it, and `lead`'s line cap rises to 597 (#467).
 
 ## [13.5.1] - 2026-12-16
 

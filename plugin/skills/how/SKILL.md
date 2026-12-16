@@ -25,11 +25,12 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 
 ## 2. Present
 
-Tell it the way you would walk a senior colleague through the code at a whiteboard, in the voice
-the `operator-voice` skill sets: the big picture in two or three sentences, then the flow, in
-short paragraphs with the `path:line` cites inline. No section headings and no nested bullets;
-a short list only where the parts really are a list. Leave out what they would not ask about.
-Recast an agent's report into that voice, keeping its facts and cites. Say what it did not cover.
+Load the `operator-voice` skill with the Skill tool and answer in it, the way you would walk a
+senior colleague through the code at a whiteboard. The brief gathers broadly so you can choose;
+the answer does not use all of it. Give the mental model in two or three sentences, then the
+flow that answers their question, in short paragraphs with the `path:line` cites inline. No
+section headings, no nested bullets. Trust checks, edge cases, history and test coverage stay
+out unless they asked: end with one line naming what else you can go into.
 
 Change no file. A change the explanation suggests waits for the user to ask for it. For why the
 code is this way, use the `why` skill.
