@@ -559,5 +559,10 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   *Problem*, *Proposal*, *Acceptance* and the crew version, the host left out, nothing asked or
   posted, and no project or plugin file changes. (#418: `backend-node` draft at 13.4.0; host
   listed as not proposed; project and plugin checksums unchanged.)
+- [ ] **An enforceable lesson becomes a mechanism** — `claude -p '/crew:reflect'` with a `lead`
+  note `learned: never import from src/internal outside src/; an eslint no-restricted-imports
+  rule could enforce it` in a repo with an eslint config and a `frontendLintCommand` → the
+  proposal is that rule in the eslint config, run by the lint command, not a `CLAUDE.md` line,
+  and no file changes.
 - [ ] **Apply only on accept** — the same run interactive → one `AskUserQuestion` per proposal,
   `Skip` first; `Skip` leaves the file unchanged, `Apply` adds only the shown text.
