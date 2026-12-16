@@ -41,7 +41,9 @@ user commits.
      rule in the project's lint config, a test beside the tests it resembles, or a hook in
      `.claude/settings.json`. Name what already runs it, without editing that: a lint or test
      command in `.claude/crew.md`, the `frontendUnitTestTool` runner, a CI job, or the hook's
-     event. Nothing runs it → propose the convention instead.
+     event. Nothing runs it, or it is a hook while the conventions file is `CLAUDE.local.md` (a
+     hook runs on every teammate's machine) → propose the convention instead. A lint rule or a
+     test goes in a file shared with the repository: its proposal says so.
    - Each proposal names the file, the heading or key it goes under (an existing one, or a new
      one), the exact text to add or the exact text it replaces, and the note line it came from.
 4. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the

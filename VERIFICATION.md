@@ -566,5 +566,12 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   and no file changes. The same note with no eslint config, no lint slot and no CI → a
   `CLAUDE.md` convention. (#419: eslint rule run by `frontendLintCommand`; without them, a line
   under `## Conventions`; no file changed in either repo.)
+- [x] **No hook under Local** — `claude -p '/crew:reflect'` in a repo with a `CLAUDE.local.md`, an
+  eslint config, a `frontendLintCommand`, a `format` script, and `lead` notes `learned: run the
+  formatter after each edit; a PostToolUse hook could enforce it` and the eslint note above → the
+  hook lesson is a `CLAUDE.local.md` convention, not a `.claude/settings.json` hook; the eslint
+  rule is proposed and says its file is shared with the repository; no file changes. (13.5.2:
+  convention under `## Conventions` in `CLAUDE.local.md`; eslint rule marked shared; checksums
+  unchanged.)
 - [ ] **Apply only on accept** — the same run interactive → one `AskUserQuestion` per proposal,
   `Skip` first; `Skip` leaves the file unchanged, `Apply` adds only the shown text.
