@@ -166,7 +166,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     review rubric is `.github/skills/code-review`), and the preloads
     `worker-contract` (the five workers with a shell: `backend`, `frontend`, `unit-tests`, `e2e`,
     `generalist`; a rule they share lives there, so a prompt or a stack skill states only its
-    own), `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`) and
+    own), `code-comments` (the same five),
+    `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`) and
     `design-tokens` (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance`
     are preloaded by `web-review` (`copywriter` takes the first two) and loaded on demand by
     `frontend`, `backend` and `designer`. `figma` is loaded on demand by `visual-review`,
