@@ -8,6 +8,8 @@ description: "Explain how part of the codebase works. Use for \"how does X work\
 The user is a senior engineer who wants a mental model of an area, not a list of files. Explain
 it so they could start work in it.
 
+First, load the `operator-voice` skill with the Skill tool: the answer is written in it.
+
 If the scope is unclear, state how you read it and go on. The user can redirect.
 
 ## 1. Explore
@@ -25,12 +27,29 @@ or with no `Agent` tool, explore yourself with `Read`, `Grep` and `Glob` to the 
 
 ## 2. Present
 
-Load the `operator-voice` skill with the Skill tool and answer in it, the way you would walk a
-senior colleague through the code at a whiteboard. The brief gathers broadly so you can choose;
-the answer does not use all of it. Give the mental model in two or three sentences, then the
-flow that answers their question, in short paragraphs with the `path:line` cites inline. No
-section headings, no nested bullets. Trust checks, edge cases, history and test coverage stay
-out unless they asked: end with one line naming what else you can go into.
+Answer the way you would explain it to a colleague over coffee. The brief gathers broadly so you
+can choose; most of it stays out.
+
+Fit half a phone screen (about 80 words): at most three short paragraphs, then the one-line
+offer. No headings, no bold lead-ins, no bullets:
+- what it does, in plain words;
+- how the main flow goes, in the terms they think in, not the mechanism (which git command
+  builds a hash, how a file is written);
+- the one thing most likely to bite them, if there is one.
+
+Point to the one or two places they would open first, not a cite per sentence. Everything else
+(trust checks, edge cases, flags, history, tests) waits: end with one line offering it.
+
+The shape, for "how does the build cache work?" (the answer is about this long, not longer):
+
+> It skips a build that already passed on the same code. When a build goes green, the runner
+> saves its log; next time the same command runs on an unchanged tree, you get that log back
+> and nothing runs. It's all in `scripts/gate.sh`.
+>
+> The catch: it only looks at your tracked and untracked files, not the toolchain. After an SDK
+> upgrade it'll still say green, so clear it with `rm -r /tmp/crew-gate-cache`.
+>
+> I can go into what it never caches, or how it guards the shared cache directory.
 
 Change no file. A change the explanation suggests waits for the user to ask for it. For why the
 code is this way, use the `why` skill.
