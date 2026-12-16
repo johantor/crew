@@ -555,9 +555,10 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   and churn dump; skill loaded, footer-logo aside named as dropped, no plan.)
 - [x] **Silent on a clear request** — `claude -p 'rename getUser to fetchUser in src/api'` →
   the skill does not load. (13.6.0: only `Bash` calls.)
-- [ ] **One gate in a crew run** — `/crew:feature` with the same dump in a `/crew:init`ed repo →
-  the restatement appears in the plan's assumptions at the plan checkpoint, with no separate
-  question before it.
+- [x] **One gate in a crew run** — `/crew:feature` with the same dump in a `/crew:init`ed repo →
+  the restatement appears with the assumptions at the plan checkpoint, with no separate
+  question before it. (13.6.0: docs dump in this repo; `lead` in place loaded the skill and
+  showed Goal, Problem and three guesses above the plan, one "go" asked.)
 
 ### Explain an area (`how`)
 
