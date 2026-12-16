@@ -3,7 +3,8 @@ description: Push the crew's feature branch and open a pull request (host-agnost
 ---
 
 Push the feature branch the crew worked on and open a pull request. Pushing and opening a
-PR are **outward actions** — confirm with the user before pushing.
+PR are **outward actions** — confirm with the user before pushing. Load the `operator-voice`
+skill with the Skill tool first, and speak to the user as it says.
 
 1. **Preconditions.** Confirm you are on a feature branch with the crew's work committed,
    and that `/crew:review` returned **GO**. If the gate hasn't run, run it first and stop on

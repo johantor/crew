@@ -5,11 +5,23 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.7.0] - 2026-12-16
+
+### Added
+
+- `code-comments` skill: few comments, each a *why* the code cannot show; preloaded by the five workers that write code (#468).
+
 ## [13.6.0] - 2026-12-16
 
 ### Added
 
-- `code-comments` skill: few comments, each a *why* the code cannot show; preloaded by the five workers that write code.
+- `in-your-own-words` skill: before planning from a thought dump, Claude restates the goal and problem and waits for confirmation; in a crew run it feeds the plan checkpoint instead (#467).
+- `how` skill: explains how an area works, or where a change belongs, through one read-only `Explore` agent when the area is wide (#467).
+- `why` skill: explains why code works the way it does (the problem it solves, what it trades off), grounded in what its authors wrote (#467).
+
+### Changed
+
+- `operator-voice` talks to the operator as one senior engineer to another, in plain spoken English, in place of ASD-STE-100: plain words, one line of thought, only what was asked, and half a phone screen. The user-facing commands now load it, and `lead`'s line cap rises to 601 (#467).
 
 ## [13.5.1] - 2026-12-16
 

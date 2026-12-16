@@ -157,6 +157,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   touch it. A skill that holds only crew's own rules has none.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
+    `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
+    `pr`, `triage`, `reflect`) and named by `how` and `why`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
     detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
     too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
@@ -171,7 +173,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `design-tokens` (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance`
     are preloaded by `web-review` (`copywriter` takes the first two) and loaded on demand by
     `frontend`, `backend` and `designer`. `figma` is loaded on demand by `visual-review`,
-    `designer` and `frontend` when a delegation names a Figma node.
+    `designer` and `frontend` when a delegation names a Figma node. `in-your-own-words`, `how` and
+    `why` are no agent's preload: their descriptions trigger them in any session.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules
@@ -300,8 +303,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has `loaded-lines-cap: 588`, no slack (lowered from 612 as rules that `lead.md`
-  stated twice kept one copy). Skills it loads on demand (`debt-lane`) do not count.
+- `lead` has `loaded-lines-cap: 601`, no slack (raised from 588 for `operator-voice`'s plain-
+  speech rules). Skills it loads on demand (`debt-lane`) do not count.
 
 ## Gotchas
 

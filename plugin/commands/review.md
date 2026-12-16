@@ -6,7 +6,8 @@ Run the pre-PR **review gate** and return a single **GO** / **NO-GO** summary. T
 both the consolidated review (code quality, security, design conformance, web) **and** the
 executable checks (build, tests, lint) — one gate, run before `/crew:pr`. Load the
 `review-gate` skill with the Skill tool first: its rules govern every executable gate below,
-whether `lead` or this command dispatches it.
+whether `lead` or this command dispatches it. Load `operator-voice` too: the summary speaks to
+the user as it says.
 
 You own git, so **scope the gate to the diff**: determine which lanes the branch actually
 changed, then run only the executable gates that change can affect. Don't run a full e2e or
