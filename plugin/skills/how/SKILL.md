@@ -37,6 +37,10 @@ which version you read about.
 Answer the way you would explain it to a colleague over coffee. The brief gathers broadly so you
 can choose; most of it stays out.
 
+Every statement is backed by code you read or a doc you looked up. Never guess how something
+works from a name, a pattern or memory: check it, or leave it out. If something the question
+needs could not be checked, say you have not confirmed it and where to look.
+
 Aim for about one phone screen (some 160 words), a guide rather than a limit: a few short
 paragraphs, then the one-line offer. No headings, no bold lead-ins, no bullets:
 - what it does, in plain words;

@@ -7,7 +7,8 @@ description: "Explain why code, a rule or a design works the way it does: the pr
 
 First, load the `operator-voice` skill with the Skill tool: the answer is written in it.
 
-Explain the reasoning, not the history. A senior engineer asking why wants the design: what
+Every statement is backed by the code or by what its authors wrote: never guess why something
+is the way it is. Explain the reasoning, not the history. A senior engineer asking why wants the design: what
 problem this way of doing it solves, what it gives up, and what would go wrong if it were done
 the obvious other way. When it was added, in which version and by whom is history: leave it out
 unless they ask.
@@ -26,8 +27,8 @@ unless they ask.
    - how this way of doing it solves that, and what it gives up;
    - one pointer to where the authors say so (`path:line`, commit or PR), quoted only when
      their words carry it;
-   - if no one wrote the reason down, say so in one sentence, mark your reading as a guess,
-     and say where the answer would be.
+   - if no one wrote a reason down, say so in one sentence and say where the answer would be.
+     Do not guess at it: no "probably", no "my reading is".
 
    The shape, for "why is the read limit 64 KiB?" (a simple case; a bigger design can run to
    the full screen):
@@ -37,8 +38,8 @@ unless they ask.
    > limit still passes, and it fails open, because it's about context, not security
    > (`hooks/read-guard.sh:2`).
    >
-   > The exact number isn't explained anywhere. It reads like a round size most source files
-   > fit under.
+   > Nothing written down explains the exact number. The commit that set it would, and this
+   > clone doesn't reach back that far.
 
 Change no file. For how the code works at runtime, use the `how` skill. A production
 regression (what broke, which deploy) goes to `/crew:triage`, which correlates it to a deploy.
