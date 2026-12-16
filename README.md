@@ -131,7 +131,7 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 | `/crew:review` | Pre-PR **GO / NO-GO**: code, security and design review plus diff-scoped build/test/lint, with your `REVIEW.md` and `CLAUDE.md` rules. `quick` skips the suites; `full` forces every gate. |
 | `/crew:pr` | Push the branch and open the pull request, after you confirm. |
 | `/crew:triage <signal>` | Post-merge triage of a bug report, stack trace, alert or work-item reference: the code it points at and deploy-correlated suspect commits, with a stated confidence. Read-only; offers to post the finding on the work item. |
-| `/crew:reflect [plan]` | After a run, propose its lasting lessons as edits to your `CLAUDE.md` or `.claude/crew.md`. Applies only the edits you accept. A lesson about crew itself comes back as a drafted crew issue. |
+| `/crew:reflect [plan]` | After a run, propose its lasting lessons as edits to your `CLAUDE.md` or `.claude/crew.md`, or as a lint rule, test or hook when one could enforce it. Applies only the edits you accept. A lesson about crew itself comes back as a drafted crew issue. |
 
 Debt and PR feedback have no command: ask `lead` in chat. Debt fixes run in gated batches, each
 committed once it passes (beta; .NET and TypeScript/JavaScript). An audit returns at most 12
@@ -216,7 +216,10 @@ under any key.
 - **Commands:** the six above.
 - **Skills:** shared rules (engineering principles, test design, the worker contract), one per
   stack and test tool, and one per Optimizely product. Each agent loads only what its step
-  needs.
+  needs. When you dump loose thoughts to plan from, `in-your-own-words` has Claude restate your
+  goal and problem first, and plan only after you confirm. Ask how an area works, or where a
+  change should live, and `how` explains it from the code; ask why it is that way, and `why`
+  explains the problem the design solves and what it trades off.
 
 Plans live in the **Plan directory** slot, or `.crew/plans/` when it is unset, and local agent
 memory in `.claude/agent-memory-local/` (git-ignored). Both sit inside a git worktree, so

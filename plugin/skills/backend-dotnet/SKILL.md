@@ -23,9 +23,9 @@ views. Load the skills whose markers the project carries:
   legacy `OptimizelyOpal.OpalToolsSDK`); `optimizely-opal` alone for an Opal tool written
   without the SDK (a `/discovery` route that returns `functions` with `endpoint` and
   `http_method`);
-- `azure-application-insights` for `Microsoft.ApplicationInsights.*`, `Azure.Monitor.OpenTelemetry*`
-  or `TelemetryClient`, or when the task adds logging or telemetry to a site with
-  `EPiServer.CloudPlatform.Cms` (DXP).
+- `azure-application-insights` for `Microsoft.ApplicationInsights.*`, `Microsoft.OpenTelemetry`,
+  `Azure.Monitor.OpenTelemetry*` or `TelemetryClient`, or when the task adds logging or
+  telemetry to a site with `EPiServer.CloudPlatform.Cms` (DXP).
 
 Each skill names its own markers and neighbours.
 

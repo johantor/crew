@@ -146,9 +146,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `reflect`: run by the user after a run, in its own session, no agent. Reads the plan file and
     `lead`'s notes as data and proposes each lasting lesson as an edit to the project's
     `CLAUDE.md` (`CLAUDE.local.md` under Local; held to `init` §3's bar) or `.claude/crew.md`,
-    behind `AskUserQuestion`; a lesson about a crew skill, agent or command becomes a drafted
-    `johantor/crew` issue, never an edit under the plugin's install path (#418);
-    headless applies nothing (#417).
+    or as a lint rule, test or hook when one could enforce it (#419), behind `AskUserQuestion`;
+    a lesson about a crew skill, agent or command becomes a drafted `johantor/crew` issue, never
+    an edit under the plugin's install path (#418); headless applies nothing (#417).
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers, within validator §15's cap). This map says who loads a skill and when,
   never what it says: the skill is the one copy. A skill that states facts about an external
@@ -157,6 +157,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   touch it. A skill that holds only crew's own rules has none.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
+    `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
+    `pr`, `triage`, `reflect`) and named by `how` and `why`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
     detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
     too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
@@ -166,11 +168,13 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     review rubric is `.github/skills/code-review`), and the preloads
     `worker-contract` (the five workers with a shell: `backend`, `frontend`, `unit-tests`, `e2e`,
     `generalist`; a rule they share lives there, so a prompt or a stack skill states only its
-    own), `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`) and
+    own), `code-comments` (the same five),
+    `mid-run-direction` (every worker, not `lead`), `test-design` (`unit-tests`, `e2e`) and
     `design-tokens` (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance`
     are preloaded by `web-review` (`copywriter` takes the first two) and loaded on demand by
     `frontend`, `backend` and `designer`. `figma` is loaded on demand by `visual-review`,
-    `designer` and `frontend` when a delegation names a Figma node.
+    `designer` and `frontend` when a delegation names a Figma node. `in-your-own-words`, `how` and
+    `why` are no agent's preload: their descriptions trigger them in any session.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules
@@ -299,8 +303,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has `loaded-lines-cap: 588`, no slack (lowered from 612 as rules that `lead.md`
-  stated twice kept one copy). Skills it loads on demand (`debt-lane`) do not count.
+- `lead` has `loaded-lines-cap: 601`, no slack (raised from 588 for `operator-voice`'s plain-
+  speech rules). Skills it loads on demand (`debt-lane`) do not count.
 
 ## Gotchas
 

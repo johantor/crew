@@ -419,6 +419,16 @@ running, then message the worker at the `agent-id:` the plan recorded.
   hand-computed `withVat` cases and one by the real `shippingFor` tests, each named with its
   quoted line; the real test kept.)
 
+### Code comments (`code-comments`)
+
+- [x] **A worker writes no tautology comment** — a `crew:generalist` dispatch that rewrites a
+  small function with a regex → it loads `code-comments` and the new code carries no comment that
+  restates it. (Headless: it listed `code-comments` among its loaded skills, and its 9-line
+  `parsePrice` draft had no comment.)
+- [ ] **A comment the change makes wrong is fixed; one it passes is kept** — a file with a stale
+  comment above the changed line and a tautology on an untouched line → the stale one is
+  corrected or deleted, the untouched one stays and is at most named in the summary.
+
 ### Design conformance (`crew:visual-review`)
 
 Needs a browser MCP configured and an app on a URL. The measurement rows are the ones that rot
@@ -555,6 +565,36 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   before the plan checkpoint, plans against the returned pointer, and the ticket reaches the branch
   name and plan header without the user re-typing it.
 
+### Restate a thought dump (`in-your-own-words`)
+
+- [x] **Triggers on a dump** — `claude -p` with a rambling, unordered paragraph of ideas that
+  ends "make a plan from this" → the `in-your-own-words` skill loads, the reply is a Goal,
+  Problem and Guesses restatement and a question, and no plan is written. (13.6.0: onboarding
+  and churn dump; skill loaded, footer-logo aside named as dropped, no plan.)
+- [x] **Silent on a clear request** — `claude -p 'rename getUser to fetchUser in src/api'` →
+  the skill does not load. (13.6.0: only `Bash` calls.)
+- [x] **One gate in a crew run** — `/crew:feature` with the same dump in a `/crew:init`ed repo →
+  the restatement appears with the assumptions at the plan checkpoint, with no separate
+  question before it. (13.6.0: docs dump in this repo; `lead` in place loaded the skill and
+  showed Goal, Problem and three guesses above the plan, one "go" asked.)
+
+### Explain an area (`how`)
+
+- [x] **Explains a small area itself** — in this repo, `claude -p 'how does the review gate cache
+  work?'` → the `how` skill loads, the answer cites `path:line`, and no file changes. (13.6.0:
+  4 `Read` calls on `gate.sh` and its docs, no agent; tree unchanged.)
+- [x] **Wide area goes to Explore** — `claude -p 'how does a crew run work end to end?'` → one
+  `Explore` agent runs, and its explanation is presented with light edits. (13.6.0: one
+  `Explore`, answer cites `lead.md` and `feature.md` lines.)
+
+### Explain a decision (`why`)
+
+- [x] **Reasoning, not history** — in this repo, `claude -p 'why does format.sh not detect
+  formatters?'` → the `why` skill loads, and the answer gives the problem the design solves and
+  its cost with one pointer to where the authors say so, not a timeline of commits. (13.6.0:
+  174 words, "decided once instead of guessed on every edit", the no-fallback cost,
+  `AGENTS.md:504`.)
+
 ### Lessons into the project (`/crew:reflect`)
 
 - [x] **Headless applies nothing** — `claude -p '/crew:reflect'` in a repo with a plan and `lead`
@@ -567,5 +607,12 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   *Problem*, *Proposal*, *Acceptance* and the crew version, the host left out, nothing asked or
   posted, and no project or plugin file changes. (#418: `backend-node` draft at 13.4.0; host
   listed as not proposed; project and plugin checksums unchanged.)
+- [x] **An enforceable lesson becomes a mechanism** — `claude -p '/crew:reflect'` with a `lead`
+  note `learned: never import from src/internal outside src/; an eslint no-restricted-imports
+  rule could enforce it` in a repo with an eslint config and a `frontendLintCommand` → the
+  proposal is that rule in the eslint config, run by the lint command, not a `CLAUDE.md` line,
+  and no file changes. The same note with no eslint config, no lint slot and no CI → a
+  `CLAUDE.md` convention. (#419: eslint rule run by `frontendLintCommand`; without them, a line
+  under `## Conventions`; no file changed in either repo.)
 - [ ] **Apply only on accept** — the same run interactive → one `AskUserQuestion` per proposal,
   `Skip` first; `Skip` leaves the file unchanged, `Apply` adds only the shown text.
