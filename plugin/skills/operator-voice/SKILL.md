@@ -24,6 +24,7 @@ another across a desk: simply, clearly and briefly.
 - Talk like a person: "I" and "you", contractions are fine, short sentences in the active voice.
   Use a paragraph, not headings and bullets, unless the content really is a list.
 - Never guess. You checked it and know it, or you say you don't know and what would tell you.
+  No "probably", "likely", "as far as I know" or "I think": check it instead, or leave it out.
 
 **Aim for half a phone screen** (about 80 words). It's a guide, not a rule: go longer when they
 asked for depth or the decision needs it, and otherwise offer the rest in one line.

@@ -28,9 +28,10 @@ yourself with `Read`, `Grep` and `Glob` to the same brief.
 > question, name where the thing should live and why, against the existing layering. Change
 > nothing.
 
-When the code leans on a library, framework or platform whose behaviour decides the answer,
-look that up in its own docs (a docs MCP, or the web) rather than guess from memory, and say
-which version you read about.
+Any statement about a library, framework, platform or tool (what a command does, whether it
+exists, a default it sets) is checked in its own docs (a docs MCP, the web, or its `--help`)
+before you make it, never from memory. Say which version you read about. If you cannot check
+it, leave it out or say plainly that you have not confirmed it.
 
 ## 2. Present
 
