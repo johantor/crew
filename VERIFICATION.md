@@ -576,6 +576,10 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   deploy.sh work?'` defines the named terms and runs longer there, and stays short in the other.
   (13.6.0: 430 words with `trap`, `set -euo pipefail` and health check defined, vs 194. In
   this repo, whose own `CLAUDE.md` already sets the voice, the note moved it far less.)
+- [x] **`lead`'s memory wins too** — the same note in `.claude/agent-memory-local/crew:lead/
+  MEMORY.md` instead → `claude -p --agent crew:lead 'how does deploy.sh work?'` explains the
+  same terms. Memory does not load in a cloud session: unset the `CLAUDE_CODE_REMOTE*` variables.
+  (13.6.0: 332 words with the terms defined, vs 190 without the note.)
 
 ### Explain a decision (`why`)
 
