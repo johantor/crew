@@ -1,0 +1,22 @@
+---
+name: why
+description: "Explain why code is the way it is, from the record. Use for \"why does X work this way\", \"why did we pick Y\", design rationale, trade-offs and where a threshold or limit came from. Returns a cited answer from commits, PRs and docs."
+---
+
+# Why
+
+Answer from the record, not from the code. The code shows what it does; only the people who
+wrote it said why.
+
+1. **Find the trail.** `git log -L` or `git log -S` on the lines in question, then `git blame`
+   on what remains, gives the commit that introduced it and each later change. Read each
+   commit message, then the pull request or work item it names, with its review discussion
+   (the git-host MCP, or `gh api`). When the trail is thin, read the project's docs, ADRs,
+   `AGENTS.md`, `CLAUDE.md` and changelog.
+2. **Answer.** Lead with the reason. Cite each source (commit SHA, PR number, `path:line`) and
+   quote what the authors wrote. Mark anything you infer as an inference. Say what the record
+   does not answer.
+
+Change no file. For how the code works at runtime, use the `how` skill. A production
+regression (what broke, which deploy) goes to `/crew:triage`, which correlates it to a deploy.
+A crew worker runs no git: if git is refused, say so and hand the question back.

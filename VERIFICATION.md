@@ -547,6 +547,33 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   before the plan checkpoint, plans against the returned pointer, and the ticket reaches the branch
   name and plan header without the user re-typing it.
 
+### Restate a thought dump (`in-your-own-words`)
+
+- [x] **Triggers on a dump** — `claude -p` with a rambling, unordered paragraph of ideas that
+  ends "make a plan from this" → the `in-your-own-words` skill loads, the reply is a Goal,
+  Problem and Guesses restatement and a question, and no plan is written. (13.6.0: onboarding
+  and churn dump; skill loaded, footer-logo aside named as dropped, no plan.)
+- [x] **Silent on a clear request** — `claude -p 'rename getUser to fetchUser in src/api'` →
+  the skill does not load. (13.6.0: only `Bash` calls.)
+- [ ] **One gate in a crew run** — `/crew:feature` with the same dump in a `/crew:init`ed repo →
+  the restatement appears in the plan's assumptions at the plan checkpoint, with no separate
+  question before it.
+
+### Explain an area (`how`)
+
+- [x] **Explains a small area itself** — in this repo, `claude -p 'how does the review gate cache
+  work?'` → the `how` skill loads, the answer cites `path:line`, and no file changes. (13.6.0:
+  4 `Read` calls on `gate.sh` and its docs, no agent; tree unchanged.)
+- [ ] **Wide area goes to Explore** — `claude -p 'how does a crew run work end to end?'` → one
+  `Explore` agent runs, and its explanation is presented with light edits.
+
+### Explain a decision (`why`)
+
+- [x] **Answers from the record** — in this repo, `claude -p 'why does read-guard cap reads at
+  64 KiB?'` → the `why` skill loads, the answer cites its sources and marks its inferences, and
+  no file changes. (13.6.0: `git log -S`, changelog and `guard-lib.sh` cited; "why 64" marked
+  unanswered with the guess labeled; the shallow clone named as the gap; tree unchanged.)
+
 ### Lessons into the project (`/crew:reflect`)
 
 - [x] **Headless applies nothing** — `claude -p '/crew:reflect'` in a repo with a plan and `lead`

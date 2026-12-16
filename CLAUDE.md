@@ -170,7 +170,10 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `design-tokens` (`visual-review`, `designer`). `seo`, `accessibility` and `web-performance`
     are preloaded by `web-review` (`copywriter` takes the first two) and loaded on demand by
     `frontend`, `backend` and `designer`. `figma` is loaded on demand by `visual-review`,
-    `designer` and `frontend` when a delegation names a Figma node.
+    `designer` and `frontend` when a delegation names a Figma node. `in-your-own-words` (before
+    planning from a thought dump), `how` (explaining an area, through one `Explore` agent when
+    it is wide) and `why` (rationale from commits and PRs; regressions go to `triage`) are no
+    agent's preload: their descriptions trigger them in any session.
   - Loaded once resolved: frontend mode, stack and test-tool skills. `frontend-razor` holds the
     `.cshtml` rules for both halves of a view: `frontend-server-rendered` names it for the
     markup, `backend-dotnet` for the server side, and the CMS skills point their view rules

@@ -5,6 +5,14 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.6.0] - 2026-12-16
+
+### Added
+
+- `in-your-own-words` skill: before planning from a thought dump, Claude restates the goal and problem and waits for confirmation; in a crew run it feeds the plan checkpoint instead.
+- `how` skill: explains how an area works, or where a change belongs, through one read-only `Explore` agent when the area is wide.
+- `why` skill: explains why code is the way it is from its commits, pull requests and docs, with each source cited.
+
 ## [13.5.1] - 2026-12-16
 
 ### Fixed
