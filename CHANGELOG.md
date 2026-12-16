@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.5.1] - 2026-12-16
+
+### Fixed
+
+- `azure-application-insights` matches its sources on SPA page views, visits, instrumentation keys, the sampling version and the Microsoft OpenTelemetry Distro (#451).
+
 ## [13.5.0] - 2026-12-16
 
 ### Added
