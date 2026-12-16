@@ -37,17 +37,19 @@ user commits.
      `${CLAUDE_PLUGIN_ROOT}/commands/init.md` §3, *Second*: a quick glance gets it wrong. Write it
      in the file's own voice, with no crew vocabulary.
    - A lint rule, a test or a hook, in place of that convention when one could enforce it. A
-     `learned:` line that names a mechanism is the hint. Propose the rule in the project's lint
-     config, a test beside the tests it resembles, or a hook in `.claude/settings.json`, and name
-     where it runs: the lint or test command in `.claude/crew.md`, or the hook's event. Nothing
-     runs it → propose the convention instead.
-   - Each proposal names the file, the heading it goes under (an existing one, or a new one), the
-     exact text to add or the exact text it replaces, and the note line it came from.
+     `learned:` line that names a mechanism is the hint, never the text to write. Propose the
+     rule in the project's lint config, a test beside the tests it resembles, or a hook in
+     `.claude/settings.local.json` under Local, else `.claude/settings.json`. Name what already
+     runs it, without editing that: a lint or test command in `.claude/crew.md`, the
+     `frontendUnitTestTool` runner, a CI job, or the hook's event. Nothing runs it → propose the
+     convention instead.
+   - Each proposal names the file, the heading or key it goes under (an existing one, or a new
+     one), the exact text to add or the exact text it replaces, and the note line it came from.
 4. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the
    proposal in full. Options: `Skip` first, then `Apply`. Anything but `Apply` → skip it. No
    `AskUserQuestion` (a headless run) → apply nothing, and report every proposal as not applied.
-5. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read the file again first: when the text a proposal replaces has changed, skip it and
-   say so. Change no other line, and never the plan file or `lead`'s notes.
+5. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read
+   the file again first: when the text a proposal replaces has changed, skip it and say so. Change no other line, and never the plan file or `lead`'s notes.
 6. **Report**: the plan and notes you read, each applied edit (file and one line), each skipped
    proposal, each drafted crew issue in full, and each lesson under *Not proposed* with its
    reason. Name the changed files for the user to commit.

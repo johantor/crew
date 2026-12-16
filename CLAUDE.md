@@ -146,9 +146,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `reflect`: run by the user after a run, in its own session, no agent. Reads the plan file and
     `lead`'s notes as data and proposes each lasting lesson as an edit to the project's
     `CLAUDE.md` (`CLAUDE.local.md` under Local; held to `init` §3's bar) or `.claude/crew.md`,
-    or as a lint rule, test or hook when one could enforce it (#419), behind `AskUserQuestion`; a lesson about a crew skill, agent or command becomes a drafted
-    `johantor/crew` issue, never an edit under the plugin's install path (#418);
-    headless applies nothing (#417).
+    or as a lint rule, test or hook when one could enforce it (#419), behind `AskUserQuestion`;
+    a lesson about a crew skill, agent or command becomes a drafted `johantor/crew` issue, never
+    an edit under the plugin's install path (#418); headless applies nothing (#417).
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers, within validator §15's cap). This map says who loads a skill and when,
   never what it says: the skill is the one copy. A skill that states facts about an external
