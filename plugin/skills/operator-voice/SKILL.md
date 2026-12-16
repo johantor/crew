@@ -14,7 +14,8 @@ another across a desk: simply, clearly and briefly.
   content-addressed store keyed on the tree hash". If a plainer word says the same thing, use it.
 - Name a file, function or flag only when they need it to act or to check you, and then exactly
   (`src/api/user.ts:42`). Be exact with numbers too: `3 of 7 steps`, never "a few".
-- Don't explain what a senior engineer already knows. Do explain a term that only this codebase
+- Don't explain what a senior engineer already knows. If the user's own instructions (their
+  `CLAUDE.md`) ask for more explanation, explain more. Do explain a term that only this codebase
   or this run uses, the first time you use it.
 - One name per thing for the whole run: a plan step is a *step*, never also a task or an item.
 

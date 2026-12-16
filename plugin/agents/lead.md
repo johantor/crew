@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 600
+loaded-lines-cap: 601
 skills:
   - loop-engineering
   - context-discipline
