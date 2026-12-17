@@ -64,10 +64,13 @@ Blocking Time as the lab proxy.
 
 ## Back/forward cache and prerender
 
-- Listen for `pagehide`, never `unload`: Firefox keeps a page with an `unload` listener out of
-  the back/forward cache (bfcache), Chrome no longer fires `unload`, and Safari often skips it.
+Which pages a browser keeps in the back/forward cache (bfcache) differs by browser and
+version; the test under *Review checks* decides, not a rule of thumb.
+
+- Listen for `pagehide`, never `unload`: an `unload` listener can keep a page out of bfcache,
+  and browsers often do not run it.
 - Set `Cache-Control: no-store` only on a page with sensitive content: on the page itself it
-  blocks bfcache in browsers other than Chrome, and in Chrome once a cookie changes.
+  can keep the page out of bfcache.
 - A page that keeps a `window.opener` reference is not cached. `target="_blank"` links
   already default to `noopener`; pass `noopener` to `window.open()` unless the page must
   control the window.
@@ -94,10 +97,10 @@ Compare before and after on the changed page: a DevTools performance trace or Li
 (mobile, throttled), the network waterfall (count, bytes, cache headers), and the LCP element.
 Report a regression as a number and the metric it moves.
 
-- The page is bfcache-eligible: navigate away and back, then check that `pageshow` fired with
-  `event.persisted` true, or read `notRestoredReasons` on
-  `performance.getEntriesByType('navigation')[0]` (Chrome). By hand: DevTools › Application ›
-  Back-forward Cache › Run Test.
+- The page is restored from bfcache: navigate away and back, and check that `pageshow` fired
+  with `event.persisted` true. When it did not, `notRestoredReasons` on
+  `performance.getEntriesByType('navigation')[0]` (Chrome) names why; `null` proves nothing.
+  By hand: DevTools › Application › Back-forward Cache › Run Test.
 - A prerender rule excludes every side-effect URL, and analytics on the target pages waits for
   activation.
 
@@ -108,7 +111,6 @@ Report a regression as a number and the metric it moves.
 - https://web.dev/articles/inp.md
 - https://web.dev/articles/optimize-cls.md
 - https://web.dev/articles/bfcache.md
-- https://developer.chrome.com/docs/web-platform/bfcache-ccns.md
 - https://developer.chrome.com/docs/web-platform/bfcache-notrestoredreasons.md
 - https://developer.chrome.com/docs/web-platform/prerender-pages.md
 - https://html.spec.whatwg.org/multipage/urls-and-fetching.html
