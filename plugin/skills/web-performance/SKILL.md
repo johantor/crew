@@ -72,9 +72,8 @@ version; the test under *Review checks* decides, not a rule of thumb.
 - Set `Cache-Control: no-store` only on a page with sensitive content: on the page itself it
   can keep the page out of bfcache.
 - A window opened with an opener reference, and the page that opened it, are not cached.
-  `target="_blank"` links
-  already default to `noopener`; pass `noopener` to `window.open()` unless the page must
-  control the window.
+  `target="_blank"` links already default to `noopener`; pass `noopener` to `window.open()`
+  unless the page must control the window.
 - A Speculation Rules document rule with `"eagerness": "moderate"` and `prerender` is a
   progressive enhancement: a browser without support, or one that skips it (Save-Data, low
   memory), loads the page as usual. Exclude every URL whose GET has a side effect (logout,
@@ -104,7 +103,8 @@ Report a regression as a number and the metric it moves.
   By hand: DevTools › Application › Back-forward Cache › Run Test. Playwright starts Chromium
   with bfcache disabled: measure through the Chrome DevTools MCP, or report the check as
   unmeasured.
-- A prerender rule: match its `where` against the site's GET routes that have a side effect.
+- A prerender rule's `where` or `urls` matches no GET route with a side effect, and page-view
+  code on its target pages waits for activation.
 
 ## Sources
 
