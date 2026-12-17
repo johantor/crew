@@ -229,6 +229,12 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   checklist, and lists both costs, multiplied per resolution, under Blocking. (#311: as
   described. Before step 3 named the skill, it loaded only for `review-gate`, and the same diff
   landed under Warnings.)
+- [x] **A stale or excuse comment is a Warning** — a diff that changes a function under a comment
+  it makes wrong and adds `// simplified for now` above a hack, in a file with a tautology on an
+  untouched line → `/crew:review quick` lists the stale comment as at least a Warning and the
+  excuse comment as a Warning, and does not flag the untouched tautology. (#459: headless on a
+  `node` repo: the stale comment was Blocking, as a hidden contract change; the excuse comment a
+  Warning; the tautology not named.)
 - [x] **Format matrix from init** — a scratch repo with a `.prettierrc` and a fake
   `node_modules/.bin/prettier` that logs its calls, `/crew:init` → the proposed `formatMatrix`
   has a `. ts node_modules/.bin/prettier --write {file}` row; after confirming, a `backend` edit

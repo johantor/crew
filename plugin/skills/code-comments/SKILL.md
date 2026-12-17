@@ -22,7 +22,8 @@ points there.
 
 - **Tautology** — says what the code shows (`// increment the counter`, `// returns the user`).
 - **Excuse** — apologizes for a hack (`// quick fix`, `// not ideal but works`). Fix the code; if
-  the fix is outside your task, name it as a follow-up in your summary, not in the source.
+  the fix is outside your task, delete the comment and propose an issue for the workaround in
+  your summary.
 - **Stale** — describes code, a ticket or a behavior that is gone. When your change makes a
   comment wrong, correct or delete it in the same change.
 - **Narration** — the change or the reviewer as audience (`// changed to fix the bug`,

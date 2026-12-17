@@ -126,7 +126,9 @@ lens before they push.
 
 - **One rationale, one place.** The reason lives in `AGENTS.md`; code comments explain *why* in
   one or two lines and point there. The same explanation in three files is a Warning.
-- Comments that restate the code, and PR bodies over the template's budget, are nits.
+- Comments that restate the code, and PR bodies over the template's budget, are nits. A stale
+  or excuse comment the diff touches or makes wrong is a Warning (`engineering-principles`,
+  *Naming/comments*).
 
 ## Output
 
