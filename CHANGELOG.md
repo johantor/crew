@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.8.2] - 2026-12-17
+
+### Fixed
+
+- `code-comments`: drops its Sources section, since the skill holds only crew's own rules.
+
 ## [13.8.1] - 2026-12-17
 
 ### Fixed
