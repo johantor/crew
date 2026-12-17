@@ -71,7 +71,8 @@ version; the test under *Review checks* decides, not a rule of thumb.
   and browsers often do not run it.
 - Set `Cache-Control: no-store` only on a page with sensitive content: on the page itself it
   can keep the page out of bfcache.
-- A page that keeps a `window.opener` reference is not cached. `target="_blank"` links
+- A window opened with an opener reference, and the page that opened it, are not cached.
+  `target="_blank"` links
   already default to `noopener`; pass `noopener` to `window.open()` unless the page must
   control the window.
 - A Speculation Rules document rule with `"eagerness": "moderate"` and `prerender` is a
@@ -100,9 +101,10 @@ Report a regression as a number and the metric it moves.
 - The page is restored from bfcache: navigate away and back, and check that `pageshow` fired
   with `event.persisted` true. When it did not, `notRestoredReasons` on
   `performance.getEntriesByType('navigation')[0]` (Chrome) names why; `null` proves nothing.
-  By hand: DevTools › Application › Back-forward Cache › Run Test.
-- A prerender rule excludes every side-effect URL, and analytics on the target pages waits for
-  activation.
+  By hand: DevTools › Application › Back-forward Cache › Run Test. Playwright starts Chromium
+  with bfcache disabled: measure through the Chrome DevTools MCP, or report the check as
+  unmeasured.
+- A prerender rule: match its `where` against the site's GET routes that have a side effect.
 
 ## Sources
 
@@ -113,6 +115,7 @@ Report a regression as a number and the metric it moves.
 - https://web.dev/articles/bfcache.md
 - https://developer.chrome.com/docs/web-platform/bfcache-notrestoredreasons.md
 - https://developer.chrome.com/docs/web-platform/prerender-pages.md
+- https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/server/chromium/chromiumSwitches.ts
 - https://html.spec.whatwg.org/multipage/urls-and-fetching.html
 - https://www.rfc-editor.org/rfc/rfc9111.txt
 - https://www.rfc-editor.org/rfc/rfc5861.txt
