@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `engineering-principles` makes a stale or excuse comment the diff touches a review Warning; `code-comments` has a worker delete an excuse and propose an issue for its workaround (#459).
+- `engineering-principles` makes a stale or excuse comment the diff touches or makes wrong a review Warning; `code-comments` has a worker delete an excuse and propose an issue for its workaround (#459).
 
 ## [13.7.1] - 2026-12-16
 
