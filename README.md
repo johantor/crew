@@ -250,7 +250,8 @@ crew runs included (`claude plugin install board@johantor`).
 Some roles and rules adapt ideas from these projects (all MIT):
 [pstack](https://github.com/poteto/plugins/tree/main/pstack) by poteto,
 [ECC (everything-claude-code)](https://github.com/affaan-m/ECC) by affaan-m, and
-[skills](https://github.com/mattpocock/skills) by Matt Pocock.
+[skills](https://github.com/mattpocock/skills) by Matt Pocock. The kinds of comment in
+`code-comments` follow [his post](https://x.com/mattpocockuk/status/2123798388227403983).
 
 ## License
 

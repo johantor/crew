@@ -4,6 +4,7 @@ description: How to think about comments while you write or touch code — few o
 ---
 
 # Code comments
+
 Comments are rare. A comment is a second copy of the code's meaning that no compiler or test
 checks, so it drifts while the code changes. Add one only when the next reader needs a fact the
 code cannot carry. This is not a ban: a comment that brings value stays.
@@ -37,8 +38,3 @@ diffs*).
 
 **Reflex:** before you keep a comment, ask what a reader would get wrong without it. No answer
 → leave it out.
-
-## Sources
-
-- Matt Pocock's comment kinds (tautology, excuse, stale, decision record):
-  https://x.com/mattpocockuk/status/2123798388227403983
