@@ -31,9 +31,10 @@ POSIX or change the shebang deliberately and say you did.
 
 ## `set -euo pipefail` does not do what it looks like
 
-**In bash.** POSIX.1-2024 defines `set -o pipefail` and current `dash` supports it, but an older
-`/bin/sh` exits on it at the first line. So a `#!/bin/sh` script gets `set -eu` and handles
-pipeline failure explicitly, unless the project requires a POSIX.1-2024 shell.
+**In bash.** POSIX.1-2024 defines `set -o pipefail` and Debian 13's `dash` supports it, but an
+older `/bin/sh` (Debian 12's dash) exits on it at the first line, and ShellCheck 0.12 no longer
+flags it under `sh` (SC3040). So a `#!/bin/sh` script gets `set -eu` and handles pipeline failure
+explicitly, unless the project requires a POSIX.1-2024 shell.
 
 Use it in bash, but know where it stops:
 
@@ -49,10 +50,10 @@ Use it in bash, but know where it stops:
   the command receives an extra `''` it never asked for.
 - **`pipefail` changes what a pipeline returns**, so a `grep` that matches nothing now fails the
   script. Guard it (`|| true`) where an empty match is a legitimate outcome — and only there.
-- **`cmd | grep -q x` can fail on a match.** `grep -q` (and `-m`, `-L`) exits at the first match,
-  `cmd` may then die of SIGPIPE, and pipefail reports that, sporadically. ShellCheck 0.12 flags it
-  as SC2337. Feed grep without a pipe (`grep -q x < <(cmd)`), or capture the output first and test
-  that.
+- **`cmd | grep -q x` can fail on a match.** `grep -q` (and `-m`, `-L`) can exit before it reads
+  all input, `cmd` may then die of SIGPIPE, and pipefail reports that, sporadically. ShellCheck
+  0.12 flags it as SC2337. Feed grep without a pipe (`grep -q x < <(cmd)`, which drops `cmd`'s
+  status), or capture the output first and test that.
 
 ## Quoting and tests
 
@@ -91,11 +92,12 @@ In cold code, clarity wins — do not contort a one-off script to save a fork.
 There is no build, so the crew-config **backend build command** is the static gate the project
 configures — almost always `shellcheck`, sometimes with `bash -n` beside it.
 
-What weakens the gate: a narrowed file list, a lowered `--severity`, an `-e`/`--exclude`, or a
-`--norc`/`--rcfile` that swaps out the project's rc file. A `# shellcheck disable=` names its code
-and says why, on the line it applies to; a blanket disable at the top of a file, a `disable=` in
-`.shellcheckrc` or a `shellcheck.disable` key in `.editorconfig`, or one with no reason, is a
-finding — report it rather than adding one.
+What weakens the gate: a narrowed file list, a lowered `--severity`, an `-i`/`--include` or
+`-e`/`--exclude`, a `--norc`/`--rcfile` that swaps out the project's rc file, or any of these in
+`SHELLCHECK_OPTS`. A `# shellcheck disable=` names its code and says why, on the line it applies
+to; a blanket disable at the top of a file, or one with no reason (a `disable=` in `.shellcheckrc`
+or a `shellcheck.disable` key in `.editorconfig` included), is a finding — report it rather than
+adding one.
 `shfmt -d` (diff mode) is the formatting check; the `-w` form is not a gate. Report findings as
 the code (`SC2086`), `file:line`, and a count per code.
 
@@ -112,7 +114,7 @@ The authority for a shellcheck code is its own wiki page, and for a builtin the 
 - https://raw.githubusercontent.com/wiki/koalaman/shellcheck/SC2337.md
 - https://raw.githubusercontent.com/koalaman/shellcheck/master/CHANGELOG.md
 - https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md
-- https://manpages.debian.org/unstable/dash/dash.1.en.html
+- https://manpages.debian.org/trixie/dash/dash.1.en.html
 
 POSIX options, bash behaviour and shellcheck codes change between releases: re-check them before you
 rely on one.
