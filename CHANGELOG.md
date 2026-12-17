@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.8.0] - 2026-12-17
+
+### Added
+
+- `web-performance`: back/forward cache eligibility and Speculation Rules prerender, with a review check for each (#370).
+
 ## [13.7.3] - 2026-12-17
 
 ### Fixed
