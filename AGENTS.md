@@ -360,6 +360,8 @@ too. Patch for a fix, minor for an addition, major for a break; several in a day
 
 **Changelog entries are terse.** One bullet per change under its Keep-a-Changelog heading, one
 line, two at most: *what changed*, with the PR as `(#N)`. The why belongs in the PR and commit.
+For a skill-fact change, name the skill and the topic ("`seo`: the AI Overviews opt-out
+controls"), not the settings, versions or numbers the skill now states. The skill is the one copy.
 
 ## Conventions
 

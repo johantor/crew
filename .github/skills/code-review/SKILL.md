@@ -112,6 +112,9 @@ lens before they push.
 - **Plugin `CLAUDE.md`** must match the code in the same PR.
 - **A changed fact in a skill adds or confirms its source** in the skill's `## Sources`
   (`CLAUDE.md`, *Map*). A changed fact with no source there is a Warning.
+- **A changelog bullet that restates a fact from the diff** (a setting name, version number or
+  threshold the skill now states) is a Warning; the bullet names the skill and the topic
+  instead (`AGENTS.md`, *Releasing*).
 
 ## Security and design
 
