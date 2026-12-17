@@ -14,7 +14,7 @@ product: load `optimizely-commerce-configured` for it.
 - **Packages** (feed `nuget.optimizely.com`): `EPiServer.Commerce` (metapackage of Core, UI,
   UI.Admin, UI.CustomerService, ODP), `EPiServer.ServiceApi.Commerce`, `EPiServer.Commerce.Azure`.
 - **The version decides the platform:** `EPiServer.Commerce.Core` 14.x runs on CMS 12 (14.46.x
-  targets .NET 8); 15.x on CMS 13 and .NET 10 (GA 20 July 2026), with Opti ID and Graph.
+  targets .NET 8); 15.x on CMS 13 and .NET 10 (15.0.0 on NuGet 2026-05-18), with Opti ID and Graph.
 - **Config:** connection strings `EcfSqlConnection` (Commerce) and `EPiServerDB` (CMS): two
   databases. Catalog search in a `SearchOptions` section (`DefaultSearchProvider`).
 - Neighbours: `optimizely-cms12` (Commerce 14), `optimizely-cms13` (Commerce 15),
@@ -89,9 +89,13 @@ product: load `optimizely-commerce-configured` for it.
 - Shipping rates: implement `IShippingPlugin` (`ShippingRate GetRate(Guid methodId, IShipment
   shipment, ref string message)`) and register it as `IShippingPlugin`.
 - **Payment Service** is Optimizely's Spreedly integration (`PaymentServicePayment` /
-  `PaymentServiceGateway`, namespace `EPiServer.Commerce.PaymentService`): the Spreedly iFrame
-  tokenizes the card in the browser, with optional 3DS. Optimizely provisions it; its docs are
-  partly for Configured Commerce, so check each step against the version in use.
+  `PaymentServiceGateway`, namespace `EPiServer.Commerce.PaymentService`): the Spreedly Checkout
+  SDK tokenizes the card in the browser, with optional 3DS. 14.48.0 and 15.5.0 replaced the
+  Spreedly iFrame with it and removed `app.SetupPaymentService()`: delete that call. From 14.49.0
+  Payment Service is the separate `EPiServer.Commerce.PaymentService` package (NuGet range
+  `[14.46.3, 15.0.0)`, so a 14.x site only), and `AddCommerce()` no longer registers it. Optimizely
+  provisions it; its docs are partly for Configured Commerce, so check each step against the
+  version in use.
 
 ## Search, Graph, ODP, PIM
 
@@ -114,9 +118,12 @@ product: load `optimizely-commerce-configured` for it.
 
 - Never store a card number, CVV or expiry. Commerce 15 removes `ICreditCardPayment`,
   `CreditCardPayment` and `CreditCard` for PCI DSS. On 14 they still exist: do not use them.
-  Let the gateway's hosted fields or the Payment Service iFrame tokenize the card, and keep only
-  the token and the provider transaction ID in `IPayment.Properties`. Never log payment
+  Let the gateway's hosted fields or the Payment Service Checkout SDK tokenize the card, and keep
+  only the token and the provider transaction ID in `IPayment.Properties`. Never log payment
   requests, responses or tokens.
+- The Checkout SDK loads only with a server-side signature (`GET /api/paymentservice/spreedly/auth`,
+  signed with `SecretKey`): never compute it in the browser. Load the SDK script through
+  `SpreedlyConstants` (`CheckoutSdkUrl`, `CheckoutSdkIntegrity`), so its SRI hash is checked.
 - Orders, carts and customer contacts hold PII. Keep it in the Commerce database; do not copy it
   to custom tables, logs or analytics. Mark sensitive meta-fields `[Encrypted]`.
 - Gateway, Payment Service (`AppKey`, `SecretKey`, `SigningSecret`), Service API and ODP
@@ -146,6 +153,10 @@ product: load `optimizely-commerce-configured` for it.
 
 https://docs.optimizely.com/commerce-connect-15/docs.md (start at *New in Commerce Connect 15*),
 https://docs.optimizely.com/commerce-connect-14/docs.md,
+https://docs.optimizely.com/commerce-connect-14/release-notes.md,
+https://docs.optimizely.com/commerce-connect-15/release-notes.md,
+https://docs.optimizely.com/commerce-connect-14/docs/set-up-payment-service.md,
+https://docs.optimizely.com/commerce-connect-15/docs/configure-payment-service.md,
 https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.md,
 https://docs.optimizely.com/configured-commerce/pim.md, and the `nuget.optimizely.com` listings.
 Versions move fast after the 15 release: re-check them before you rely on one.

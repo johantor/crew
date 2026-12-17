@@ -111,11 +111,16 @@ partner owns the **Extensions** project and the Spire blueprints, nothing else.
   diverging code with `#if NETCOREAPP`. Inject `IHttpContextAccessor`, not `HttpContextBase`; use
   ASP.NET Core controller types (`IActionResult`, explicit `[FromBody]`). Output goes to
   `dist/netcore/Extensions.dll`.
+- **Payment Service deadline:** a site on it must reach 5.2.2609+sts by 2026-12-31, or
+  5.2.2608.722+lts by 2027-12-31. Older versions capture cards through Spreedly's legacy iFrame,
+  which Spreedly retires; the upgrade carries the gateway and 3DS settings over. On a site below
+  the version for its branch (`+sts` or `+lts`), name that branch's deadline in the plan.
 
 ## Security
 
-- **Payments:** Spire uses the Payment Service (Spreedly iframe, *Administration > Payment
-  Service*, one gateway per site); Classic uses the TokenEx iframe. Optimizely owns every
+- **Payments:** Spire uses the Payment Service (Spreedly Web Checkout SDK, the legacy iFrame
+  below the versions in *Releases and upgrades*; *Administration > Payment Service*, one gateway
+  per site); Classic uses the TokenEx iframe. Optimizely owns every
   gateway's card part; a partner builds only non-card methods (ACH, eCheck, SEPA). Card data
   never reaches your code: never log or store a PAN or CVV, never edit base payment code.
 - **Admin API** (`/api/v1/admin/`, OData): a bearer token from `/identity/connect/token`, Basic
@@ -151,5 +156,7 @@ partner owns the **Extensions** project and the Spire blueprints, nothing else.
 https://docs.optimizely.com/configured-commerce/docs.md (handlers, pipelines, dependency injection,
 custom properties, Spire, integration processors, LTS/STS branches, .NET 8.0+ migration,
 deployment, third-party library policy), https://docs.optimizely.com/configured-commerce/sdk.md
-(Admin API), and https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.md.
+(Admin API), https://docs.optimizely.com/commerce-composable-modules/payment-gateway/configure-payment-service.md,
+https://docs.optimizely.com/configured-commerce/release-notes/notice-payment-service-upgrade.md and
+https://docs.optimizely.com/configured-commerce/release-notes/notice-payment-service-upgrade-lts.md.
 Version ranges and target frameworks move each release: re-check them before you rely on one.
