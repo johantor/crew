@@ -62,6 +62,19 @@ Blocking Time as the lab proxy.
   dependency on the content cache key (`IContentCacheKeyCreator`); without it, a publish
   leaves the entry stale.
 
+## Back/forward cache and prerender
+
+- Listen for `pagehide`, never `unload`: an `unload` listener keeps the page out of the
+  back/forward cache (bfcache), and the handler often does not run.
+- Set `Cache-Control: no-store` only on a page with sensitive content: on the page itself it
+  blocks bfcache.
+- Open windows with `noopener` (`rel="noopener"`, or the `noopener` feature of
+  `window.open()`): a page with a `window.opener` reference is not cached.
+- A Speculation Rules document rule with `"eagerness": "moderate"` and `prerender` is a
+  progressive enhancement: a browser without support, or one that skips it (Save-Data, low
+  memory), loads the page as usual. Exclude every URL whose GET has a side effect (logout,
+  add-to-cart, a tracking redirect): a prerender runs it whether or not the user clicks.
+
 ## Server and query cost
 
 - Fetch only the fields a page renders. Avoid N+1 loads: one query or batch for a listing,
@@ -77,12 +90,18 @@ Compare before and after on the changed page: a DevTools performance trace or Li
 (mobile, throttled), the network waterfall (count, bytes, cache headers), and the LCP element.
 Report a regression as a number and the metric it moves.
 
+- The page is bfcache-eligible: DevTools › Application › Back-forward Cache › Run Test, or
+  the reasons the `NotRestoredReasons` API reports in the field.
+- A prerender rule excludes every side-effect URL.
+
 ## Sources
 
 - https://web.dev/articles/vitals.md
 - https://web.dev/articles/lcp.md
 - https://web.dev/articles/inp.md
 - https://web.dev/articles/optimize-cls.md
+- https://web.dev/articles/bfcache.md
+- https://developer.chrome.com/docs/web-platform/prerender-pages.md
 - https://html.spec.whatwg.org/multipage/urls-and-fetching.html
 - https://www.rfc-editor.org/rfc/rfc9111.txt
 - https://www.rfc-editor.org/rfc/rfc5861.txt
