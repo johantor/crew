@@ -80,13 +80,13 @@ never cached, and never answered from the cache.
 - The `tsconfig` the build resolves sets neither `incremental` nor `composite`: with either,
   `--noEmit` still writes `.tsbuildinfo` into the tree.
 - The **tree check** has passed this session and not failed since. A config file can send a
-  cache or a report into the tree (Jest's `cacheDirectory`, Vitest's `cache.dir`, a coverage
-  reporter), and no list of such settings is complete, so check the result on **every** run:
-  touch a marker file first, and afterwards confirm that no file in the repo outside `.git` and
-  `node_modules` is newer than it. The session's first run is serial. A parallel run that fails
-  the check proves nothing: discard its results, rerun the gates one at a time, stay serial for
-  the rest of the session, and report the new files without deleting them (they may be the
-  developer's).
+  cache or a report into the tree (Jest's `cacheDirectory`, Vitest's results under Vite's
+  `cacheDir`, a coverage reporter), and no list of such settings is complete, so check the
+  result on **every** run: touch a marker file first, and afterwards confirm that no file in the
+  repo outside `.git` and `node_modules` is newer than it. The session's first run is serial. A
+  parallel run that fails the check proves nothing: discard its results, rerun the gates one at
+  a time, stay serial for the rest of the session, and report the new files without deleting
+  them (they may be the developer's).
 
 ## Sources
 
@@ -94,6 +94,7 @@ never cached, and never answered from the cache.
 - https://nextjs.org/docs/app/api-reference/file-conventions/route.md
 - https://www.typescriptlang.org/tsconfig/incremental.html
 - https://vitest.dev/config/cache.md
+- https://vite.dev/config/shared-options.md
 - https://jestjs.io/docs/configuration
 - https://eslint.org/docs/latest/use/command-line-interface
 - https://prettier.io/docs/cli
