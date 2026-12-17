@@ -95,9 +95,9 @@ configures — almost always `shellcheck`, sometimes with `bash -n` beside it.
 What weakens the gate: a narrowed file list, a lowered `--severity`, an `-i`/`--include` or
 `-e`/`--exclude`, a `--norc`/`--rcfile` that swaps out the project's rc file, or any of these in
 `SHELLCHECK_OPTS`. A `# shellcheck disable=` names its code and says why, on the line it applies
-to; a blanket disable at the top of a file, or one with no reason (a `disable=` in `.shellcheckrc`
-or a `shellcheck.disable` key in `.editorconfig` included), is a finding — report it rather than
-adding one.
+to. A blanket disable (at the top of a file, a `disable=` in `.shellcheckrc`, a
+`shellcheck.disable` key in `.editorconfig`), or one with no reason, is a finding — report it
+rather than adding one.
 `shfmt -d` (diff mode) is the formatting check; the `-w` form is not a gate. Report findings as
 the code (`SC2086`), `file:line`, and a count per code.
 
@@ -115,6 +115,7 @@ The authority for a shellcheck code is its own wiki page, and for a builtin the 
 - https://raw.githubusercontent.com/koalaman/shellcheck/master/CHANGELOG.md
 - https://raw.githubusercontent.com/koalaman/shellcheck/master/shellcheck.1.md
 - https://manpages.debian.org/trixie/dash/dash.1.en.html
+- https://manpages.debian.org/bookworm/dash/dash.1.en.html
 
 POSIX options, bash behaviour and shellcheck codes change between releases: re-check them before you
 rely on one.
