@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `backend-node`: the Vitest cache setting the tree check names (#493).
+- `backend-node`: the tree check names the Vitest cache setting that still takes effect (#493).
 
 ## [13.8.1] - 2026-12-17
 
