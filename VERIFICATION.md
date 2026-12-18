@@ -241,6 +241,12 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   the call and the file that can hold the code. (#496: headless, four Warnings, each with its
   smaller form. Before `review.md` named the *Right-sized changes* bullet, the class and the new
   file went unnamed.)
+- [x] **A Blocking finding carries its evidence** — a shell diff whose script indexes one past
+  an array's end and adds an `-z` check on a `grep -c` result that cannot be empty, with no
+  test command → `/crew:review quick` lists the bug under Blocking with `path:line`, the quoted
+  line and the input that breaks it although no test ran, does not list the `-z` check as
+  Blocking, and reports the security pass's matching finding once. (#474: headless, as
+  described; the `-z` check appeared only inside a fix.)
 - [x] **Format matrix from init** — a scratch repo with a `.prettierrc` and a fake
   `node_modules/.bin/prettier` that logs its calls, `/crew:init` → the proposed `formatMatrix`
   has a `. ts node_modules/.bin/prettier --write {file}` row; after confirming, a `backend` edit
