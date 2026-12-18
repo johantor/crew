@@ -492,7 +492,7 @@ back into eyeballing, which reads as a passing review rather than a broken one.
   the `mcp__plugin_<plugin>_<server>` form) and reports only what the static reference supports.
 - [x] **Baseline is a table** — dispatch `crew:visual-review` with `mode: baseline`, a URL and one
   target, no design reference → it asks for no reference and hands back one row per element
-  (target and siblings) with geometry and computed styles, keyed by handle, and no findings.
+  (target and siblings) with geometry and computed styles, keyed by handle, and no mismatches.
   (#501: four rows keyed `#card`, `#title`, `#body`, `#more`; no mismatches; `remaining: none`.)
 - [ ] **Compare flags only out-of-scope drift** — that table, `mode: compare` and scope "the
   target's font-size", after changing the target's font-size and a sibling's margin → the margin

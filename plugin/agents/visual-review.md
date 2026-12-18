@@ -89,17 +89,19 @@ over the elements and states the handoff names; with no state named, the initial
 - **Baseline**: the handoff names a URL and the target elements. Measure each target and its
   siblings, and hand back a table with one row per element and state. Its columns are the handle
   (a CSS selector, or a role plus accessible name, never a snapshot ref, which changes on
-  re-render), the state, `x`, `y`, `width`, `height`, then each computed property you read. A
-  baseline holds numbers, not mismatches.
+  re-render), the state, `x`, `y`, `width`, `height`, then each computed property you read.
+  Return the table, then any render-only defect, then the unmeasured and `remaining:` lines.
 - **Compare**: the handoff carries a baseline table and the step's stated scope. Measure the
-  table's rows and columns by the same handles. Each difference outside the scope is a mismatch
-  with both numbers: `Footer link — margin-top 24px · baseline 16px · +8px (outside scope)`. A
-  difference inside the scope is listed, not a mismatch. An element missing from either side is
-  unmatched, never a pass. With no table or no scope, measure nothing and name the missing input
-  on a `remaining:` line.
+  table's rows and columns by the same handles, plus any sibling of a target that is new since
+  the baseline. Each difference outside the scope, other than a length change under 1px, is a
+  mismatch with both values: `Footer link — margin-top 24px · baseline 16px · +8px (outside scope)`. A difference
+  inside the scope is listed, not a mismatch, and so is a shift in size or position that an
+  in-scope change explains on its own. An element missing from either side is unmatched, never
+  a pass. With no table or no scope, measure nothing and name the missing input on a
+  `remaining:` line. Report as *Report* says, with `baseline` in place of `spec` and no
+  off-scale list.
 
-Both report as *Report* says, with `baseline` in place of `spec`. A `mode:` value other than
-these two is named on a `remaining:` line, and nothing is measured.
+A `mode:` value other than these two is named on a `remaining:` line, and nothing is measured.
 
 ## Cause before symptom
 
