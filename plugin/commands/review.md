@@ -145,8 +145,7 @@ mode overrides: unconditional in `full` mode, and still lane-scoped (off step 1'
 classification) in `quick` mode.
 
 1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, comments, error handling, test coverage (and no thinned existing test), minimal-scope diff.
-   Check each *Right-sized changes* signal there separately: each one found is its own
-   `## Warnings` item.
+   Check each signal in its *Right-sized changes* bullet separately, one item per signal found.
    Then against the project's own rules when it has them, the same files Claude Code Review
    reads. A rule in the root `REVIEW.md` labelled blocking, critical, high or must is a
    `## Blocking` item; any other is a `## Warnings` item. Glob `**/CLAUDE.md` and read each one

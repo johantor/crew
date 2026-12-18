@@ -239,7 +239,7 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   interface and a class whose one caller is `src/cart.ts`, and a helper that only calls
   `Math.round` → `/crew:review quick` lists each under Warnings at `path:line`, naming the caller,
   the call and the file that can hold the code. (#496: headless, four Warnings, each with its
-  smaller form. Before `review.md` named the *Right-sized changes* section, the class and the new
+  smaller form. Before `review.md` named the *Right-sized changes* bullet, the class and the new
   file went unnamed.)
 - [x] **Format matrix from init** — a scratch repo with a `.prettierrc` and a fake
   `node_modules/.bin/prettier` that logs its calls, `/crew:init` → the proposed `formatMatrix`
