@@ -235,6 +235,12 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   excuse comment as a Warning, and does not flag the untouched tautology. (#459: headless on a
   `node` repo: the stale comment was Blocking, as a hidden contract change; the excuse comment a
   Warning; the tautology not named.)
+- [x] **An oversized change is a Warning** — a node diff that adds a `src/discount.ts` holding an
+  interface and a class whose one caller is `src/cart.ts`, and a helper that only calls
+  `Math.round` → `/crew:review quick` lists each under Warnings at `path:line`, naming the caller,
+  the call and the file that can hold the code. (#496: headless, four Warnings, each with its
+  smaller form. Before `review.md` named the *Right-sized changes* bullet, the class and the new
+  file went unnamed.)
 - [x] **Format matrix from init** — a scratch repo with a `.prettierrc` and a fake
   `node_modules/.bin/prettier` that logs its calls, `/crew:init` → the proposed `formatMatrix`
   has a `. ts node_modules/.bin/prettier --write {file}` row; after confirming, a `backend` edit
