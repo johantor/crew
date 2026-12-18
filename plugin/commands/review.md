@@ -144,14 +144,16 @@ design conformance is lane-scoped like the executable gates in step 2, with the 
 mode overrides: unconditional in `full` mode, and still lane-scoped (off step 1's cheap
 classification) in `quick` mode.
 
-**One bar for every `## Blocking` item from items 1, 2 and 4**, yours and each one folded in: its
-`path:line`, a passage quoted from the file on disk, and the input that triggers it (a measured
-web finding gives its URL and measured value instead of the passage). A speculative "what if"
-with no reachable trigger, a style nit, a defensive null check on a value that cannot be null,
-or a rule that no source named below states is never Blocking: list it under `## Warnings`, or
-drop it when it names no risk. A bug you traced stays Blocking when the tests could not run.
-One root cause is one finding across those items: the earliest item that reports it keeps it,
-and the finding lists the other sites.
+**One bar for every `## Blocking` item from items 1, 2 and 4**: its `path:line`, a quoted
+passage, and the input that triggers it. Quote the passage yourself when a folded-in item lacks
+one: the line on disk, or the diff hunk for a removed line. A measured web finding gives its URL
+and value instead of the passage; a project rule's violation names the rule instead of an
+input. Never Blocking: a speculative "what if" with no reachable trigger, a style nit, a
+defensive null check on a value that cannot be null, or a rule that neither item 1's sources
+nor a delegated reviewer's own criteria state. List such an item under `## Warnings`, or drop it
+when it names no risk. A bug you traced stays Blocking when step 2's gates did not run. One root
+cause is one finding across those items: the earliest item that reports it keeps it, and the
+finding lists the other sites.
 
 1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, comments, error handling, test coverage (and no thinned existing test), minimal-scope diff.
    Check each signal in its *Right-sized changes* bullet separately, one item per signal found.
