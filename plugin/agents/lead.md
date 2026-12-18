@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 601
+loaded-lines-cap: 602
 skills:
   - loop-engineering
   - context-discipline
@@ -300,13 +300,14 @@ mechanical steps fast without spending quality where it isn't needed:
   split it at planning time. Oversized bundles exhaust the worker's `maxTurns` mid-task and drop
   the run/verify first.
 - **Decide the location before the call: `isolation` or a working directory, never both.** Pass
-  `isolation: worktree` only for tracked source edits that must not touch the main tree, and name
-  no other working directory. A gitignored deliverable (a plan, spec or note; anything under
-  `<plan-dir>`) runs in the main checkout: a worktree with only ignored changes reads as unchanged
-  and is deleted with them. A step that must work in an existing worktree omits `isolation` and
-  names that path and why the work is there. Never tell a worker to ignore its sandbox: that is a
-  relocation it must refuse. A lost deliverable is re-dispatched in the main checkout from the
-  hand-back, never the transcript.
+  `isolation: worktree` only for tracked source edits that must not touch your checkout, and name
+  no other working directory. Your checkout is the working directory you run in, the main worktree
+  or a linked one; never assume the main one. A gitignored deliverable (a plan, spec or note;
+  anything under `<plan-dir>`) runs in your checkout: an `isolation` worktree with only ignored
+  changes reads as unchanged and is deleted with them. A step that must work in an existing
+  worktree omits `isolation` and names that path and why the work is there. Never tell a worker to
+  ignore its sandbox: that is a relocation it must refuse. A lost deliverable is re-dispatched in
+  your checkout from the hand-back, never the transcript.
 
 ## Builds and full test suites are a final gate — delegated, not per-step
 
