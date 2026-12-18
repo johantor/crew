@@ -20,6 +20,7 @@ Defaults, not dogma — when a rule conflicts with the repo's established patter
 - **Security.** Treat external input as untrusted — validate and encode at trust boundaries; prefer the framework's safe API (parameterized queries, safe templating) over hand-rolled escaping. Never hardcode or log secrets; least privilege by default.
 - **Observability.** Make failures diagnosable — log with enough context to locate the cause and surface errors where they'll be seen, never bury them. Match the repo's logging idiom; no noisy logging on the happy path.
 - **Minimal-scope diffs.** Smallest change that solves the problem; don't sprawl refactors into unrelated files; list unrelated improvements instead of doing them.
+- **Right-sized changes.** A new class, interface or abstraction with one caller, a new file where an edit to an existing one covers the change, or a helper that only forwards to one call is a review Warning at `path:line`: name the caller, the file or the call it folds into. A test is not a caller.
 - **Backward compatibility.** Don't break existing callers or data — preserve public signatures, serialized formats, and observable behavior unless changing them is the task; when you must, migrate or version deliberately.
 - **Dependencies.** Prefer stdlib/existing deps; don't add a package for something trivial.
 - **Reach for new code last.** Before writing any, check these in order and stop at the first that applies. Subordinate to *match the repo*: never pick a shorter option over the house pattern.

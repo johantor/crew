@@ -145,12 +145,8 @@ mode overrides: unconditional in `full` mode, and still lane-scoped (off step 1'
 classification) in `quick` mode.
 
 1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, comments, error handling, test coverage (and no thinned existing test), minimal-scope diff.
-   Each of these signals of an oversized change is a `## Warnings` item at `path:line` that
-   names the smaller form, unless the repo's own pattern calls for that form:
-   - a new class, interface or abstraction with one caller: name the caller,
-   - a new file where an edit to an existing one covers the change: name that file,
-   - a helper that wraps a single call: name the call.
-
+   Check each *Right-sized changes* signal there separately: each one found is its own
+   `## Warnings` item.
    Then against the project's own rules when it has them, the same files Claude Code Review
    reads. A rule in the root `REVIEW.md` labelled blocking, critical, high or must is a
    `## Blocking` item; any other is a `## Warnings` item. Glob `**/CLAUDE.md` and read each one

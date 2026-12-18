@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `/crew:review`: three signals of an oversized change, each a Warning that names the smaller form (#496).
+- `engineering-principles`: signals of an oversized change, which `/crew:review` reports as Warnings (#496).
 
 ## [13.8.4] - 2026-12-18
 
