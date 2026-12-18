@@ -73,7 +73,7 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 | `yarn.lock` | yarn | `yarn npm info <pkg> --fields version` per direct dependency (Berry, which has no outdated command; `yarn upgrade-interactive` is a TUI, never run it headless) / `yarn info <pkg> version` (classic). Both print only the registry's latest: pair it with the version `yarn.lock` resolves and pass only `current → latest` lines that differ | `yarn up <pkg>@<target>` (Berry) / `yarn upgrade <pkg>@<target>` (classic) |
 
 - **Conflict signal:** a peer-dependency resolution conflict → report and stop; never silently pass an override flag (npm `--legacy-peer-deps`/`--force`, or the yarn/pnpm equivalents). It surfaces differently per manager — npm reports `ERESOLVE`; pnpm and yarn emit their own peer-dependency warnings/errors — so match the manager in use.
-- **Stop signal (pnpm ≥10):** pnpm runs no dependency build script unless `onlyBuiltDependencies` lists the package. A skipped build in an upgrade batch → report and stop; never add the package to that list yourself.
+- **Stop signal (pnpm ≥10):** pnpm builds only a dependency the project approved: a `true` entry for it under `allowBuilds` (from 10.26), a listing in `onlyBuiltDependencies` (pnpm 10 only), or a `build: true` entry for it under `permissions` (from 12.11; outranks `allowBuilds`). A skipped build, or an install that fails with `ERR_PNPM_IGNORED_BUILDS` (`strictDepBuilds`), in an upgrade batch → report the package and stop; revert the placeholder entry this install added to `pnpm-workspace.yaml` (pnpm ≥11), and never approve the package yourself.
 - **Monorepo:** a version may be pinned at the workspace root (or `pnpm-workspace.yaml`) — update there, not in the leaf package.
 - **Release-notes URL** (core workflow step 2 fallback when Context7 has nothing): `npm view <pkg> repository.url`, strip the `git+` prefix and `.git` suffix, append `/releases`; if no repo URL, use `https://www.npmjs.com/package/<pkg>?activeTab=versions`.
 - **Verify:** `tsc --noEmit` for the project (or the configured `lint`/`build`/`test` scripts) on the touched paths — capture to a file and grep (`context-discipline`).
@@ -104,6 +104,9 @@ These are the concrete commands the core `debt-taxonomy` *Upgrade workflow* dele
 - https://docs.npmjs.com/cli/v11/commands/npm-outdated
 - https://pnpm.io/cli/approve-builds
 - https://pnpm.io/cli/outdated
+- https://pnpm.io/settings/build
+- https://github.com/pnpm/pnpm/blob/v10.26.0/pnpm/CHANGELOG.md
+- https://github.com/pnpm/pnpm/blob/v11.0.0/pnpm/CHANGELOG.md
 - https://yarnpkg.com/cli/up
 - https://yarnpkg.com/cli/npm/info
 
