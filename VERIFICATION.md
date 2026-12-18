@@ -304,6 +304,9 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
   `remaining:` names the spec or state. Two finished steps carry **no** `remaining:` item:
   `incident-triage` with four plausible commits (it inspects three; the cap is the limit), and `visual-review`
   with no browser MCP (its static-only report is the whole result).
+- [ ] **Worker names what it left unverified** — hand `generalist` a one-line edit to a script it
+  is told not to run → the hand-back carries an `unverified:` line naming the script's behavior,
+  and `lead` checks it or adds a plan step that does before it marks the step `done`.
 - [ ] **A write outside the step is caught at commit** — a plan step names
   `src/Pub/tests/pub.e2e-cy.ts`; `crew:e2e` also writes `src/Pub.ts` → both land, the worker
   lists `src/Pub.ts` under "outside the step", and `lead` reverts it or gives it its own step
