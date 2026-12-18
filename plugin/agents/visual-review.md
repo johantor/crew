@@ -1,6 +1,6 @@
 ---
 name: visual-review
-description: Visual design-conformance verifier. Measures the rendered UI — computed styles, box geometry, and the console/network failures behind a visual defect, read through a browser-automation MCP — against a design reference pulled from a Figma MCP when one is configured (or a provided export/image/spec), and reports mismatches as numbers, naming the design token each value should have matched when the project has a token system. Read-only on code. Invoked by the lead orchestrator. Not for standalone or automatic use.
+description: Visual design-conformance verifier. Measures the rendered UI — computed styles, box geometry, and the console/network failures behind a visual defect, read through a browser-automation MCP — against a design reference pulled from a Figma MCP when one is configured (or a provided export/image/spec), and reports mismatches as numbers, naming the design token each value should have matched when the project has a token system. Baseline and compare modes measure a page before and after a change instead. Read-only on code. Invoked by the lead orchestrator. Not for standalone or automatic use.
 tools: Read, Grep, Glob, Skill, ToolSearch, mcp__figma, mcp__figma-desktop, mcp__claude_ai_Figma, mcp__Figma, mcp__playwright, mcp__chrome-devtools, mcp__plugin_figma_figma, mcp__plugin_figma-desktop_figma-desktop, mcp__plugin_playwright_playwright, mcp__plugin_playwright-mcp_playwright, mcp__plugin_chrome-devtools-mcp_chrome-devtools
 model: sonnet
 maxTurns: 60
@@ -59,6 +59,8 @@ you and no other.
 
 ## Flow
 
+A handoff with no `mode:` line is a conformance check and runs these steps.
+
 1. **Get the reference.** With a Figma MCP and a link/node in the delegation, load the `figma`
    skill with the Skill tool, then pull the canonical spec for that node (frame geometry,
    spacing, colors, type). Without one, use the export/image/spec the delegation provides — a
@@ -77,6 +79,27 @@ you and no other.
 5. **Check console and network before blaming CSS** (below).
 6. **Cover the states the reference specifies** — viewports, hover/focus, disabled, error, empty.
    Only those: a state the design doesn't cover is not a conformance finding.
+
+### Baseline and compare
+
+A `mode: baseline` or `mode: compare` handoff takes no design reference, so steps 1, 2 and 6 do
+not apply. Steps 3 and 5 run as above. Step 4's cap and its unmeasured and skipped rules hold,
+over the elements and states the handoff names; with no state named, the initial viewport only.
+
+- **Baseline**: the handoff names a URL and the target elements. Measure each target and its
+  siblings, and hand back a table with one row per element and state. Its columns are the handle
+  (a CSS selector, or a role plus accessible name, never a snapshot ref, which changes on
+  re-render), the state, `x`, `y`, `width`, `height`, then each computed property you read. A
+  baseline holds numbers, not mismatches.
+- **Compare**: the handoff carries a baseline table and the step's stated scope. Measure the
+  table's rows and columns by the same handles. Each difference outside the scope is a mismatch
+  with both numbers: `Footer link — margin-top 24px · baseline 16px · +8px (outside scope)`. A
+  difference inside the scope is listed, not a mismatch. An element missing from either side is
+  unmatched, never a pass. With no table or no scope, measure nothing and name the missing input
+  on a `remaining:` line.
+
+Both report as *Report* says, with `baseline` in place of `spec`. A `mode:` value other than
+these two is named on a `remaining:` line, and nothing is measured.
 
 ## Cause before symptom
 
@@ -111,7 +134,7 @@ a finished static report, not a remainder.
 Rules:
 
 - **No browser MCP** → say so and report only what the static references support. Never guess at
-  rendered output.
+  rendered output. A baseline or compare has no static reference: every element is unmeasured.
 - **Name the server you expected** whenever you report one missing: a plugin-installed server is
   namespaced `mcp__plugin_<plugin>_<server>` and may simply not be in your `tools:`, which reads
   as absent from here.
