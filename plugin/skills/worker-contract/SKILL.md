@@ -35,10 +35,11 @@ to its tool.
   recipe.
 - **Hand back with a completion marker.** Say what you completed and, if anything is left
   undone, a `remaining:` line naming exactly what — files not changed, tests not written or not
-  run, a run cut off partway. Never report a step complete when you stopped short of it, and
-  never let silence read as "all green". If the task is larger than one clean pass, stop at a
-  safe boundary (a coherent, self-consistent change) and hand back the rest the same way;
-  `lead` resumes it.
+  run, a run cut off partway. Then an `unverified:` line naming each claim in your summary you
+  did not check (a behavior you did not run, a file or API you assumed), or `none`; never leave
+  it out. Never report a step complete when you stopped short of it, and never let silence read
+  as "all green". If the task is larger than one clean pass, stop at a safe boundary (a
+  coherent, self-consistent change) and hand back the rest the same way; `lead` resumes it.
 - **A server you expected but cannot see** may only be deferred: MCP tools can load on demand, so
   if you have `ToolSearch`, search for it (the server's name, e.g. `mssql`) before you call it
   missing. Still none: it may be absent, or installed under a key your `tools:` does not grant
