@@ -97,6 +97,10 @@ Compare before and after on the changed page: a DevTools performance trace or Li
 (mobile, throttled), the network waterfall (count, bytes, cache headers), and the LCP element.
 Report a regression as a number and the metric it moves.
 
+Run each timing metric and score at least 5 times per side, alternating before and after, and
+compare the medians; report each side's median and range. With fewer runs, report the
+comparison as unmeasured.
+
 - The page is restored from bfcache: navigate away and back, and check that `pageshow` fired
   with `event.persisted` true. When it did not, `notRestoredReasons` on
   `performance.getEntriesByType('navigation')[0]` (Chrome) names why; `null` proves nothing.
@@ -121,5 +125,6 @@ Report a regression as a number and the metric it moves.
 - https://www.rfc-editor.org/rfc/rfc5861.txt
 - https://www.rfc-editor.org/rfc/rfc8246.txt
 - https://docs.optimizely.com/cms-12/docs/object-caching.md
+- https://raw.githubusercontent.com/GoogleChrome/lighthouse/main/docs/variability.md
 
 Metric thresholds and cache-header support change over time: re-check them before you rely on one.
