@@ -144,6 +144,15 @@ design conformance is lane-scoped like the executable gates in step 2, with the 
 mode overrides: unconditional in `full` mode, and still lane-scoped (off step 1's cheap
 classification) in `quick` mode.
 
+**One bar for every `## Blocking` item from items 1, 2 and 4**, yours and each one folded in: its
+`path:line`, a passage quoted from the file on disk, and the input that triggers it (a measured
+web finding gives its URL and measured value instead of the passage). A speculative "what if"
+with no reachable trigger, a style nit, a defensive null check on a value that cannot be null,
+or a rule that no source named below states is never Blocking: list it under `## Warnings`, or
+drop it when it names no risk. A bug you traced stays Blocking when the tests could not run.
+One root cause is one finding across those items: the earliest item that reports it keeps it,
+and the finding lists the other sites.
+
 1. **Code quality** — check against `engineering-principles`: YAGNI, KISS, naming, comments, error handling, test coverage (and no thinned existing test), minimal-scope diff.
    Check each signal in its *Right-sized changes* bullet separately, one item per signal found.
    Then against the project's own rules when it has them, the same files Claude Code Review
