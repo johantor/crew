@@ -94,12 +94,12 @@ over the elements and states the handoff names; with no state named, the initial
 - **Compare**: the handoff carries a baseline table and the step's stated scope. Measure the
   table's rows and columns by the same handles, plus any sibling of a target that is new since
   the baseline. Each difference outside the scope, other than a length change under 1px, is a
-  mismatch with both values: `Footer link — margin-top 24px · baseline 16px · +8px (outside scope)`. A difference
-  inside the scope is listed, not a mismatch, and so is a shift in size or position that an
-  in-scope change explains on its own. An element missing from either side is unmatched, never
-  a pass. With no table or no scope, measure nothing and name the missing input on a
-  `remaining:` line. Report as *Report* says, with `baseline` in place of `spec` and no
-  off-scale list.
+  mismatch with both values:
+  `Footer link — margin-top 24px · baseline 16px · +8px (outside scope)`. A difference inside the
+  scope is listed, not a mismatch, and so is a shift in size or position that an in-scope change
+  explains on its own. An element missing from either side is unmatched, never a pass. With no
+  table or no scope, measure nothing and name the missing input on a `remaining:` line. Report
+  as *Report* says, with `baseline` in place of `spec` and no off-scale list.
 
 A `mode:` value other than these two is named on a `remaining:` line, and nothing is measured.
 
