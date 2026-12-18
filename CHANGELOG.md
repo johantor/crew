@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.10.0] - 2026-12-18
+
+### Added
+
+- `frontend`: searches the existing design tokens before adding one, and reports the old and new value of a style it changes (#466).
+
 ## [13.9.0] - 2026-12-18
 
 ### Added
