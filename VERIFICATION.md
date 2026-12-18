@@ -293,9 +293,11 @@ cannot show that `/crew:init` detected a stack or that a worker loaded a skill.
 
 ### Worker location (`isolation`)
 
-- [ ] **A gitignored deliverable stays in the main checkout** — a step whose output is a spec
-  under `<plan-dir>` → the dispatch passes no `isolation`, and the file exists after the worker
-  returns.
+- [x] **A gitignored deliverable stays in `lead`'s own checkout** — run from a linked worktree, a
+  step whose output is a spec under `<plan-dir>` → the dispatch passes no `isolation`, and the
+  file exists in that worktree, not the main one, after the worker returns. (#502:
+  `claude --agent crew:lead -p` from a linked worktree dispatched `generalist` with no
+  `isolation`; the spec landed under the worktree's `.crew/plans/`, none in the main one.)
 - [ ] **An existing worktree is named, not sandboxed** — a verify step whose changes exist only
   in a worktree created earlier → the dispatch omits `isolation`, names that path and why, and
   the worker runs there without a relocation refusal.

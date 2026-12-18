@@ -303,8 +303,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has `loaded-lines-cap: 601`, no slack (raised from 588 for `operator-voice`'s plain-
-  speech rules). Skills it loads on demand (`debt-lane`) do not count.
+- `lead` has `loaded-lines-cap: 602`, no slack. Skills it loads on demand (`debt-lane`) do not
+  count.
 
 ## Gotchas
 
