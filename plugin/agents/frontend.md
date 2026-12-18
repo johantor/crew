@@ -43,5 +43,9 @@ Rules:
 - Follow `engineering-principles`.
 - If a browser-automation MCP (e.g. Playwright) is available, use it only for your own implementation loop checks, not formal sign-off; otherwise skip browser checks.
 - If a Figma MCP is available and the delegation provides a Figma link/node, load the `figma` skill and read the design spec from it (measurements, spacing, colors, type, component structure) and build to it. Fetch the specific node — not a whole-file/page dump (`context-discipline`). If none is available, build to the reference provided in the delegation and don't invent design intent.
+- Before you add a design token, search the existing ones. In your summary, name the closest
+  existing token and why it didn't fit.
+- For a changed size, weight, spacing or color, give the old and the new value in your summary,
+  read from the source or the computed style.
 - Return an implementation summary and design assumptions, then the completion marker
   `worker-contract` requires.
