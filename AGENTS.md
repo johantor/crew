@@ -258,6 +258,13 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
   reconciles whatever a crashed one left.
 - **Run summary** reproduces the per-worker view the agent panel loses on resume, so it repeats
   neither `/recap`'s commit list nor the status pulse.
+- **`lead` deletes no note** (#481). Its memory is per worktree, and the worktree changes
+  branches, so a file gone here may exist on another branch; and a note may name a file that
+  does not exist yet (`.env.local`), so `lead` withholds only the older of two contradicting
+  notes. Only the operator deletes, note by note, through `/crew:prune-memory`: a command runs
+  in the main session, where `AskUserQuestion` works, and a `lead` launched by `/crew:feature`
+  is a subagent, where it does not. Gap: a stale note is still passed until the operator runs
+  the command.
 - **Anti-drift.** Citing the exact plan step in every delegation keeps a run resumable; current
   `status` fields make a crash leave an accurate record; naming the failing tests on a re-verify
   keeps full suites at the gate.

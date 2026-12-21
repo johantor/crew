@@ -150,6 +150,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     or as a lint rule, test or hook when one could enforce it (#419), behind `AskUserQuestion`;
     a lesson about a crew skill, agent or command becomes a drafted `johantor/crew` issue, never
     an edit under the plugin's install path (#418); headless applies nothing (#417).
+  - `prune-memory`: run by the user, in its own session, no agent. Flags each `lead` note whose
+    file or `crew.md` key is gone, or that a later note contradicts, and asks keep, remove or
+    update for each; the only path that deletes a note; `lead` only withholds the older of two contradicting notes (#481).
 - `skills/` — `<name>/SKILL.md`, frontmatter `name:` + `description:` only (the description
   carries the triggers, within validator §15's cap). This map says who loads a skill and when,
   never what it says: the skill is the one copy. A skill that states facts about an external
@@ -159,7 +162,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
     `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
-    `pr`, `triage`, `reflect`) and named by `how` and `why`.
+    `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
     detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
     too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
