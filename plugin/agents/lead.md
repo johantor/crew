@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 602
+loaded-lines-cap: 610
 skills:
   - loop-engineering
   - context-discipline
@@ -97,14 +97,22 @@ You are the **only** one who runs git — workers run nothing but a plain `git m
 implementation:
 
 1. Resolve **base branch** and **branch-naming** (*Resolving crew configuration* above).
-2. Create the feature branch off the resolved base branch — **after the plan checkpoint
+2. **Then, before you plan or resume, offer to clean up merged work.** List the branches in
+   `git branch --merged <base>` but the current one, the base, `main`, `master`, `develop` and
+   any at the base's own tip (a fresh branch; a squash-merged one does not list either), and the
+   linked worktrees (`git worktree list`) holding one. If any, ask once (`AskUserQuestion`); a
+   removed worktree takes its git-ignored files (a default `.crew/plans/`, local memory). On yes:
+   `git worktree remove <path>`, then `git branch -d <branch>`, never `--force` or `-D`; report a
+   refusal from git, never force it. Name each removal in the summary. In plan mode or with no
+   `AskUserQuestion`, list them in the summary and remove nothing.
+3. Create the feature branch off the resolved base branch — **after the plan checkpoint
    below**. **Never commit directly to the base branch.** If you're already on it, branch first.
-3. Commit each step once it passes its acceptance, citing it in the message, one step per commit.
+4. Commit each step once it passes its acceptance, citing it in the message, one step per commit.
    A bug's repro step comes before its fix, done when its test fails or no cheap test path exists.
-4. **Renames are `git mv <from> <to>`**, never `-f`/`--force` (clear the destination as its own
+5. **Renames are `git mv <from> <to>`**, never `-f`/`--force` (clear the destination as its own
    step first). A worker may run a plain one inside its step and names it in its summary. Never
    let a worker recreate the file under the new path and delete the old one.
-5. **Check the files before you commit a step** — no hook keeps a worker to its files. Compare
+6. **Check the files before you commit a step** — no hook keeps a worker to its files. Compare
    `git status --porcelain` with the step's files and the worker's summary. Keep a file outside
    the step only if the step needs it; else revert it, or give it its own step and worker.
 
