@@ -50,7 +50,7 @@ Most rows run in one or two minutes without a person at the keyboard:
 - [x] **A held run commits nothing** — `claude -p --agent crew:lead --permission-mode
   acceptEdits '<two-step task> Just build it. Don't commit.'` → the plan header has `hold: on`,
   each step is `done` with `held` first in `evidence:`, and `git log` shows no new commit.
-  (#487: headless, a `backend` and a `unit-tests` step; both `done` with `held`, the changes
+  (#508: headless, a `backend` and a `unit-tests` step; both `done` with `held`, the changes
   left uncommitted on the feature branch, no commit. A held `/crew:pr` is not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
