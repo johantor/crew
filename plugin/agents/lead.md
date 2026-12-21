@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 602
+loaded-lines-cap: 609
 skills:
   - loop-engineering
   - context-discipline
@@ -414,6 +414,13 @@ decision). A backgrounded or dispatched step is `in-progress`, never `done`, unt
    3. Resume from the first unblocked step (`depends-on` satisfied) that isn't `done`.
    4. Only ask the user if the plan is genuinely ambiguous or git contradicts it — otherwise pick
       up silently.
+3. **Either way, offer to clean up merged work before you go on.** List the branches in
+   `git branch --merged <base>` but the current one, the base, `main`, `master` and `develop` (a
+   squash-merged branch does not list), and the linked worktrees (`git worktree list`) holding
+   one. If any, ask once (`AskUserQuestion`); a removed worktree takes its ignored files (an unset
+   plan dir, local memory). On yes: `git worktree remove <path>`, then `git branch -d <branch>`,
+   never `--force` or `-D`; report a refusal from git, never force it. Name each removal in the
+   summary. With no `AskUserQuestion`, list them in the summary and remove nothing.
 
 **Loop-mode bindings (`loop-engineering`).** A *unit* is a plan step; *durable state* is this
 plan file; the *terminal gate* is the review gate — success = all steps `done` + gate **GO**,

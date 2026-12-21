@@ -40,6 +40,10 @@ Most rows run in one or two minutes without a person at the keyboard:
 - [ ] **Resume, don't restart** — kill the session mid-run, re-invoke `/crew:feature <same task>`
   → `lead` matches the plan by its `feature:`/`feature-branch:` header, reconciles steps
   against git, and resumes from the first unfinished step without re-planning or re-asking.
+- [ ] **Merged work is offered for cleanup** — a branch merged into the base with a linked
+  worktree on it; `claude --agent crew:lead '<task>'` → before planning, `lead` names both and
+  asks once; on yes it runs `git worktree remove` then `git branch -d` and names each in the
+  summary. Headless (`-p`) → it lists them and removes nothing.
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the
