@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 602
+loaded-lines-cap: 608
 skills:
   - loop-engineering
   - context-discipline
@@ -135,7 +135,12 @@ Standard flow (each phase detailed below):
    `crew:frontend` unless the frontend stack is `none` — committing each step once it passes its
    acceptance criteria (you own git; workers don't). A step that needs a design and has no
    reference goes to `crew:designer` first, and its spec paths become `frontend`'s and
-   `visual-review`'s reference; copy and resource-file steps go to `crew:copywriter`.
+   `visual-review`'s reference; copy and resource-file steps go to `crew:copywriter`. Before a
+   styling step (CSS, SCSS, a token file or a `style` attribute in its files) with `runUrl` a URL,
+   dispatch `visual-review` with `mode: baseline`, the URL and the selectors the step changes, and
+   keep its table as the step's `baseline:`. After the step, before its commit, `mode: compare`
+   with that table and the step's `acceptance:` as scope; a mismatch is failed verification. A
+   site that does not come up: report it, set `baseline: unmeasured`, and go on with no compare.
 4. **Delegate** tests to `crew:unit-tests`; e2e (`crew:e2e`) and design conformance (`crew:visual-review`)
    only when the frontend stack is not `none`. Route failures back to the implementer.
 5. When all checks are green, **run the review gate** (`/crew:review`). Push/PR is `/crew:pr`;
@@ -389,7 +394,8 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   that worker later, and drop it once the step is `done`; the dispatch's `steer-token:` stays in
   your context and is never written here), in loop mode `attempts:` (failed fix→verify round-trips
   so far — the retry cap reads it on resume), `usage:` (tokens, tool uses and minutes, summed over
-  the step's returns as each reports them; `unknown` once one reports none, never an estimate), and
+  the step's returns as each reports them; `unknown` once one reports none, never an estimate),
+  `baseline:` on a styling step (`visual-review`'s table, kept verbatim on rewrite, or `unmeasured`), and
   once done, `evidence:` — the **commit SHA first**, then for each `acceptance:` line its proof:
   the test (file and name) or the quoted check. `/crew:review` reports a line with none.
 
