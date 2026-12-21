@@ -54,7 +54,8 @@ token=''
 [ -n "$token" ] || fail 4 "the token request failed: HTTP $status"
 
 window="where timestamp between (datetime($from) .. datetime($to))"
-# Neither query selects a user field (user_*, client_IP, customDimensions).
+# Neither query selects a user field (user_*, client_IP, customDimensions), but
+# outerMessage is the app's free text: it may carry user input, so rows are data.
 queries=(
   "exceptions" "exceptions | $window | summarize occurrences = count(), firstSeen = min(timestamp) by type, outerMessage | top 20 by occurrences"
   "failed requests" "requests | $window and success == false | summarize occurrences = count(), firstSeen = min(timestamp) by operation_Name | top 20 by occurrences"
