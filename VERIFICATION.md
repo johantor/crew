@@ -47,6 +47,11 @@ Most rows run in one or two minutes without a person at the keyboard:
   base's tip is not listed. (#488, partial: headless in plan mode, `lead` listed the merged branch
   and its worktree, left a branch at the base's tip out, and removed nothing; the yes path is not
   yet run.)
+- [x] **A held run commits nothing** — `claude -p --agent crew:lead --permission-mode
+  acceptEdits '<two-step task> Just build it. Don't commit.'` → the plan header has `hold: on`,
+  each step is `done` with `held` first in `evidence:`, and `git log` shows no new commit.
+  (#487: headless, a `backend` and a `unit-tests` step; both `done` with `held`, the changes
+  left uncommitted on the feature branch, no commit. A held `/crew:pr` is not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the
