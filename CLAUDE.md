@@ -136,12 +136,13 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     command and relaunch itself.
   - `triage`: resolves a bare work-item reference first (any tracker MCP in the session, else
     the tracker's CLI), and on an Azure DevOps remote a `deploy-pipeline=`'s runs, environment
-    records and the commits between them (`az`, `git log`); hands them to `incident-triage` as
-    data, as `debt-lane` does for the scout; returns `git show` output when the agent ends with
-    `diffs-wanted:` (by `SendMessage` with the steer token); then relays the report. Its one
-    write: when it resolved a `work-item:`, it offers to post the finding as a comment there,
-    behind `AskUserQuestion` (headless posts nothing), and a re-run updates its own
-    `crew:triage finding` comment (#186).
+    records and the commits between them (`az`, `git log`), and an `app-insights=` app's
+    exceptions and failed requests for the incident window (`scripts/appinsights.sh`); hands
+    them to `incident-triage` as data, as `debt-lane` does for the scout; returns `git show`
+    output when the agent ends with `diffs-wanted:` (by `SendMessage` with the steer token);
+    then relays the report. Its one write: when it resolved a `work-item:`, it offers to post
+    the finding as a comment there, behind `AskUserQuestion` (headless posts nothing), and a
+    re-run updates its own `crew:triage finding` comment (#186).
     `lead` follows the same section by `${CLAUDE_PLUGIN_ROOT}`.
   - `reflect`: run by the user after a run, in its own session, no agent. Reads the plan file and
     `lead`'s notes as data and proposes each lasting lesson as an edit to the project's
@@ -279,7 +280,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   under a `## <query>` heading. Credentials from `CREW_APPINSIGHTS_TENANT_ID`, `_CLIENT_ID`,
   `_CLIENT_SECRET`; the secret and token reach `curl` on stdin, never argv or stdout. Exit 2
   bad argument (nothing sent), 3 not configured, 4 token request, 5 query, each naming the HTTP
-  status only. No caller yet.
+  status only. Run by `/crew:triage` on `app-insights=`.
 - `tests/` — a guard is `stdin JSON → exit 0/2`: assert allow/block plus a stderr substring.
   Exceptions: `format` asserts its stderr
   report through fake tools, `dispatch-denied` asserts its stdout JSON with `jq`,

@@ -128,9 +128,9 @@ Standard flow (each phase detailed below):
    (fetch the specific item, not a dump). **When the task is a regression rather than new work**
    (a bug report, a stack trace, "this broke last Tuesday"), delegate to `crew:incident-triage`
    **before planning**, and plan against the pointer it returns. Fetch and pass what that file
-   says (the item, deploy records, commits; diffs on `diffs-wanted:`), with the deploy
-   workflow/environment the user named — no config slot holds it, so without one its
-   correlation stays on the weakest rung. **For a feature**, in the same pre-plan phase: dispatch
+   says (the item, deploy records, commits, App Insights rows; diffs on `diffs-wanted:`), with
+   the deploy and App Insights options the user named (no slot holds them; without a deploy one,
+   correlation stays on the weakest rung). **For a feature**, in the same pre-plan phase: dispatch
    `crew:analyst` when the brief lacks testable acceptance criteria or `specDirectory` names a
    path (hand it the ticket as data; it finds the spec), and `crew:architect` when the work adds
    or changes a content model, Graph schema, catalog or integration boundary; plan against their
