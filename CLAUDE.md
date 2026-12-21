@@ -274,11 +274,17 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   default 540s) until the URL answers, and kills it after `CREW_SITE_TTL` (default 3600s).
   State in `/tmp/crew-site-<cksum of the checkout path>/`. A URL that answers without a start
   here is `external` and never stopped. The watch guard is unchanged: workers start no site.
+- `scripts/appinsights.sh <application-id> <from> <to>` — reads a DXP site's Application
+  Insights: the top exceptions and the failed requests in the window, 20 rows each, as TSV
+  under a `## <query>` heading. Credentials from `CREW_APPINSIGHTS_TENANT_ID`, `_CLIENT_ID`,
+  `_CLIENT_SECRET`; the secret and token reach `curl` on stdin, never argv or stdout. Exit 2
+  bad argument (nothing sent), 3 not configured, 4 token request, 5 query, each naming the HTTP
+  status only. No caller yet.
 - `tests/` — a guard is `stdin JSON → exit 0/2`: assert allow/block plus a stderr substring.
   Exceptions: `format` asserts its stderr
   report through fake tools, `dispatch-denied` asserts its stdout JSON with `jq`,
   `plan-guard` uses real agents, then fixtures via `CREW_AGENTS_DIR`, `gate` runs the script, and
-  `site` runs its script on a fake `curl`. Every validator section has
+  `site` and `appinsights` run their scripts on a fake `curl`. Every validator section has
   a negative fixture and a silent control (assert on the FAIL message).
   `release.test.sh` builds real git history.
 

@@ -20,12 +20,13 @@ reaches users. The `johantor` marketplace is its own repository,
 - `plugin/`: `.claude-plugin/plugin.json` is the manifest; `agents/`, `commands/` and `skills/`
   are auto-discovered, and `hooks/hooks.json` wires the hooks. The top-level `hooks/*.sh` are
   entry points (`+x`, wired); `hooks/lib/*.sh` are sourced libraries (not `+x`, not wired);
-  validator §3 and §6 enforce the split. `scripts/gate.sh` is the review-gate runner, `scripts/site.sh` the site runner.
+  validator §3 and §6 enforce the split. `scripts/gate.sh` is the review-gate runner, `scripts/site.sh` the site runner,
+  `scripts/appinsights.sh` the Application Insights reader.
 - `README.md` is user-facing, `CHANGELOG.md` the release notes; both stay at the root.
 - `scripts/`: repo tooling, never shipped: `validate-plugin.sh` (tree-only structural checks, the `§N` sections below),
   `check-changelog.sh` (the diff-based release gate, takes the base branch), `release-notes.sh`
   (one version's changelog section, used by `auto-release.yml`).
-- `tests/`: one bash suite per guard, the gate and site runners, the validator, the release scripts and
+- `tests/`: one bash suite per guard, the gate and site runners, the Application Insights reader, the validator, the release scripts and
   the eval runner and scorer (`*.test.sh`), and the shared harness, `lib.sh`.
 - `evals/`: end-to-end evals on an Optimizely CMS 13 fixture, opt-in and never a merge gate
   (`evals/README.md`): run by hand, or by `evals.yml` when a person starts it or labels a PR
@@ -465,6 +466,8 @@ not; several were widened once and reverted, and the hooks point here so it is n
   the full command (write that text with `Write`). Open gaps: another casing of the cmdlet,
   `gh auth status --show-token`, an SDK call, and a script file. `az rest`, `gh api` and an MCP
   server keep the token inside the tool.
+- **`appinsights.sh` keeps the token out of the transcript, not the secret**: any Bash call
+  can read the `CREW_APPINSIGHTS_*` variables (`env`, `printenv`).
 - **The watch rule reads the quote-masked command** (#364): it prevents a hang, not a leak, so a
   quoted mention (`echo "…; npm run dev …"`, a `grep` pattern) is data and passes. Open gap, as
   before: a wrapper such as `bash -c "npm run dev"`. Help on a refused command (`codegen --help`,
