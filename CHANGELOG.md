@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.17.0] - 2026-12-21
+
+### Added
+
+- `/crew:prune-memory`: flags `lead`'s stale or contradicted notes and removes, keeps or updates each as you choose; `lead` passes only the newer of two contradicting notes (#481).
+
 ## [13.16.0] - 2026-12-21
 
 ### Added
