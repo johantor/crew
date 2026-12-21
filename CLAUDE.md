@@ -297,8 +297,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - Durable run state: `<plan-dir>/plan-<feature>.md`, schema in `agents/lead.md`
   §"The plan file is durable state" — header `feature:`/`base-branch:`/`feature-branch:`, plus
   `work-item:` when the task names a ticket (verbatim; on a GitHub PR, `/crew:pr` closes a GitHub
-  issue from it) +
-  loop fields (`loop:`, `exit-conditions:`, `gate:`);
+  issue from it), `hold: on` when the user asked for no commits (steps go `done` with `held`
+  for the SHA; `/crew:pr` stops) + loop fields (`loop:`, `exit-conditions:`, `gate:`);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
   `usage:`/`evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
   **never** lands in the plan file, since a plan dir can be committed; a resumed run
@@ -313,7 +313,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has `loaded-lines-cap: 610`, no slack. Skills it loads on demand (`debt-lane`) do not
+- `lead` has `loaded-lines-cap: 619`, no slack. Skills it loads on demand (`debt-lane`) do not
   count.
 
 ## Gotchas

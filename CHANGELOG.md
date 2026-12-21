@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.18.0] - 2026-12-21
+
+### Added
+
+- `lead`: asked for no commits, it holds the whole run: `hold: on` in the plan, each verified step `done` with `held` in place of a commit, and `/crew:pr` stops until the user commits or lifts the hold (#487).
+
 ## [13.17.0] - 2026-12-21
 
 ### Added

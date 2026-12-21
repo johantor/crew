@@ -9,6 +9,8 @@ skill with the Skill tool first, and speak to the user as it says.
 1. **Preconditions.** Confirm you are on a feature branch with the crew's work committed,
    and that `/crew:review` returned **GO**. If the gate hasn't run, run it first and stop on
    **NO-GO**, surfacing the blocking items.
+   **Held run:** if the branch's plan header has `hold: on`, stop and say the run is held: the
+   user asks `lead` to commit, or commits and deletes the `hold:` line. Never commit them here.
    **Hard stop:** if the current branch is the resolved base branch — or any of `main`,
    `master`, `develop` — do not commit, push, or PR from it. Warn the user that work landed
    on a protected branch and that a feature branch is required. (For crew agents, the

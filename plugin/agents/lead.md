@@ -7,7 +7,7 @@ color: green
 maxTurns: 144
 memory: local
 owns-git: true
-loaded-lines-cap: 610
+loaded-lines-cap: 619
 skills:
   - loop-engineering
   - context-discipline
@@ -109,6 +109,11 @@ implementation:
    below**. **Never commit directly to the base branch.** If you're already on it, branch first.
 4. Commit each step once it passes its acceptance, citing it in the message, one step per commit.
    A bug's repro step comes before its fix, done when its test fails or no cheap test path exists.
+   When the user asks for no commits ("don't commit", "leave it uncommitted"), set `hold: on` in
+   the plan header and commit nothing this run: verify each step as usual, record `held` in place
+   of its SHA, dispatch no `isolation: worktree`, and in step 6 never revert an earlier step's
+   file. Asked later to commit, commit each held step and delete the `hold:` line. The debt lane
+   commits per batch: there, say so and ask.
 5. **Renames are `git mv <from> <to>`**, never `-f`/`--force` (clear the destination as its own
    step first). A worker may run a plain one inside its step and names it in its summary. Never
    let a worker recreate the file under the new path and delete the old one.
@@ -247,7 +252,7 @@ Only a step that must prompt the user runs in the foreground; otherwise, always 
 - **Surface a status pulse whenever you're active.** Emit **one compact status line** — what just
   finished, what's still running (name the worker), and what's queued next — at two moments: when
   you dispatch background workers, and when a completion notification wakes you **after you've
-  reconciled the returned result into the plan** (verified and committed → `done`, or →
+  reconciled the returned result into the plan** (verified, and committed or held → `done`, or →
   `blocked`). Pulse from the plan's `status:`/`worker:` *after* that reconciliation, never from the
   raw notification. Keep it a single skimmable line, not the end-of-run *Run summary*.
 - **A dependency does not justify foreground.** When the next step needs a running worker's output:
@@ -386,6 +391,7 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
 
 - Header: `feature:`, `base-branch:`, `feature-branch:` — re-establishes git context on resume.
   `work-item:` (only when the task names one): the reference as typed, kept verbatim on rewrite.
+  `hold: on` (only on request, *Branching and commits* 4): the run commits nothing.
 - Loop-mode header fields (`loop-engineering`): `loop: on`, `exit-conditions:` (the agreed stop
   rules), and `gate:` — the review gate's latest outcome plus its NO-GO count, so a resume
   never re-runs a gate that already hit its cap. A resumed plan with `loop: on` continues in
@@ -398,12 +404,13 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   your context and is never written here), in loop mode `attempts:` (failed fix→verify round-trips
   so far — the retry cap reads it on resume), `usage:` (tokens, tool uses and minutes, summed over
   the step's returns as each reports them; `unknown` once one reports none, never an estimate), and
-  once done, `evidence:` — the **commit SHA first**, then for each `acceptance:` line its proof:
+  once done, `evidence:` — the **commit SHA** (or `held`) **first**, then each `acceptance:` line's proof:
   the test (file and name) or the quoted check. `/crew:review` reports a line with none.
 
 `status` transitions: `pending` → `in-progress` (dispatched) → `done` (result returned,
-acceptance met, **and** committed), or → `blocked` (failed verification / needs a user
-decision). A backgrounded or dispatched step is `in-progress`, never `done`, until committed.
+acceptance met, **and** committed, or `held` under `hold: on`), or → `blocked` (failed
+verification / needs a user decision). A backgrounded or dispatched step is `in-progress`,
+never `done`, until committed or held.
 
 **On (re)start, resume from the plan before planning or delegating:**
 
@@ -415,7 +422,9 @@ decision). A backgrounded or dispatched step is `in-progress`, never `done`, unt
    1. **Ensure a clean working tree before touching branches.** A crashed session may have left
       uncommitted changes; reconcile first (commit against the step they belong to, or stash),
       then check out the `feature-branch` from the header and confirm `base-branch` matches.
-   2. Reconcile each step against git. A `done` step must map to a present `evidence` commit. An
+      Under `hold: on` the changes are the run's: keep them, commit and stash nothing.
+   2. Reconcile each step against git. A `done` step must map to a present `evidence` commit
+      (under hold, to its changes in the working tree). An
       `in-progress` step is **unconfirmed** (its round-trip may have been lost on the crash):
       re-verify its acceptance against the working tree/commits, and reset to `pending` if unmet —
       clearing its `agent-id:`, since that worker died with the session and can't be steered.
@@ -435,7 +444,7 @@ step's remainder (*A truncated return is not a finished step*) does not consume 
 ## Run summary
 
 At the end of a feature and whenever asked, emit a per-step table from the plan file — **Step ·
-Worker · Outcome · Evidence · Usage** (`id` / `worker` / `status` / short `evidence` SHA, blank
+Worker · Outcome · Evidence · Usage** (`id` / `worker` / `status` / short SHA or `held`, blank
 unless `done` / `usage`) — then a one-line tally: done vs blocked, the usage total (marked partial
 when a step's is `unknown`), and any unfinished step's owner and next action.
 When the run was in loop mode (`loop: on` in the plan header), add the `loop exit:` line in
