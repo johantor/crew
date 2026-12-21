@@ -137,9 +137,10 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `triage`: resolves a bare work-item reference first (any tracker MCP in the session, else
     the tracker's CLI), and on an Azure DevOps remote a `deploy-pipeline=`'s runs, environment
     records and the commits between them (`az`, `git log`), and an `app-insights=` app's
-    exceptions and failed requests for the incident window (`scripts/appinsights.sh`); hands them to `incident-triage` as
-    data, as `debt-lane` does for the scout; returns `git show` output when the agent ends with
-    `diffs-wanted:` (by `SendMessage` with the steer token); then relays the report. Its one
+    exceptions and failed requests for the incident window (`scripts/appinsights.sh`); hands
+    them to `incident-triage` as data, as `debt-lane` does for the scout; returns `git show`
+    output when the agent ends with `diffs-wanted:` (by `SendMessage` with the steer token);
+    then relays the report. Its one
     write: when it resolved a `work-item:`, it offers to post the finding as a comment there,
     behind `AskUserQuestion` (headless posts nothing), and a re-run updates its own
     `crew:triage finding` comment (#186).

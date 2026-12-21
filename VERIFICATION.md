@@ -593,9 +593,9 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
 - [x] **App Insights without credentials runs as today** — `/crew:triage
   app-insights=<GUID> -- <pasted trace with a timestamp>`, no `CREW_APPINSIGHTS_*` set → the
   command runs `appinsights.sh` over an hour either side of the timestamp, gets exit 3, launches
-  the agent without an `app-insights:` block, and names the window and
-  `CREW_APPINSIGHTS_TENANT_ID`. (#490: headless, window 13:05–15:05Z for a 14:05Z trace; exit 3
-  and the variable named; the report was rung 3, low.)
+  the agent without an `app-insights:` block, and names the window and all three
+  `CREW_APPINSIGHTS_*` variables. (#490: headless, a `16:05:11,123 +02:00` trace gave the window
+  13:05:11Z–15:05:11Z; exit 3, the three variables and the DXP API tab named; rung 3, low.)
 - [x] **Other trackers, and a foreign URL** — `/crew:triage 412` on a `github.com` remote, no
   GitHub MCP → `gh issue view 412 --json …`, then a normal launch. `/crew:triage
   https://github.com/other/repo/issues/412` on `acme/site` → no CLI call, stop before the launch,
