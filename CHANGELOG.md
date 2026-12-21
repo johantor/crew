@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.16.0] - 2026-12-21
+
+### Added
+
+- `/crew:triage`: `app-insights=` reads the site's Application Insights exceptions and failed requests for the incident window (#490).
+
 ## [13.15.0] - 2026-12-21
 
 ### Added

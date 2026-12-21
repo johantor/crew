@@ -136,7 +136,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     command and relaunch itself.
   - `triage`: resolves a bare work-item reference first (any tracker MCP in the session, else
     the tracker's CLI), and on an Azure DevOps remote a `deploy-pipeline=`'s runs, environment
-    records and the commits between them (`az`, `git log`); hands them to `incident-triage` as
+    records and the commits between them (`az`, `git log`), and an `app-insights=` app's
+    exceptions and failed requests for the incident window (`scripts/appinsights.sh`); hands them to `incident-triage` as
     data, as `debt-lane` does for the scout; returns `git show` output when the agent ends with
     `diffs-wanted:` (by `SendMessage` with the steer token); then relays the report. Its one
     write: when it resolved a `work-item:`, it offers to post the finding as a comment there,
@@ -279,7 +280,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   under a `## <query>` heading. Credentials from `CREW_APPINSIGHTS_TENANT_ID`, `_CLIENT_ID`,
   `_CLIENT_SECRET`; the secret and token reach `curl` on stdin, never argv or stdout. Exit 2
   bad argument (nothing sent), 3 not configured, 4 token request, 5 query, each naming the HTTP
-  status only. No caller yet.
+  status only. Run by `/crew:triage` on `app-insights=`.
 - `tests/` — a guard is `stdin JSON → exit 0/2`: assert allow/block plus a stderr substring.
   Exceptions: `format` asserts its stderr
   report through fake tools, `dispatch-denied` asserts its stdout JSON with `jq`,

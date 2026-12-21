@@ -590,6 +590,12 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   sends `git show` output back with `SendMessage` and the steer token, and the final report cites
   the removed line; rung 2 still caps it at medium. (Removed guard `if(!date) return
   {status:400};` quoted; the steer authenticated; medium, not high.)
+- [x] **App Insights without credentials runs as today** — `/crew:triage
+  app-insights=<GUID> -- <pasted trace with a timestamp>`, no `CREW_APPINSIGHTS_*` set → the
+  command runs `appinsights.sh` over an hour either side of the timestamp, gets exit 3, launches
+  the agent without an `app-insights:` block, and names the window and
+  `CREW_APPINSIGHTS_TENANT_ID`. (#490: headless, window 13:05–15:05Z for a 14:05Z trace; exit 3
+  and the variable named; the report was rung 3, low.)
 - [x] **Other trackers, and a foreign URL** — `/crew:triage 412` on a `github.com` remote, no
   GitHub MCP → `gh issue view 412 --json …`, then a normal launch. `/crew:triage
   https://github.com/other/repo/issues/412` on `acme/site` → no CLI call, stop before the launch,
