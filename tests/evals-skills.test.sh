@@ -12,7 +12,11 @@ check() {  # <name> <expected> <actual>
 has() { if [ -e "$1" ]; then echo yes; else echo no; fi; }
 
 stubs="$(new_tmpdir)"
-printf '#!/bin/sh\nprintf "%%s\\n" "$@" >"$CLAUDE_STUB_ARGS"\nexit 7\n' >"$stubs/claude"
+cat >"$stubs/claude" <<'EOF'
+#!/bin/sh
+printf '%s\n' "$@" >"$CLAUDE_STUB_ARGS"
+exit 7
+EOF
 chmod +x "$stubs/claude"
 export PATH="$stubs:$PATH" CLAUDE_STUB_ARGS="$FIXTURE_ROOT/claude-args"
 
