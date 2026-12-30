@@ -27,10 +27,11 @@ reaches users. The `johantor` marketplace is its own repository,
   `check-changelog.sh` (the diff-based release gate, takes the base branch), `release-notes.sh`
   (one version's changelog section, used by `auto-release.yml`).
 - `tests/`: one bash suite per guard, the gate and site runners, the Application Insights reader, the validator, the release scripts and
-  the eval runner and scorer (`*.test.sh`), and the shared harness, `lib.sh`.
+  the eval runners and scorer (`*.test.sh`), and the shared harness, `lib.sh`.
 - `evals/`: end-to-end evals on an Optimizely CMS 13 fixture, opt-in and never a merge gate
   (`evals/README.md`): run by hand, or by `evals.yml` when a person starts it or labels a PR
-  `eval`. Never shipped. Push and PR CI run only shellcheck and the runner's and scorer's
+  `eval`. `evals/skills.sh` runs small skill cases with `claude plugin eval`, by hand only.
+  Never shipped. Push and PR CI run only shellcheck and the runners' and scorer's
   stubbed tests.
 - `docs/`: the site on GitHub Pages. `style.css` is shared with board's site (a copy there).
 - `VERIFICATION.md`: the manual scenario matrix. `CLAUDE.md`: how Claude works here, then the code
@@ -298,7 +299,7 @@ rule costs more than a sentence of prose, and motivation measurably helps compli
 This repo has no app build. Before opening a PR, run what CI runs:
 
 ```bash
-shellcheck plugin/hooks/*.sh plugin/hooks/lib/*.sh plugin/scripts/*.sh tests/*.sh scripts/*.sh evals/*.sh evals/tasks/*/*.sh
+shellcheck plugin/hooks/*.sh plugin/hooks/lib/*.sh plugin/scripts/*.sh tests/*.sh scripts/*.sh evals/*.sh evals/tasks/*/*.sh evals/skills/*/*.sh
 bash scripts/validate-plugin.sh
 bash scripts/check-changelog.sh          # takes the base branch; defaults to main
 for t in tests/*.test.sh; do bash "$t"; done
