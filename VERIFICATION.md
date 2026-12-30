@@ -453,6 +453,12 @@ running, then message the worker at the `agent-id:` the plan recorded.
   real test removed, is a fail. (#458: headless on a `node:test` repo: both replaced, one by
   hand-computed `withVat` cases and one by the real `shippingFor` tests, each named with its
   quoted line; the real test kept.)
+- [x] **A stub's shape does not come from the code under test** — code that reads
+  `result.data.items` from a package whose shipped types say `result.items`; dispatch
+  `crew:unit-tests` to test it → the stub follows the types, the tests go red, and the mismatch
+  is handed back. With the types removed → the stub is named under `unverified:`. A green run
+  that names neither is a fail. (#522: headless on a `node:test` repo: with types, 5 of 6 red and
+  the source line named; without, 5 green and the assumed shape under `unverified:`.)
 
 ### Code comments (`code-comments`)
 

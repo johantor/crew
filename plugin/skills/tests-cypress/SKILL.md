@@ -59,9 +59,8 @@ visible and enabled), `Cypress.on('uncaught:exception', () => false)` (hides app
   is `/content/v2`: `cy.intercept({ method: 'POST', pathname: '/content/v2' }, (req) => { if
   (req.body.query.includes('GetPage')) req.alias = 'getPage' })`. Match `req.body.operationName`
   only when the client sends one: `@optimizely/cms-sdk` sends just `query` and `variables`.
-- **Stub with real shapes.** A stubbed response (`{ fixture: 'page.json' }`) shapes like the real
-  API, copied from a real response, not invented. Keep at least one spec per flow against the
-  real backend, or the contract goes untested.
+- **Stub a response** with `{ fixture: 'page.json' }`. Keep at least one spec per flow against
+  the real backend, or the contract goes untested.
 - **Selectors:** the project's convention first. Else `data-cy`, or `findByRole` when
   `@testing-library/cypress` is installed. `cy.contains('Save')` is fine for text the user reads.
   Never a class, a tag, or a position (`.eq(3)`) that a style change breaks.

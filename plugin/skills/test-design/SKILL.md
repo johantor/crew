@@ -84,8 +84,11 @@ does not trade them away.
   the HTTP endpoint. Not the framework, a library, a getter, a constant, a type the compiler
   checks, or a private helper.
 - **Mock only the edges you do not control:** the network, the clock, randomness, the file
-  system, a third-party SDK. Never mock the unit under test or its own internals. Shape every
-  stub like a real response of that API, so the test breaks when the contract does.
+  system, a third-party SDK. Never mock the unit under test or its own internals.
+- **Take a stub's shape from a source other than the code under test:** a recorded response, the
+  dependency's own types or schema, or a contract test. A stub written from what the code
+  expects passes even when both are wrong about the API. With no such source at hand, name the
+  stub in your `unverified:` line.
 - **Coverage is a signal, not the goal.** A changed branch with no test is the gap to look for;
   a line executed without an assertion on its result proves nothing.
 
