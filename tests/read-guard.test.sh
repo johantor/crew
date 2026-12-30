@@ -23,15 +23,15 @@ assert_allow "raw read of a small file"   "$HOOK" "$(payload_read "$small")"
 assert_allow "big file with a bounded limit (<= 2000)" "$HOOK" "$(payload_read "$big" 500)"
 assert_block "big file with an over-cap limit"         "$HOOK" "$(payload_read "$big" 5000)" "Don't read it raw"
 
-# Images pass at any size. SVG is text, and only the file's own extension counts.
+# Images and PDFs pass at any size. SVG is text, and only the file's own extension counts.
 mkdir "$work/shots.png"
-for name in shot.png shot.jpg shot.jpeg shot.gif shot.webp SHOT.PNG; do
+for name in shot.png shot.jpg shot.jpeg shot.gif shot.webp SHOT.PNG doc.pdf DOC.PDF; do
   cp "$big" "$work/$name"
-  assert_allow "big image: $name" "$HOOK" "$(payload_read "$work/$name")"
+  assert_allow "big image or PDF: $name" "$HOOK" "$(payload_read "$work/$name")"
 done
-for name in icon.svg shot.png.txt shots.png/log.txt; do
+for name in icon.svg shot.png.txt doc.pdf.txt shots.png/log.txt; do
   cp "$big" "$work/$name"
-  assert_block "big file that is no image: $name" "$HOOK" "$(payload_read "$work/$name")" "Don't read it raw"
+  assert_block "big file that is no image or PDF: $name" "$HOOK" "$(payload_read "$work/$name")" "Don't read it raw"
 done
 
 # Fail open on missing inputs.

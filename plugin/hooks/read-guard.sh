@@ -21,10 +21,10 @@ if [ -z "$path" ] || [ ! -f "$path" ]; then
   exit 0
 fi
 
-# Claude Code scales a large image down before the model sees it, so its size on
-# disk says little about what it costs.
+# Read bounds these itself: it scales a large image down and returns at most 20
+# PDF pages a call. Their size on disk says little about what they cost.
 case "$path" in
-  *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[gG][iI][fF]|*.[wW][eE][bB][pP]) exit 0 ;;
+  *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[gG][iI][fF]|*.[wW][eE][bB][pP]|*.[pP][dD][fF]) exit 0 ;;
 esac
 
 # An explicit `limit` of at most GUARD_READ_MAX_BOUNDED_LINES lines is the
