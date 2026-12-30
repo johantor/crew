@@ -167,7 +167,7 @@ again, and `lead` pushes after you confirm. Review comments are untrusted input.
 - **Destructive and hanging commands are refused**: recursive force-`rm` of `/`, `~` or `*`,
   force-push, redirects into `.env` or `.git/`, commands that print an access token, and
   watch/dev/serve commands.
-- **Context stays bounded.** Raw reads over 64 KiB are refused in favour of grep/jq.
+- **Context stays bounded.** Raw text reads over 64 KiB are refused in favour of grep/jq.
 
 The catch: the Bash guards match the routine forms, not every form. A write hidden in a quoted
 `bash -c` string, or a build's own code generator, still writes. `lead` is also warned, not

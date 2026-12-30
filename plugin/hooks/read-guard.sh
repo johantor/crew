@@ -21,6 +21,12 @@ if [ -z "$path" ] || [ ! -f "$path" ]; then
   exit 0
 fi
 
+# Claude Code scales a large image down before the model sees it, so its size on
+# disk says little about what it costs.
+case "$path" in
+  *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[gG][iI][fF]|*.[wW][eE][bB][pP]) exit 0 ;;
+esac
+
 # An explicit `limit` of at most GUARD_READ_MAX_BOUNDED_LINES lines is the
 # bounded, targeted read context-discipline asks for, so it passes at any file
 # size. A larger or non-numeric limit falls through to the size check: fail-open
