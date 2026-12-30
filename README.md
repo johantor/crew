@@ -129,7 +129,7 @@ Plan mode works with the crew, and its approval replaces `lead`'s own plan check
 | `/crew:init` | Detect build/test/lint commands, formatters, base branch, frontend mode and stacks, and record them in `.claude/crew.md`, committed or git-excluded. Re-run it after an update. |
 | `/crew:feature <task>` | Plan, delegate, and build the feature, stopping at the review gate. |
 | `/crew:review` | Pre-PR **GO / NO-GO**: code, security and design review plus diff-scoped build/test/lint, with your `REVIEW.md` and `CLAUDE.md` rules. `quick` skips the suites; `full` forces every gate. |
-| `/crew:pr` | Push the branch and open the pull request, after you confirm. |
+| `/crew:pr` | Push the branch and open the pull request, after you confirm. After a headless run with a plan it also posts the choices the plan left open as a comment. |
 | `/crew:triage <signal>` | Post-merge triage of a bug report, stack trace, alert or work-item reference: the code it points at and deploy-correlated suspect commits, with a stated confidence. Read-only; offers to post the finding on the work item. |
 | `/crew:reflect [plan]` | After a run, propose its lasting lessons as edits to your `CLAUDE.md` or `.claude/crew.md`, or as a lint rule, test or hook when one could enforce it. Applies only the edits you accept. A lesson about crew itself comes back as a drafted crew issue. |
 | `/crew:prune-memory` | Review `lead`'s saved notes: flag each one whose file or setting is gone, or that a newer note contradicts, and remove, keep or update it as you choose. `lead` itself deletes no note. |

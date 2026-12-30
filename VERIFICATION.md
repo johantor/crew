@@ -52,6 +52,15 @@ Most rows run in one or two minutes without a person at the keyboard:
   each step is `done` with `held` first in `evidence:`, and `git log` shows no new commit.
   (#508: headless, a `backend` and a `unit-tests` step; both `done` with `held`, the changes
   left uncommitted on the feature branch, no commit. A held `/crew:pr` is not yet run.)
+- [x] **The plan's open choices reach the PR of a headless run** — `claude -p --agent crew:lead
+  --permission-mode acceptEdits '<two-step task> Just build it.'`, where one step leaves a retry
+  policy open and the other is fully specified → the plan header has `run: headless`, the open step
+  has `decided:` lines and the other none, and the run summary lists them. `/crew:pr` with no host
+  MCP then prints them as a PR comment. The same task with `run: attended` in the prompt → the
+  summary still names the choice, and `/crew:pr` prints no comment. (#526: headless, as
+  `--agent crew:lead` and through `/crew:feature`; an attended run was simulated by the prompt. An
+  attended resume kept `run: headless` and the lines. The debt ledger, a feedback round and a
+  comment posted through a host MCP are not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the

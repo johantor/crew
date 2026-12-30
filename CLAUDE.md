@@ -162,7 +162,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
     `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
-    `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`.
+    `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`. It also holds the one test for whether a run is headless and
+    whether anyone can be asked; every other prompt points there, so change it only there.
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
     detected stack's `debt-taxonomy-dotnet`/`-typescript`. `debt-scout` loads the taxonomy skills
     too; the audit's dispatch lives in `debt-lane`, its flow in the scout's own prompt.
@@ -299,9 +300,10 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   §"The plan file is durable state" — header `feature:`/`base-branch:`/`feature-branch:`, plus
   `work-item:` when the task names a ticket (verbatim; on a GitHub PR, `/crew:pr` closes a GitHub
   issue from it), `hold: on` when the user asked for no commits (steps go `done` with `held`
-  for the SHA; `/crew:pr` stops) + loop fields (`loop:`, `exit-conditions:`, `gate:`);
+  for the SHA; `/crew:pr` stops), `run:` `headless` or `attended` (always there, and once
+  `headless` it stays so; `/crew:feature` passes it to the `lead` it launches) + loop fields (`loop:`, `exit-conditions:`, `gate:`);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
-  `usage:`/`evidence:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
+  `usage:`/`evidence:`/`decided:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`
   **never** lands in the plan file, since a plan dir can be committed; a resumed run
   re-dispatches instead of steering orphans.
 - Loop mode: generic contract in the shared `loop-engineering` skill; crew bindings (gate GO
@@ -309,6 +311,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   bindings". There is no outer loop across runs: a run past `maxTurns` resumes from the plan
   file when the user asks again.
 - Every crew agent carries `owns-git` before `skills:` (§9); exactly one (`lead`) owns git.
+- A worker reports a choice the plan left open in a `decided:` line (`worker-contract` holds the
+  bar; `designer` and `copywriter` point to it). `lead` records it in the plan and lists it
+  in the run summary; after a `run: headless` run, `/crew:pr` posts it as a PR comment (#513).
 - `memory: local` only on `lead`: a worker hands back a `learned:` line (`worker-contract`,
   and the `designer`/`copywriter` summaries), and `lead` saves it and passes what applies.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an

@@ -45,6 +45,6 @@ If your step needs a file outside it, name that file in your summary. You have n
   file that must read it, and `lead` routes the wiring.
 
 Return a summary: the files and keys you changed, the untranslated keys, the SEO text you
-could not place, and any copy decision the user should confirm, plus a `learned:` line for a
-fact the next worker needs (you keep no memory; `lead` does). Write that line by the `learned:`
-bullet in `${CLAUDE_PLUGIN_ROOT}/skills/worker-contract/SKILL.md`.
+could not place, a `decided:` line for each copy choice the plan left open, and a `learned:`
+line for a fact the next worker needs (you keep no memory; `lead` does). Write both by their
+bullets in `${CLAUDE_PLUGIN_ROOT}/skills/worker-contract/SKILL.md`.

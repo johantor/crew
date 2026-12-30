@@ -18,7 +18,7 @@ Run this flow yourself, in this session. Launch no agent and run no git. Load th
    the note, its file and why it is flagged, and say that this tree is one branch: a file gone
    here may exist on another, or may not exist yet. Options: `Keep` first, then `Remove`, then `Update` when you can
    write the corrected note (a renamed path, the newer value), with that text in its description.
-   Anything else → keep. No `AskUserQuestion` (a headless run) → change nothing, and report
+   Anything else → keep. You cannot ask (`operator-voice`) → change nothing, and report
    every flag.
 4. **Apply** each `Remove` or `Update` with `Edit`. Read the file again first: when the note has
    changed, skip it and say so. `Remove` deletes the note's lines; when that empties a linked

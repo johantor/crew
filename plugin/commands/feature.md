@@ -22,7 +22,11 @@ Instructions for `crew:lead`:
 The feature request is: `$ARGUMENTS`. Follow your own standard flow end to end — resume
 a matching in-flight plan per your durable-resume protocol, or otherwise explore, write
 the plan, run the plan checkpoint, delegate, verify, and run the review gate — then
-return your consolidated status and run summary.
+return your consolidated status and run summary. This run is `<run>`: set the plan's
+`run:` from it by your schema's rule.
+
+Fill in `<run>` first: `headless` or `attended`, by the test in the `operator-voice` skill (load
+it with the Skill tool).
 
 When `lead` returns, relay its consolidated status to the user verbatim.
 
@@ -40,7 +44,8 @@ the flow in two launches, passing the plan between them as data:
    If the user keeps planning, re-launch `crew:lead` with the draft plan and their correction,
    and present the revision the same way.
 3. Once approved, launch `crew:lead` again with `$ARGUMENTS`, the approved plan verbatim, and
-   the note that plan mode approved it: it writes `<plan-dir>/plan-<feature>.md` from it and runs
-   the rest of its standard flow without a second checkpoint.
+   the note that plan mode approved it, in an `attended` run: it writes
+   `<plan-dir>/plan-<feature>.md` from it and runs the rest of its standard flow without a second
+   checkpoint.
 
 Never leave plan mode yourself to get around this, and never run the plan checkpoint twice.
