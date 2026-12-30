@@ -30,8 +30,8 @@ GUARD_LIB_VERSION=1
 # Branches no agent may commit onto. One list, so the two guards cannot disagree.
 GUARD_PROTECTED_BRANCHES='main|master|develop'
 
-# read-guard's context-hygiene limits: raw reads above this size are refused
-# unless the call carries an explicit line bound no larger than the cap.
+# read-guard's context-hygiene limits: bytes for a raw read, lines for an explicit
+# `limit`. The rule itself is in read-guard.sh.
 GUARD_READ_MAX_BYTES=65536
 GUARD_READ_MAX_BOUNDED_LINES=2000
 
