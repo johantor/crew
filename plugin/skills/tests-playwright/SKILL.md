@@ -56,7 +56,7 @@ skip mechanism), `test.fail` on a test that should pass, a raised `retries` or t
 - **Mock before you navigate:** `await page.route('**/api/items', (r) => r.fulfill({ json }))`,
   then `page.goto`. To change one field of a real response: `const response = await
   route.fetch(); await route.fulfill({ response, json: { ...(await response.json()), stock: 0 }
-  })`. Stubs copy a real response's shape, and one spec per flow runs against the real backend.
+  })`. Keep one spec per flow against the real backend.
 - **GraphQL** (Optimizely Graph is `/content/v2`): one URL for every query, so route the endpoint
   and branch on the body: `postDataJSON().operationName` when the client sends one, else a
   match on its `query` text (`@optimizely/cms-sdk` sends only `query` and `variables`).
