@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.20.0] - 2026-12-30
+
+### Added
+
+- `/crew:reflect` proposes removing a `CLAUDE.md` rule that a check already enforces or the code shows is wrong (#527).
+
 ## [13.19.0] - 2026-12-30
 
 ### Added

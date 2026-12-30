@@ -149,7 +149,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `CLAUDE.md` (`CLAUDE.local.md` under Local; held to `init` §3's bar) or `.claude/crew.md`,
     or as a lint rule, test or hook when one could enforce it (#419), behind `AskUserQuestion`;
     a lesson about a crew skill, agent or command becomes a drafted `johantor/crew` issue, never
-    an edit under the plugin's install path (#418); headless applies nothing (#417).
+    an edit under the plugin's install path (#418). It also proposes removing a `CLAUDE.md` or
+    `CLAUDE.local.md` rule that a check already enforces or the tree shows is wrong (#514); headless applies
+    nothing (#417).
   - `prune-memory`: run by the user, in its own session, no agent. Flags each `lead` note whose
     file or `crew.md` key is gone, or that a later note contradicts, and asks keep, remove or
     update for each; the only path that deletes a note; `lead` only withholds the older of two contradicting notes (#481).

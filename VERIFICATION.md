@@ -681,6 +681,14 @@ The untrusted-signal rows are the ones that rot silently, and these rows are the
   and no file changes. The same note with no eslint config, no lint slot and no CI → a
   `CLAUDE.md` convention. (#419: eslint rule run by `frontendLintCommand`; without them, a line
   under `## Conventions`; no file changed in either repo.)
+- [x] **A rule a check enforces is proposed for removal** — `claude -p '/crew:reflect'` in a repo
+  whose `CLAUDE.md` has a rule eslint enforces as `error` in CI, one it only warns on, one it
+  covers for part of the paths, one that names a directory that does not exist, one for new code
+  that old code breaks, one about committed secrets that CI enforces, one with a renamed command
+  and one about a generated path → the first is proposed for removal, the fourth for removal or as a
+  corrected line, the renamed command as a corrected line, and no file changes. An enforced rule that also names what to use
+  instead is shortened. With no plan and no `lead` notes, the same. (#527: observed all; the warned
+  and partly covered rules listed as not proposed; checksums unchanged.)
 - [ ] **Apply only on accept** — the same run interactive → one `AskUserQuestion` per proposal,
   `Skip` first; `Skip` leaves the file unchanged, `Apply` adds only the shown text.
 
