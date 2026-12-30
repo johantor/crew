@@ -1,5 +1,5 @@
 ---
-description: "After a run: turns lead's saved notes and the run's plan into proposed edits to the project's CLAUDE.md, .claude/crew.md, lint rules, tests or hooks, and applies only the edits you accept; a lesson about crew itself becomes a drafted crew issue. Headless applies nothing."
+description: "After a run: turns lead's notes and the run's plan into proposed edits to CLAUDE.md, .claude/crew.md, lint rules, tests or hooks, and proposes removing CLAUDE.md rules a check enforces or that are wrong. Applies only what you accept; a crew lesson becomes a drafted issue. Headless applies nothing."
 ---
 
 Given `$ARGUMENTS` (optional: a plan file path, or the `<feature>` of `plan-<feature>.md`):
@@ -15,8 +15,8 @@ as it says.
      and any `attempts:` above 0 show where the run went wrong.
    - **`lead`'s notes**: the directory under `.claude/agent-memory-local/` that holds `lead`'s
      `MEMORY.md`, and the files it links. They hold the `learned:` lines workers handed back.
-   - One missing → go on with the other, and name its path in the report. Both missing → stop.
-     Name each path you tried.
+   - One missing → go on with the other, and name its path in the report. Both missing → name
+     each path you tried and go to step 4, which needs neither.
 2. **Keep only what lasts.** A lesson earns a proposal when it holds on the next run in this
    project. A commit SHA, a path or version that only one run touched, and a note about this
    run's state go under *Not proposed*.
@@ -45,12 +45,27 @@ as it says.
      event. Nothing runs it → propose the convention instead.
    - Each proposal names the file, the heading or key it goes under (an existing one, or a new
      one), the exact text to add or the exact text it replaces, and the note line it came from.
-4. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the
+4. **Find rules the project no longer needs.** Read `CLAUDE.md`, and `CLAUDE.local.md` when
+   it exists, rule by rule: every session pays to read them. Neither exists → skip this step and
+   say so. Propose removing a rule only when:
+   - a check already enforces all of it: the check covers every path the rule covers, fails on a
+     breach (not a warning the run lets pass), and something runs it, as step 3 lists. Name the
+     check and what runs it. When the rule also says what the check does not (use this instead),
+     propose the shorter line that keeps that part; or
+   - the tree shows it is wrong: a command, path or fact it states is not so. Name the file that
+     shows it. When the rule still holds with the right command or path, propose the corrected line
+     instead. Two things do not make a rule wrong: old code that breaks a rule for new code, and an
+     absent path that is generated or ignored.
+   Such a proposal names the file, the exact text to remove or replace, and the check or file that
+   shows why. Never propose removing a rule that guards against lost data or a leaked secret, nor the
+   `## Crew orchestration` section, which `/crew:init` owns. A rule a check only partly enforces
+   stays: list it under *Not proposed*. Say nothing of the other rules you keep.
+5. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the
    proposal in full. Options: `Skip` first, then `Apply`. Anything but `Apply` → skip it. You
    cannot ask (`operator-voice`) → apply nothing, and report every proposal as not applied.
-5. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read
-   the file again first: when the text a proposal replaces has changed, skip it and say so.
-   Change no other line, and never the plan file or `lead`'s notes.
-6. **Report**: the plan and notes you read, each applied edit (file and one line), each skipped
-   proposal, each drafted crew issue in full, and each lesson under *Not proposed* with its
+6. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read
+   the file again first: when the text a proposal replaces or removes has changed, skip it and say
+   so. Change no other line, and never the plan file or `lead`'s notes.
+7. **Report**: the plan and notes you read, each applied edit (file and one line), each skipped
+   proposal, each drafted crew issue in full, and each lesson or rule under *Not proposed* with its
    reason. Name the changed files for the user to commit.
