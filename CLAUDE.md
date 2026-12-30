@@ -234,7 +234,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     Pagers and `tail -f` are refused for every session, since they never end.
     An unexpected exit (not 0 or 2) becomes a block through an `EXIT` trap.
   - `read-guard.sh`: raw reads over 64 KiB; an explicit `limit` ≤ 2000 lines passes, and so does an
-    image, matched by extension.
+    image or a PDF, matched by extension.
   - `gitdir-guard.sh`: exit 2 for an Edit/Write inside `.git/` by any `crew:` agent, case-blind,
     path through `guard_posix_path` first (`lead` keeps `.git/info/exclude`, which `/crew:init`
     writes). The only Edit/Write refusal: the crew has no write lanes (AGENTS.md, "Why the crew
