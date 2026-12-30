@@ -1,6 +1,6 @@
 ---
 name: how
-description: "Explain how part of the codebase works. Use for \"how does X work\", a walkthrough before you change an area, and placement questions (\"where should this live\", \"which module owns this\", \"is this the right layer\"): architecture, runtime flow, a mental model to work from."
+description: "Explain how code in this repo works. Use for any question that asks how a part of it works, even a small one: \"how does X work\", \"walk me through Y\", a tour before you change an area; and for placement: \"where should this live\", \"which module owns this\", \"is this the right layer\"."
 ---
 
 # How
