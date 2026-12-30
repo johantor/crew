@@ -477,8 +477,7 @@ fi
 #     its frontmatter preloads is in the window on every run, so the repo measures
 #     what it preaches to workers (`context-discipline`). The number is always
 #     reported; an agent may also declare `loaded-lines-cap: <n>` to fail CI past
-#     a chosen budget, so raising it is a visible frontmatter edit rather than
-#     silent creep. See AGENTS.md, "Prompt design rationale".
+#     a chosen budget. At the cap, trim: AGENTS.md, "Validating changes".
 #
 #     Unresolvable skill refs are §2g's failure: skipped here, so one typo yields
 #     one error.
@@ -561,7 +560,7 @@ while IFS= read -r agent; do
       if [ "$footprint" -le "$cap" ]; then
         ok "$agent loaded footprint $footprint within its cap of $cap"
       else
-        err "$agent loaded footprint $footprint exceeds its 'loaded-lines-cap: $cap' (agent $agent_lines + skills $skill_lines); trim the prompt (AGENTS.md, 'Prompt design rationale') or raise the cap deliberately in its frontmatter"
+        err "$agent loaded footprint $footprint exceeds its 'loaded-lines-cap: $cap' (agent $agent_lines + skills $skill_lines); trim the prompt rather than raise the cap (AGENTS.md, 'Validating changes', §12)"
       fi
       ;;
   esac
