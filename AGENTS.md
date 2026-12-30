@@ -334,8 +334,9 @@ What the lockstep sections protect:
 - **§11**: `init.md` §1's `- **Slot** (`key`) —` bullets and `.claude/crew.md`'s keys agree both
   ways, paired on the key.
 - **§12**: the always-loaded footprint (agent + preloaded skills) is reported; an agent may set
-  `loaded-lines-cap` (today `lead`) so growth is a visible frontmatter edit. An unparseable
-  cap or unreadable file fails rather than counting zero.
+  `loaded-lines-cap` (today `lead`). The cap leaves room, so a small addition does not touch it; at
+  the cap, trim back to about 600 by the test in *Prompt design rationale* instead of raising it.
+  An unparseable cap or unreadable file fails rather than counting zero.
 - **§13**: a plugin-bundled MCP server's tools are `mcp__plugin_<plugin>_<server>__…`, so every
   bare `mcp__<key>` grant needs its plugin form and vice versa, matched by suffix. Tool-scoped
   grants and a bare `mcp__*` are rejected; hosted connectors (`mcp__claude_ai_Figma`) are exempt.
