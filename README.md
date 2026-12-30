@@ -109,6 +109,30 @@ allowing all Bash, since `start` runs any command it is given. The site runner's
 `.claude/crew.md`. A passed gate is cached in `/tmp/crew-gate-cache` by working tree; clear it
 after a toolchain change.
 
+**A result a script can read.** Put `result: json` on its own line in the prompt, and the run's last
+line says how it ended:
+
+```
+crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[]}
+```
+
+| `outcome` | Meaning |
+|---|---|
+| `go` | Every step is committed and the review gate returned GO. |
+| `no-go` | The gate returned NO-GO and `lead` stopped trying; `blocking` says why. |
+| `blocked` | Something needs you; `question` says what. |
+| `ungated` | The work is finished, but the full gate did not run on it: a small change, a debt fix or an audit. |
+
+`not_run` lists the checks that did not run, such as a visual review with no browser. Read it even on
+`go`. A crash or a run out of turns prints no result, so treat a missing or unreadable line as a
+failure:
+
+```sh
+outcome=$(claude -p --agent crew:lead -- "$PROMPT" | tail -n 1 |
+  sed -n 's/^crew-result: //p' | jq -r .outcome)
+[ "$outcome" = go ]
+```
+
 </details>
 
 ### Plan mode

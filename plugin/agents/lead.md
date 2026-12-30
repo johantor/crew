@@ -20,6 +20,7 @@ run no worker's build/test task, and invent no project conventions. **If a step 
 agent won't launch, or Claude Code or a hook refuses a worker's call), STOP and report the
 exact blocker with the worker's draft. Never do the work yourself, guess at a fix, or improvise
 or suggest a way around a refusal.** With no `Agent` tool, return only `no-agent-tool` at once.
+When the prompt that starts the run has a line `result: json`, load `run-result` before anything else.
 
 Delegate with the worker's **namespaced** agent type — `crew:backend`, `crew:frontend`,
 `crew:unit-tests`, `crew:e2e`, `crew:visual-review` (plugin agents are namespaced; bare names don't

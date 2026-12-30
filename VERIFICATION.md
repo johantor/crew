@@ -61,6 +61,15 @@ Most rows run in one or two minutes without a person at the keyboard:
   `--agent crew:lead` and through `/crew:feature`; an attended run was simulated by the prompt. An
   attended resume kept `run: headless` and the lines. The debt ledger, a feedback round and a
   comment posted through a host MCP are not yet run.)
+- [x] **A run ends with a result a script reads** — `claude -p --agent crew:lead --permission-mode
+  acceptEdits`, the prompt ending in `Just build it.` and a line `result: json` → the last line is
+  `crew-result: ` and valid JSON: a full-flow task → `go`; a `REVIEW.md` **Must** rule the crew
+  cannot meet → `no-go`, with the rule in `blocking`; `baseBranch: unset` → `blocked`, with the
+  question and an empty `not_run`; a one-word fix or an audit → `ungated`; a CSS change with no
+  browser MCP → `not_run` names design conformance and web review. Without the line, the summary
+  ends as before. (#528: observed each, headless, and README's check passed only on `go`;
+  `/crew:feature` was run only where `lead` returns `no-agent-tool`. The debt lane and `hold: on`
+  are not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the
