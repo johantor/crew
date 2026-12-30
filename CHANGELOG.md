@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.19.0] - 2026-12-30
+
+### Added
+
+- Workers report each choice the plan left open in a `decided:` line, and `lead` lists them in the run summary. The plan says whether the run was `headless` or `attended`; after a headless run with a plan, `/crew:pr` posts them as a PR comment (#526).
+
 ## [13.18.5] - 2026-12-30
 
 ### Fixed

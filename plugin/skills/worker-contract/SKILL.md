@@ -40,6 +40,12 @@ to its tool.
   it out. Never report a step complete when you stopped short of it, and never let silence read
   as "all green". If the task is larger than one clean pass, stop at a safe boundary (a
   coherent, self-consistent change) and hand back the rest the same way; `lead` resumes it.
+- **Report each choice the plan left open** in a `decided:` line: what you chose, what you
+  rejected, and why. The bar: a reviewer could reasonably have wanted the other one, because it
+  changes behavior, what a visitor or editor sees or reads, a contract, stored data or a
+  dependency (retry on a 4xx or not). A name, the
+  code's layout, or a choice your step or the repo's own pattern settles is not one. Leave the
+  line out when there is none.
 - **A server you expected but cannot see** may only be deferred: MCP tools can load on demand, so
   if you have `ToolSearch`, search for it (the server's name, e.g. `mssql`) before you call it
   missing. Still none: it may be absent, or installed under a key your `tools:` does not grant

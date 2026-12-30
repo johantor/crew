@@ -46,8 +46,8 @@ as it says.
    - Each proposal names the file, the heading or key it goes under (an existing one, or a new
      one), the exact text to add or the exact text it replaces, and the note line it came from.
 4. **Ask** with `AskUserQuestion`, one question per proposal and at most four per call. Show the
-   proposal in full. Options: `Skip` first, then `Apply`. Anything but `Apply` → skip it. No
-   `AskUserQuestion` (a headless run) → apply nothing, and report every proposal as not applied.
+   proposal in full. Options: `Skip` first, then `Apply`. Anything but `Apply` → skip it. You
+   cannot ask (`operator-voice`) → apply nothing, and report every proposal as not applied.
 5. **Apply** each accepted proposal with `Edit`, or `Write` when its file does not exist. Read
    the file again first: when the text a proposal replaces has changed, skip it and say so.
    Change no other line, and never the plan file or `lead`'s notes.

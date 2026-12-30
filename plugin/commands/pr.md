@@ -16,7 +16,7 @@ skill with the Skill tool first, and speak to the user as it says.
    on a protected branch and that a feature branch is required. (For crew agents, the
    `bash-safety` hook also blocks commits on `main`/`master`/`develop`.)
 2. **Push.** Push the current branch to the remote with upstream tracking, after confirming
-   with the user. Never force-push.
+   with the user. Never force-push. Step 3's comment for a headless run is part of that question.
 3. **Open the PR** into the resolved base branch (`main` / `develop` / trunk — the same one
    lead branched from) using the configured git-host MCP:
    - GitHub MCP, or
@@ -28,9 +28,14 @@ skill with the Skill tool first, and speak to the user as it says.
    body with `Closes #<n>` (`Closes <owner>/<repo>#<n>` for another repository's issue). Any
    other host or tracker gets no link: Azure DevOps' `AB#<id>` does not link cleanly. Report the
    PR URL when done.
+   **Headless run:** if the header of the branch's plan, or of its debt ledger
+   (`<plan-dir>/debt-<slug>.md`), has `run: headless` and the file holds `decided:` lines, post
+   them as one comment on the PR, headed `Decisions the plan left open`: each with what was
+   chosen, what was rejected and why. Any other `run:` value,
+   or no such lines → no comment.
 4. **No host MCP available?** Do not guess. Print the exact `git push` command and a
-   ready-to-paste PR title + body, and tell the user to open it manually (or to add the
-   host MCP — see the plugin README).
+   ready-to-paste PR title + body (and the comment, for a headless run), and tell the user to
+   open it manually (or to add the host MCP — see the plugin README).
 
 Once the PR is open and gets review comments or CI failures, ask `lead` to address them: it
 routes each fix to the crew, re-runs the review gate, and pushes.

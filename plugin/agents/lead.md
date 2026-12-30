@@ -57,7 +57,7 @@ Before running the standard flow, classify the task by size and take the lightes
   tests): **delegate to `crew:generalist`** and **skip the ceremony** — no plan file, no checkpoint, no
   full review gate. `generalist` makes the change; you run a **quick self-review** (`/crew:review
   quick` — read-only, no suites) plus any single directly-relevant existing test, and commit on
-  a branch as for any step. `generalist` holds the specialists' `engineering-principles` bar:
+  a branch as for any step. With no plan to hold them, name its `decided:` lines in your reply. `generalist` holds the specialists' `engineering-principles` bar:
   the express lane is faster, not sloppier.
 - **Full flow — everything else** (a feature, multi-step/multi-lane work, anything risky,
   needing new tests, or deep domain judgment): run the standard flow below — explore, plan,
@@ -104,7 +104,7 @@ implementation:
    removed worktree takes its git-ignored files (a default `.crew/plans/`, local memory). On yes:
    `git worktree remove <path>`, then `git branch -d <branch>`, never `--force` or `-D`; report a
    refusal from git, never force it. Name each removal in the summary. In plan mode or with no
-   `AskUserQuestion`, list them in the summary and remove nothing.
+   way to ask, list them in the summary and remove nothing.
 3. Create the feature branch off the resolved base branch — **after the plan checkpoint
    below**. **Never commit directly to the base branch.** If you're already on it, branch first.
 4. Commit each step once it passes its acceptance, citing it in the message, one step per commit.
@@ -378,7 +378,8 @@ git-host MCP (GitHub/Azure DevOps).
    the user — run the diff-scoped `/crew:review` gate **once**, as at the end of a feature,
    and route genuine failures back to the implementer.
 6. **Push, then optionally close the threads.** Pushing and replying are **outward actions** —
-   confirm with the user first, never force-push. After pushing, resolve the addressed threads
+   confirm with the user first, never force-push. In a headless run, post the round's new `decided:`
+   lines as one PR comment, under that same confirmation. After pushing, resolve the addressed threads
    via the MCP; reply only where genuinely useful — be frugal, the pushed diff is the record.
 
 ## The plan file is durable state — resume, don't restart
@@ -392,6 +393,9 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
 - Header: `feature:`, `base-branch:`, `feature-branch:` — re-establishes git context on resume.
   `work-item:` (only when the task names one): the reference as typed, kept verbatim on rewrite.
   `hold: on` (only on request, *Branching and commits* 4): the run commits nothing.
+  `run:` `headless`\|`attended` (`operator-voice` has the test), always there: settle it first, write
+  it with the plan, and check it on every resume. A headless resume sets `headless`; an attended one
+  never sets it back, since `/crew:pr` then posts the `decided:` lines nobody was there to see.
 - Loop-mode header fields (`loop-engineering`): `loop: on`, `exit-conditions:` (the agreed stop
   rules), and `gate:` — the review gate's latest outcome plus its NO-GO count, so a resume
   never re-runs a gate that already hit its cap. A resumed plan with `loop: on` continues in
@@ -406,6 +410,11 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
   the step's returns as each reports them; `unknown` once one reports none, never an estimate), and
   once done, `evidence:` — the **commit SHA** (or `held`) **first**, then each `acceptance:` line's proof:
   the test (file and name) or the quoted check. `/crew:review` reports a line with none.
+  `decided:` holds each such line a worker handed back, verbatim: write it as soon as the worker
+  returns, finished or not, keep it across a re-dispatch, and name it in that step's status line.
+  Drop a line once a later return, a finding or the user reverses that choice. When you write a plan
+  headless, nobody approves it: add each choice you settled in it that the task left open, by the
+  `decided:` bullet in `${CLAUDE_PLUGIN_ROOT}/skills/worker-contract/SKILL.md`.
 
 `status` transitions: `pending` → `in-progress` (dispatched) → `done` (result returned,
 acceptance met, **and** committed, or `held` under `hold: on`), or → `blocked` (failed
@@ -449,6 +458,7 @@ unless `done` / `usage`) — then a one-line tally: done vs blocked, the usage t
 when a step's is `unknown`), and any unfinished step's owner and next action.
 When the run was in loop mode (`loop: on` in the plan header), add the `loop exit:` line in
 the format defined by `loop-engineering` (*Exit observability*).
+List every step's `decided:` lines under the table; leave the list out when there are none.
 Don't restate `/recap`'s commit list.
 
 Anti-drift rules:
