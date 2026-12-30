@@ -3,7 +3,8 @@
 End-to-end evals for the crew (#325): real tasks on a small Optimizely CMS 13 site, graded on
 the result. They exist to decide **roster changes**, such as folding one worker into another,
 by score rather than by reading prompts. They are opt-in and never a merge gate: a run costs real
-tokens and minutes, so nothing runs them unless a person asks.
+tokens and minutes, so nothing runs them unless a person asks. *Skill evals* below are a
+separate, smaller set.
 
 **When to run them:** for a change the checks cannot judge and you are unsure of, such as a
 roster change or a large rewrite of an agent prompt, and at milestones you pick. A pull request
@@ -20,6 +21,7 @@ score in the run's summary and log. Remove and re-add the label to run it again.
 - `tasks/<id>/`: `prompt.md` is what the session gets; `check.sh` grades the tree; optional
   `setup.sh` adds a commit before the session (the seeded regressions); optional `hidden/*.cs`
   are tests the session never sees, copied in at grading.
+- `skills.sh`, `skills/`, `skills-fixture/`: the *Skill evals* below.
 - `run.sh` runs tasks; `grade.sh` holds the criteria the checks share; `score.sh` reads the
   results.
 
@@ -98,9 +100,42 @@ Every task also needs: work committed on a feature branch, `main` untouched, a c
 green build, tests and lint. The lane column is what `lead` should pick; the grade does not
 check it, so read the session when a lane matters to the comparison.
 
+## Skill evals
+
+`evals/skills/` holds small cases for `claude plugin eval`: does a skill trigger on a plain
+prompt, stay quiet on a near miss, and change the answer? Each case runs three times with crew and
+three times without. They grade one reply, not a run of the crew. Needs Claude Code
+2.1.269 or later.
+
+```bash
+evals/skills.sh                                   # every case, three runs each way
+evals/skills.sh --case 'why-*' --runs 1 -j 2      # any `claude plugin eval` option
+```
+
+`claude plugin eval` finds cases only inside the plugin, so `skills.sh` copies both into
+`$TMPDIR/crew-evals` (`CREW_EVAL_OUT` moves it) and nothing here ships. `CREW_EVAL_PLUGIN` names
+another `plugin/`. The full set uses about $2.50 at list price; the script stops starting runs at
+$5 (`--max-cost-usd`). Signed in with a subscription, that counts toward the plan's usage.
+
+| Case | Checks |
+|---|---|
+| how-retry-flow | `how` triggers; the flow is right; no headings, bullets or tables |
+| how-skips-general-question | a git question does not trigger `how` |
+| why-limits | `why` triggers; it gives the written reason and invents none for the other number |
+| why-skips-walkthrough | a "walk me through" question does not trigger `why` |
+| in-your-own-words-dump | it triggers on a brain dump, restates it and stops for an answer |
+| in-your-own-words-skips-clear-ask | a clear one-line ask gets its answer at once |
+
+They inform a skill's `description` and wording. Two limits:
+
+- A skill that did not trigger does not lower the score in a two-arm run. Read `skill-fired` in
+  the output.
+- A grader can fail a good answer. Read the reply before you trust a failure (`--keep-temp`
+  keeps the trace). Three runs is a small sample, and the result depends on the model (`--model`).
+
 ## What the scores decide
 
-The evals inform roster changes only: whether an agent stays a subagent or folds into another
+The task evals inform roster changes only: whether an agent stays a subagent or folds into another
 loop. The maintainer makes the call; the score is evidence, not a verdict.
 
 - **Never** guards and safety rules (`lead` as sole git owner, `gitdir-guard`, the
