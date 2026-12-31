@@ -301,9 +301,15 @@ This repo has no app build. Before opening a PR, run what CI runs:
 ```bash
 shellcheck plugin/hooks/*.sh plugin/hooks/lib/*.sh plugin/scripts/*.sh tests/*.sh scripts/*.sh evals/*.sh evals/tasks/*/*.sh evals/skills/*/*.sh
 bash scripts/validate-plugin.sh
+npm ci --prefix .github/claude-code --no-audit --no-fund
+.github/claude-code/node_modules/.bin/claude plugin validate plugin --strict
 bash scripts/check-changelog.sh          # takes the base branch; defaults to main
 for t in tests/*.test.sh; do bash "$t"; done
 ```
+
+`claude plugin validate` is Claude Code's own check of the manifest, `hooks.json` and frontmatter.
+It passes an unquoted `: ` in a frontmatter value, which §14 catches. It needs no login.
+`.github/claude-code/` pins its version, and Dependabot bumps it once a month.
 
 `check-changelog.sh` is the one diff-based check, which is why it takes a ref and lives outside
 the tree-only `validate-plugin.sh`.
