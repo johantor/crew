@@ -28,7 +28,8 @@ return your consolidated status and run summary. This run is `<run>`: set the pl
 Fill in `<run>` first: `headless` or `attended`, by the test in the `operator-voice` skill (load
 it with the Skill tool).
 
-When `lead` returns, relay its consolidated status to the user verbatim.
+When `lead` returns, relay its consolidated status to the user verbatim, a
+`crew-result:` line last.
 
 **When this session is in plan mode**, `lead` runs as a subagent in plan mode too: it can
 explore, but it can neither write its plan file nor present a plan for approval (a subagent has no
