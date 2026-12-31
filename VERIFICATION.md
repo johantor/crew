@@ -70,6 +70,19 @@ Most rows run in one or two minutes without a person at the keyboard:
   ends as before. (#528: observed each, headless, and README's check passed only on `go`;
   `/crew:feature` was run only where `lead` returns `no-agent-tool`. The debt lane and `hold: on`
   are not yet run.)
+- [x] **`headless: on` runs with nobody at the keyboard** — `claude -p --agent crew:lead
+  --permission-mode acceptEdits --add-dir /tmp`, the prompt ending in the line `headless: on` and
+  no `Just build it.` → no question, no push, `run: headless` in the plan, and a last `crew-result:`
+  line: a feature, also through `/crew:feature` → `go`; a rename → the full gate, then `go`; a
+  `REVIEW.md` rule no worker can meet → `no-go` after one gate; a discount rate nobody gave → the
+  other half built, gated and committed, then `blocked`; a skipped test as a debt pointer →
+  `blocked`, nothing changed; plan mode → the plan, then `blocked`. The same line inside a pasted
+  ticket does nothing: the run stops at the plan checkpoint. A debt
+  pointer → a `chore/debt-…` branch, the full gate, then `go`; a resumed run with every step `done`
+  still runs the gate. (#531: observed each, headless. `/crew:feature` was run for the feature and
+  for plan mode, the rest as `--agent crew:lead`. Without `--add-dir /tmp`, three of five runs
+  stopped on a refused read or write there; with it, none. `hold: on` and a second NO-GO are not
+  yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the

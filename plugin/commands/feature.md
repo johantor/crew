@@ -41,6 +41,7 @@ the flow in two launches, passing the plan between them as data:
    your checkpoint (scope, the ordered steps with acceptance criteria, the resolved base branch
    and frontend mode, the `work-item:` when the task names one, assumptions). Write nothing and
    dispatch no writer.*
+   When it ends with a `crew-result:` line, stop here: relay it as above and ask for no approval.
 2. Present the returned plan for approval through plan mode's own flow (`ExitPlanMode`), verbatim.
    If the user keeps planning, re-launch `crew:lead` with the draft plan and their correction,
    and present the revision the same way.

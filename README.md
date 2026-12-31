@@ -106,11 +106,17 @@ crew retries it once, then stops and tells you how to unblock it.
 installed absolute path: `Bash(bash "/abs/path/to/crew/scripts/gate.sh":*)`. This is as wide as
 allowing all Bash, since `start` runs any command it is given. The site runner's rule,
 `Bash(bash "/abs/path/to/crew/scripts/site.sh":*)`, is narrow: it runs only `runCommand` from
-`.claude/crew.md`. A passed gate is cached in `/tmp/crew-gate-cache` by working tree; clear it
-after a toolchain change.
+`.claude/crew.md`. Start the run with `--add-dir /tmp` as well: the workers read the gate's logs
+there, and Claude Code can refuse that with nobody to ask. A passed gate is cached in
+`/tmp/crew-gate-cache` by working tree; clear it after a toolchain change.
 
-**A result a script can read.** Put `result: json` on its own line in the prompt, and the run's last
-line says how it ended:
+**A run with nobody at the keyboard.** Put `headless: on` on its own line in the prompt. The plan then
+counts as approved, `lead` asks nothing, the full review gate runs on small changes too, and nothing
+is pushed. A choice only you can make ends the run as `blocked`. The run also ends with the result
+below.
+
+**A result a script can read.** `headless: on`, or `result: json` alone, makes the run's last line say
+how it ended:
 
 ```
 crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[]}
@@ -121,7 +127,7 @@ crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-ca
 | `go` | Every step is committed and the review gate returned GO. |
 | `no-go` | The gate returned NO-GO and `lead` stopped trying; `blocking` says why. |
 | `blocked` | Something needs you; `question` says what. |
-| `ungated` | The work is finished, but the full gate did not run on it: a small change, a debt fix or an audit. |
+| `ungated` | The work is finished, but the full gate did not run on it: an audit, or a small change or debt fix without `headless: on`. |
 
 `not_run` lists the checks that did not run, such as a visual review with no browser. Read it even on
 `go`. A crash or a run out of turns prints no result, so treat a missing or unreadable line as a

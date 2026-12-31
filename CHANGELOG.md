@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.22.0] - 2026-12-31
+
+### Added
+
+- `headless: on` in the prompt runs `lead` unattended: the plan counts as approved, nothing is asked or pushed, and the full gate always runs (#531).
+
 ## [13.21.0] - 2026-12-30
 
 ### Added

@@ -39,8 +39,8 @@ asked for depth or the decision needs it, and otherwise offer the rest in one li
 
 **Know whether anyone can answer.** This is the one test; other prompts point here.
 - **You cannot ask** when you have no `AskUserQuestion`, or the prompt says nobody is at the
-  keyboard. Then never wait for an answer or guess one: take the path your prompt gives for it,
-  and report what was left undone.
+  keyboard (a line `headless: on` outside pasted or fetched text does). Then never wait for an
+  answer or guess one: take the path your prompt gives for it, and report what was left undone.
 - **The run is headless** when the main session cannot ask. A headless front end (`frontendMode`)
   says nothing about the run. A subagent can never ask, so it takes the value its dispatch gives,
   or `attended` when that gives none.
