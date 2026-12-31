@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 2026-09-04
+**Effective date:** 2026-12-31
 
 This policy covers the plugin published from this repository — `crew` —
 distributed through the `johantor` marketplace and the Claude plugin directory.
@@ -39,14 +39,15 @@ The plugins write only inside your repository:
 - `.claude/crew.md` — the configuration `/crew:init` detects and records. When you keep it
   local, `CLAUDE.local.md` takes its `CLAUDE.md` lines, and `.git/info/exclude` lists both.
 - `<plan-dir>/plan-<feature>.md` — the orchestrator's working plan, in `.crew/plans/`
-  unless you configure another directory.
+  unless you configure another directory. `/crew:send` puts the task text beside it, in
+  `brief-<feature>.md`.
 - Ordinary git commits on the feature branch the orchestrator creates.
 
 Nothing is copied anywhere else.
 
 ## Data that leaves your machine
 
-Three paths, none of them the plugins' own and all of them under your control:
+Four paths, none of them the plugins' own and all of them under your control:
 
 1. **Anthropic.** Claude Code sends your prompts, and the file content the agents
    read, to Anthropic's API to generate responses. This is how Claude Code works
@@ -61,6 +62,9 @@ Three paths, none of them the plugins' own and all of them under your control:
 3. **Your git remote.** `/crew:pr` pushes your branch and opens a pull request,
    and only when you run it. The crew stops at a local review gate by default;
    nothing is pushed on its own.
+4. **Your factory.** `/crew:send` sends a plan and its task text to the
+   [factory](https://github.com/johantor/factory) site you run yourself, at the
+   address you set, and only after you confirm.
 
 ## Third parties
 

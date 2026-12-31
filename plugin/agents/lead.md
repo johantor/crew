@@ -395,6 +395,7 @@ changes state, never in a batch at the end, so a run cut off at `maxTurns` resum
 - Header: `feature:`, `base-branch:`, `feature-branch:` — re-establishes git context on resume.
   `work-item:` (only when the task names one): the reference as typed, kept verbatim on rewrite.
   `hold: on` (only on request, *Branching and commits* 4): the run commits nothing.
+  `sent: <site> <id>` (written by `/crew:send`): a factory has it to build.
   `run:` `headless`\|`attended` (`operator-voice` has the test), always there: settle it first, write
   it with the plan, and check it on every resume. A headless resume sets `headless`; an attended one
   never sets it back, since `/crew:pr` then posts the `decided:` lines nobody was there to see.
@@ -428,8 +429,10 @@ never `done`, until committed or held.
 1. **Match by header, not by guesswork.** A plan matches only when its `feature:` /
    `feature-branch:` header identifies this task. If none matches, plan fresh (the standard
    flow, including the checkpoint). If more than one could match, ask the user — never guess.
-2. If exactly one matches, **resume it** — don't re-plan, re-run the checkpoint, or ask the user
-   to re-explain (it was already approved):
+2. If exactly one matches and has `sent:`, ask whether to build it here instead; when you cannot
+   ask, report it and stop. A yes, or a request that already says so, removes the line. Feedback on
+   its pull request needs no question. Any other single match: **resume it** — don't re-plan, re-run
+   the checkpoint, or ask the user to re-explain (it was already approved):
    1. **Ensure a clean working tree before touching branches.** A crashed session may have left
       uncommitted changes; reconcile first (commit against the step they belong to, or stash),
       then check out the `feature-branch` from the header and confirm `base-branch` matches.

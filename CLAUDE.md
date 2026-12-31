@@ -92,8 +92,8 @@ The crew's guard hooks bound what a worker can do: only `lead` touches git in th
 outside it that `lead` launches is told to run none), no agent commits on
 the base branch, no agent writes inside `.git/`, `lead` checks each worker's changed files
 against its plan step, file-mutating Bash is refused so a write cannot skip the Edit/Write hooks,
-and destructive shell commands are refused. Nothing is pushed and no pull request is opened on its own — `/crew:pr` is the only
-path out of the machine, and the user invokes it.
+and destructive shell commands are refused. Nothing leaves the machine on its own: `/crew:pr` pushes
+and opens the pull request, `/crew:send` sends a plan to the user's own factory, and the user invokes both.
 
 ## Map
 
@@ -127,6 +127,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `feature`, `review` (GO/NO-GO gate; dispatches `security-review`, `web-review` and
     `visual-review`; reads the branch's plan and warns on an `acceptance:` line with no proof in
     `evidence:`, #345), `pr` (the only push/PR path).
+  - `send`: run by the user, in its own session, no agent. Sends a plan with only `pending` steps to
+    a factory site through `scripts/factory.sh`, behind `AskUserQuestion` (headless sends nothing),
+    and adds `sent:` to the plan's header, so `lead` does not build it here too (#511).
   - `feature` launches `lead`, except from a `--agent crew:lead`
     session, where `lead` runs the flow in place (#350). A launched `lead` with no `Agent` tool
     returns `no-agent-tool`, and the command then reads `lead.md` and runs it in place (#349).
@@ -164,7 +167,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   - `lead`'s preloads: `context-discipline`, `loop-engineering`, `operator-voice` and
     `review-gate`, which `/crew:review` loads too, since a standalone run never sees `lead.md`.
     `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
-    `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`. It also holds the one test for whether a run is headless and
+    `pr`, `send`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`. It also holds the one test for whether a run is headless and
     whether anyone can be asked; every other prompt points there, so change it only there.
   - `headless-run`: loaded by `lead` when the prompt has a line `headless: on`. It holds the
     unattended rules, which win over `lead.md`, and loads `run-result`; with a `proof-dir:` line it
@@ -295,11 +298,16 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   `_CLIENT_SECRET`; the secret and token reach `curl` on stdin, never argv or stdout. Exit 2
   bad argument (nothing sent), 3 not configured, 4 token request, 5 query, each naming the HTTP
   status only. Run by `/crew:triage` on `app-insights=`.
+- `scripts/factory.sh repo <address> [<name>] | send <repo> <plan> <task> [<work item>]` — the factory site's
+  client, run by `/crew:send`. `CREW_FACTORY_URL` and `_KEY`; the key reaches `curl` on stdin. The
+  site lists names only, so `repo` reads address, base branch and tracker from
+  `${FACTORY_HOME:-~/.factory}/repos/*/factory.yml`, and only for a localhost site. Exit 2 bad argument, 3 not configured, 4 no answer or key refused,
+  5 no single match, 6 plan refused, with the site's reason.
 - `tests/` — a guard is `stdin JSON → exit 0/2`: assert allow/block plus a stderr substring.
   Exceptions: `format` asserts its stderr
   report through fake tools, `dispatch-denied` asserts its stdout JSON with `jq`,
   `plan-guard` uses real agents, then fixtures via `CREW_AGENTS_DIR`, `gate` runs the script, and
-  `site` and `appinsights` run their scripts on a fake `curl`. Every validator section has
+  `site`, `appinsights` and `factory` run their scripts on a fake `curl`. Every validator section has
   a negative fixture and a silent control (assert on the FAIL message).
   `release.test.sh` builds real git history.
 
@@ -309,7 +317,7 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
   §"The plan file is durable state" — header `feature:`/`base-branch:`/`feature-branch:`, plus
   `work-item:` when the task names a ticket (verbatim; on a GitHub PR, `/crew:pr` closes a GitHub
   issue from it), `hold: on` when the user asked for no commits (steps go `done` with `held`
-  for the SHA; `/crew:pr` stops), `run:` `headless` or `attended` (always there, and once
+  for the SHA; `/crew:pr` stops), `sent:` once `/crew:send` sent it, `run:` `headless` or `attended` (always there, and once
   `headless` it stays so; `/crew:feature` passes it to the `lead` it launches) + loop fields (`loop:`, `exit-conditions:`, `gate:`);
   steps carry `id:`/`status:`/`depends-on:`/`acceptance:`/`mechanism:`/`worker:`/`attempts:`/
   `usage:`/`evidence:`/`decided:`, plus `agent-id:` while in flight (cleared when the step leaves `in-progress`). The `steer-token:`

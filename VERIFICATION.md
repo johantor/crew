@@ -92,6 +92,16 @@ Most rows run in one or two minutes without a person at the keyboard:
   run keeps the before file it finds and adds the after. (#532: observed each, headless, with
   Playwright's server; the pictures matched their captions. Chrome DevTools' server, and a picture
   that shows a secret or a defect, are not yet run.)
+- [x] **`/crew:send` hands a plan to the factory, once** — a plan with only `pending` steps, and the
+  factory's site running with this repository in its settings → after a yes, one item in its queue
+  with the plan, the task text and the work item's number, and `sent:` in the plan's header. Nobody
+  to ask → nothing sent. A step that is `done`, a local commit on the base branch, another
+  `baseBranch` in the factory, no `.claude/crew.md` on the remote, or a repository the factory does
+  not know → nothing sent, with the reason. A plan with `sent:` goes again only on request, and
+  `lead` asks before building it here, unless the request already says to. A `headless: on` run with the plan in place builds it from
+  its first step without planning again. (#533: observed each, headless, against the site and queue
+  code of factory 0.12.0 with a worker that starts nothing; the yes was simulated by the prompt.
+  Plan mode, a site on another computer and a full factory run are not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the
