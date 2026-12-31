@@ -1,6 +1,6 @@
 ---
 name: run-result
-description: "The machine-readable last line of a crew run: go, no-go, blocked or ungated, and the checks that did not run. Load when the prompt that started the run has a line `result: json`; not for standalone use."
+description: "The machine-readable last line of a crew run: go, no-go, blocked or ungated, and the checks that did not run. Load when the prompt that started the run has a line `result: json` or `headless: on`; not for standalone use."
 ---
 
 # Run result
@@ -24,8 +24,8 @@ run.
    work uncommitted.
 3. `go`: every step is `done` and committed, and the full review gate returned GO on the branch as
    it stands. A commit after that GO needs a new one.
-4. `ungated`: the work is finished, but no full gate ran on it: the express lane, the debt lane, an
-   audit, or nothing to change. Never report this as `go`.
+4. `ungated`: the work is finished, but no full gate ran on it: an audit, nothing to change, or the
+   express or debt lane without `headless: on`. Never report this as `go`.
 
 **The other keys** are always there:
 

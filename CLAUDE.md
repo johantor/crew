@@ -166,7 +166,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `operator-voice` is also loaded by every command that talks to the user (`init`, `review`,
     `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`. It also holds the one test for whether a run is headless and
     whether anyone can be asked; every other prompt points there, so change it only there.
-  - `run-result`: loaded by `lead` when the prompt has a line `result: json`. It holds the
+  - `headless-run`: loaded by `lead` when the prompt has a line `headless: on`. It holds the
+    unattended rules, which win over `lead.md`, and loads `run-result` (#510).
+  - `run-result`: loaded by `lead` when the prompt has a line `result: json`, or by `headless-run`. It holds the
     `crew-result:` last line and its schema, which README's *Headless runs* shows to script authors.
     Change both together (#509).
   - Debt lane, loaded on demand by `lead`: `debt-lane`, which loads `debt-taxonomy` and the
@@ -324,8 +326,8 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
 - `omitClaudeMd: true` only on `incident-triage` and `visual-review` (read-only, fully briefed). Never on an
   implementer: the project's `CLAUDE.md` holds its conventions. Not on `debt-scout` either: the
   project's `CLAUDE.md` may carry the debt policy section it has to honor.
-- `lead` has a `loaded-lines-cap` (AGENTS.md, §12). Skills it loads on demand (`debt-lane`, `run-result`)
-  do not count.
+- `lead` has a `loaded-lines-cap` (AGENTS.md, §12). Skills it loads on demand (`debt-lane`, `headless-run`,
+  `run-result`) do not count.
 
 ## Gotchas
 
