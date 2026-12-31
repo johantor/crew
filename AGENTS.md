@@ -308,7 +308,8 @@ for t in tests/*.test.sh; do bash "$t"; done
 ```
 
 `claude plugin validate` is Claude Code's own check of the manifest, `hooks.json` and frontmatter.
-It passes an unquoted `: ` in a frontmatter value, which §14 catches. It needs no login.
+It passes some broken `description` values, such as an unquoted `: `, which §14 catches. It needs
+no login.
 `.github/claude-code/` pins its version, and Dependabot bumps it once a month.
 
 `check-changelog.sh` is the one diff-based check, which is why it takes a ref and lives outside
@@ -348,7 +349,8 @@ What the lockstep sections protect:
   bare `mcp__<key>` grant needs its plugin form and vice versa, matched by suffix. Tool-scoped
   grants and a bare `mcp__*` are rejected; hosted connectors (`mcp__claude_ai_Figma`) are exempt.
 - **§14**: an unquoted YAML scalar with `: ` drops the whole frontmatter, so a skill never
-  triggers while reading fine to a human. Wrap the value in double quotes.
+  triggers while reading fine to a human. A `description` may also not open with a YAML character,
+  leave a quote open or hold ` #` unquoted. Wrap the value in double quotes.
 - **§15**: the skill listing cuts a skill or command description at about 300 characters, so a
   trigger past the cut never reaches the model. The cap is 300 bytes, one-line values only.
 

@@ -637,7 +637,7 @@ mk_fm_file() {
 d="$(new_repo_foo)"
 mk_fm_file "$d/plugin/agents/prose.md" 'Implements whatever shape it takes: server-side logic and data access.'
 assert_emits "§14 bites on an unquoted description with a colon+space" "$d" \
-  "plugin/agents/prose.md:3 frontmatter 'description' is an unquoted scalar carrying a colon before whitespace"
+  "plugin/agents/prose.md:3 frontmatter 'description' has an unquoted colon before whitespace"
 
 # Commands and skills carry the same hand-written descriptions, so the sweep
 # must reach them too and not just agents/.
@@ -653,7 +653,7 @@ assert_emits "§14 reaches skills/" "$d" "plugin/skills/steer/SKILL.md:3 frontma
 d="$(new_repo_foo)"
 mk_fm_file "$d/plugin/agents/trailing.md" 'Resolves one of the following:'
 assert_emits "§14 bites on a value ending in a colon" "$d" \
-  "plugin/agents/trailing.md:3 frontmatter 'description' is an unquoted scalar carrying a trailing colon"
+  "plugin/agents/trailing.md:3 frontmatter 'description' has an unquoted trailing colon"
 
 # Quoting is the fix the message names, so a quoted value must clear the guard
 # with the same prose in it.
@@ -666,6 +666,35 @@ assert_silent "§14 accepts the same prose once quoted" "$d" "agents/quoted.md:3
 d="$(new_repo_foo)"
 mk_fm_file "$d/plugin/agents/tight.md" 'Routes foo:bar and foo:baz to the right lane.'
 assert_silent "§14 leaves a colon with no space alone" "$d" "agents/tight.md:3 frontmatter"
+
+# A description is prose, so an opening character YAML gives a meaning to is a
+# mistake. One file per shape.
+d="$(new_repo_foo)"
+n=0
+for v in '[unclosed' '{unclosed' '*alias' '&anchor' '@at' '%percent' '`tick' '- dash' '[a, b] then text'; do
+  n=$((n + 1)); mk_fm_file "$d/plugin/agents/open$n.md" "$v"
+done
+mk_fm_file "$d/plugin/agents/unclosed.md" '"never closed'
+mk_fm_file "$d/plugin/agents/after.md" "'quoted' then text"
+mk_fm_file "$d/plugin/agents/block.md" '| text on the same line'
+mk_fm_file "$d/plugin/agents/hash.md" 'Load for a # sign.'
+for i in $(seq "$n"); do
+  assert_emits "§14 bites on an opening YAML character ($i)" "$d" \
+    "plugin/agents/open$i.md:3 frontmatter 'description' has an opening character"
+done
+assert_emits "§14 bites on an unclosed quote" "$d" "plugin/agents/unclosed.md:3 frontmatter 'description' has a quoted string"
+assert_emits "§14 bites on text after a closing quote" "$d" "plugin/agents/after.md:3 frontmatter 'description' has a quoted string"
+assert_emits "§14 bites on text beside a block indicator" "$d" "plugin/agents/block.md:3 frontmatter 'description' has text"
+assert_emits "§14 bites on a # that starts a comment" "$d" "plugin/agents/hash.md:3 frontmatter 'description' has a # after a space"
+
+# The same characters are fine inside quotes, mid-word, or under another key.
+d="$(new_repo_foo)"
+mk_fm_file "$d/plugin/agents/fine1.md" '"[a] # &b and *c*"'
+mk_fm_file "$d/plugin/agents/fine2.md" 'Bumps C#, [links] and *stars* -- all plain.'
+printf -- '---\nname: sample\ndescription: >-\n  Folded: text.\ntools: [Read, Grep]\n---\n' > "$d/plugin/agents/fine3.md"
+assert_silent "§14 accepts YAML characters inside quotes" "$d" "agents/fine1.md:3 frontmatter"
+assert_silent "§14 accepts YAML characters inside plain text" "$d" "agents/fine2.md:3 frontmatter"
+assert_silent "§14 accepts a block scalar and a flow list" "$d" "agents/fine3.md:"
 
 # A staged-but-deleted file is still listed by git ls-files; awk dies on it, and
 # under `set -e` that would end the run before any later section reported.
