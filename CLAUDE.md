@@ -167,7 +167,9 @@ Paths in *Map* are relative to `plugin/`, the directory users install.
     `pr`, `triage`, `reflect`, `prune-memory`) and named by `how` and `why`. It also holds the one test for whether a run is headless and
     whether anyone can be asked; every other prompt points there, so change it only there.
   - `headless-run`: loaded by `lead` when the prompt has a line `headless: on`. It holds the
-    unattended rules, which win over `lead.md`, and loads `run-result` (#510).
+    unattended rules, which win over `lead.md`, and loads `run-result`; with a `proof-dir:` line it
+    also saves proof files for the pull request, screenshots through `visual-review`'s
+    `mode: capture` (#510).
   - `run-result`: loaded by `lead` when the prompt has a line `result: json`, or by `headless-run`. It holds the
     `crew-result:` last line and its schema, which README's *Headless runs* shows to script authors.
     Change both together (#509).

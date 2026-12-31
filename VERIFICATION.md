@@ -83,6 +83,15 @@ Most rows run in one or two minutes without a person at the keyboard:
   for plan mode, the rest as `--agent crew:lead`. Without `--add-dir /tmp`, three of five runs
   stopped on a refused read or write there; with it, none. `hold: on` and a second NO-GO are not
   yet run.)
+- [x] **`proof-dir:` leaves something to look at** — the row above plus a line `proof-dir: <absolute
+  path>`, and a browser MCP started with that folder as its `--output-dir` → the files are in the
+  folder, and `proof` lists each with a caption: a page redesign → before and after at 375px and
+  1280px, and the changed state; an API fix → the requests and responses before and after; a bug →
+  the failing test and the same test passing. A browser server that refuses the folder, or a folder
+  inside the checkout → no file, each missing one in `not_run`, and the outcome unchanged. A resumed
+  run keeps the before file it finds and adds the after. (#532: observed each, headless, with
+  Playwright's server; the pictures matched their captions. Chrome DevTools' server, and a picture
+  that shows a secret or a defect, are not yet run.)
 - [ ] **`in-progress` reset on crash** — a step left `in-progress` by a lost round-trip is
   re-verified against the tree and reset to `pending` if unmet, not trusted as `done`.
 - [ ] **Mechanism reaches the dispatch** — a task whose extension point has one call site in the

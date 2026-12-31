@@ -119,7 +119,7 @@ below.
 how it ended:
 
 ```
-crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[]}
+crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[],"proof":[]}
 ```
 
 | `outcome` | Meaning |
@@ -138,6 +138,20 @@ outcome=$(claude -p --agent crew:lead -- "$PROMPT" | tail -n 1 |
   sed -n 's/^crew-result: //p' | jq -r .outcome)
 [ "$outcome" = go ]
 ```
+
+**Proof for the pull request.** Add a line `proof-dir: /abs/path` next to `headless: on`, naming a
+folder outside the checkout. Crew saves there what a reviewer needs to judge the change without
+running it: screenshots before and after for a UI change, the request and response for an API, the
+output for a command, the failing check and the passing one for a bug. `proof` in the result lists
+each file with a caption. Your script puts those files on the pull request, and only those: a browser
+server can leave its own logs in the folder. A file that could not be made is in `not_run`. Give each
+branch its own empty folder, and have these in place:
+
+- `--add-dir` for the folder, or crew cannot write there.
+- For screenshots and API responses, `runUrl` and `runCommand` in `.claude/crew.md`, plus the browser
+  server's tools, or the command that sends the request, in `--allowedTools`.
+- The browser server's own permission to save there: `--output-dir /abs/path` for Playwright,
+  `--workspace /abs/path` for Chrome DevTools.
 
 </details>
 

@@ -9,7 +9,7 @@ A script reads how this run ended. End the run's **last** message with one line,
 summary and with nothing after it, not in a code fence:
 
 ```
-crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[]}
+crew-result: {"outcome":"go","branch":"feature/cart","plan":".crew/plans/plan-cart.md","blocking":[],"question":null,"not_run":[],"proof":[]}
 ```
 
 Every path that ends the run ends with it, a stop before the plan included. Leave it out of a
@@ -36,10 +36,12 @@ run.
 - `question`: with `blocked`, what a person must answer or do, or the exact refusal; else `null`.
 - `not_run`: one `{"check":"…","reason":"…"}` for each check this change calls for that did not run
   in full, under any outcome: a gate whose command is `unset`, design conformance or web
-  review without a browser MCP or a running site, an item left on a step's `unverified:` line. With
+  review without a browser MCP or a running site, an item left on a step's `unverified:` line, a proof file that could not be made. With
   `ungated`, the review gate is one. Leave out a check whose lane the change did not touch and one
   set to `none`, since the project has no such tool. When `blocked` stopped the run before anything
   was built, the list is empty.
+- `proof`: one `{"file":"…","caption":"…"}` for each proof file you kept (`headless-run`), with its name
+  in the `proof-dir:` folder and a caption that says what to look for; else `[]`.
 
 It is one line of valid JSON: escape quotes, backslashes and newlines inside a string. It may end up
 in a build log, so write no secret value in it.
