@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Self-tests for the release scripts (johantor/crew and johantor/board carry the same suite):
+# Self-tests for the release scripts (johantor/board carries the cases for the first two):
 #   scripts/check-changelog.sh — a change under plugin/ must bump the version. Diff-driven, so
 #     each case builds a throwaway repo with real commits.
 #   scripts/release-notes.sh   — one version's CHANGELOG section, the GitHub Release notes.
+#   scripts/create-release.sh  — tags its own commit, run on a fake `gh`.
 # Assert on the message, not the exit code, so it is clear which check fired.
 # shellcheck source=tests/lib.sh
 # shellcheck disable=SC1090,SC1091
@@ -99,5 +100,39 @@ assert_no_out "notes stop at the next heading" "- initial"
 assert_no_out "1.0.1 does not match the 1.0.10 section above it" "- ten"
 run_notes "$d" 9.9.9
 assert_out "a missing section is an error, not empty notes" "no '## [9.9.9]' section"
+
+# --- The release: this run's commit and version, whatever main holds by now ----
+# A clone checked out at v1.0.0 while origin's main has moved on to v1.1.0: a run that
+# started late. The fake `gh` prints its arguments.
+origin="$(new_gate_repo)"
+old_sha="$(git -C "$origin" rev-parse HEAD)"
+bump "$origin" 1.1.0; gate_commit "$origin" "feat: 1.1.0"
+git -C "$origin" branch -f main work
+new_sha="$(git -C "$origin" rev-parse main)"
+run_dir="$(new_tmpdir)"; git clone -q "$origin" "$run_dir/repo"
+bin="$(new_tmpdir)"; printf '#!/usr/bin/env bash\nprintf "gh %%s\\n" "$*"\n' > "$bin/gh"; chmod +x "$bin/gh"
+run_release() {
+  git -C "$run_dir/repo" checkout -q "$1"
+  _out="$(cd "$run_dir/repo" && PATH="$bin:$PATH" GITHUB_REPOSITORY=o/r GITHUB_SHA="$1" \
+    bash "$REPO_ROOT/scripts/create-release.sh" 2>&1)" || _out="$_out [exit $?]"
+}
+run_release "$old_sha"
+assert_out "a late run tags its own commit" "gh release create v1.0.0 --repo o/r --target $old_sha"
+assert_out "a late run is not marked Latest" "--latest=false"
+assert_out "a late run carries its own notes" "## [1.0.0]"
+run_release "$new_sha"
+assert_out "main's version tags its own commit" "gh release create v1.1.0 --repo o/r --target $new_sha"
+assert_out "main's version is marked Latest" "--latest=true"
+
+git -C "$run_dir/repo" tag v1.1.0
+run_release "$new_sha"
+assert_out "a version that has a tag is skipped" "already exists"
+assert_no_out "a version that has a tag creates no release" "gh release"
+
+bump "$origin" 1.2.0 no; gate_commit "$origin" "feat: 1.2.0"; git -C "$origin" branch -f main work
+git -C "$run_dir/repo" fetch -q origin
+run_release "$(git -C "$origin" rev-parse main)"
+assert_out "a version with no changelog entry warns" "No CHANGELOG entry for v1.2.0"
+assert_no_out "a version with no changelog entry creates no release" "gh release"
 
 finish
