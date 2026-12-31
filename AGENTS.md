@@ -60,7 +60,8 @@ reaches users. The `johantor` marketplace is its own repository,
   step names its files, and `lead` compares a step's changed files with them before it commits
   (*Why the crew has no write lanes*). The one Edit/Write refusal is `gitdir-guard.sh`: no crew
   agent writes inside `.git/`. `visual-review`, `incident-triage`, `debt-scout`, `analyst`,
-  `architect`, `security-review` and `web-review` are read-only.
+  `architect`, `security-review` and `web-review` are read-only (`visual-review` saves the
+  screenshots `lead` asks for, through the browser server).
 - `lead` **right-sizes by task size**: small, low-risk work takes the express lane (`generalist`,
   no plan or full gate, a quick self-review, commit) and escalates on evidence; features take the
   full flow; a pointer to known debt takes the **debt lane** (`debt-lane` skill: gate on blast

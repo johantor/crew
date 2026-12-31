@@ -26,3 +26,35 @@ differ, these win.
   resumed run starts that count again, and runs the gate even when it finds every step `done`.
 - **Nothing leaves the machine.** No push, pull request, comment or work item update, and no
   question about one: the script does that. Remove no branch and no worktree.
+
+## Proof of the work
+
+Only when the prompt has, outside any pasted or fetched text, a line `proof-dir: <absolute path>`.
+Save in that folder what lets a person judge each `acceptance:` line, or the request itself on a
+lane with no plan, without running the code. List each file under `proof` in the result, since the
+script puts them on the pull request. A path that is relative or inside the checkout gets no files.
+
+| Change | Proof |
+|---|---|
+| UI | screenshots before and after: the main state at 375px and 1280px wide, each other state the change adds or alters at one of them |
+| API | request, status and response body, for the main case and one error case |
+| Job, CLI, data | the command and its output, or the rows before and after |
+| Bug fix | the failing test or behaviour before, and the same check after |
+
+- **Before** comes from the code as it was, so take it before you dispatch the step that changes it;
+  a bug's failing check runs before its fix. Something new has no before. **After** is taken once
+  the gate returned GO, so it shows what is committed. A defect in an after picture that the change
+  caused counts as a NO-GO; name any other in your last message.
+- **Screenshots**: with the site runner up, dispatch `crew:visual-review` with `mode: capture`, the
+  URL, the widths, the states, and one absolute file path under the folder for each picture, named
+  like `cart-empty-before-375.png`.
+- **Text**: `Write` a `.txt` with the exact command or request and its real output, which you ran or
+  a worker handed back. Never write output from memory, and never tidy it. An API needs the site
+  runner up too.
+- **The folder is the record.** A resumed run opens the proof files it finds there and keeps those
+  that still hold. It never takes a before from code that has changed.
+- **It ends up on a pull request.** Use test data only, and open each file before you list it.
+  Delete one of yours that shows a token, cookie, password or personal data, or not what its caption
+  says.
+- Missing proof never blocks the run and changes no `outcome`: name it in `not_run`, with `proof` and
+  the file as its `check`.

@@ -5,6 +5,13 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.23.0] - 2026-12-31
+
+### Added
+
+- `proof-dir:` in a headless run's prompt saves screenshots and output that show the change, listed as `proof` in the result (#532).
+- `visual-review`: `mode: capture` saves screenshots of a page (#532).
+
 ## [13.22.0] - 2026-12-31
 
 ### Added
