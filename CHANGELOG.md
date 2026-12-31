@@ -5,6 +5,12 @@ All notable changes to the `crew` plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [13.24.0] - 2026-12-31
+
+### Added
+
+- `/crew:send` sends a plan nobody has started on to your factory, which builds it unattended, after you confirm (#533).
+
 ## [13.23.0] - 2026-12-31
 
 ### Added

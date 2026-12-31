@@ -197,8 +197,8 @@ The crew's guard hooks bound what a worker can do: only `lead` touches git in th
 outside it that `lead` launches is told to run none), no agent commits on
 the base branch, no agent writes inside `.git/`, `lead` checks each worker's changed files
 against its plan step, file-mutating Bash is refused so a write cannot skip the Edit/Write hooks,
-and destructive shell commands are refused. Nothing is pushed and no pull request is opened on its own — `/crew:pr` is the only
-path out of the machine, and the user invokes it.
+and destructive shell commands are refused. Nothing leaves the machine on its own: `/crew:pr` pushes
+and opens the pull request, `/crew:send` sends a plan to the user's own factory, and the user invokes both.
 ```
 
 Fix the worker list and the last line if this project's crew differs (a repo that never uses
