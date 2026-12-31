@@ -36,6 +36,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate plugin manifest & structure
         run: scripts/validate-plugin.sh
+      # Pinned, so a new Claude Code release can only fail the Dependabot PR that bumps it.
+      - name: Install the pinned Claude Code
+        run: npm ci --prefix .github/claude-code --no-audit --no-fund
+      - name: Claude Code's own plugin validator
+        run: .github/claude-code/node_modules/.bin/claude plugin validate plugin --strict
 
   # Diff-based, so it only runs where there is a base branch to diff against —
   # the push-to-main run has nothing to compare and would compare against

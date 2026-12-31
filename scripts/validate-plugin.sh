@@ -690,11 +690,12 @@ done < <(git ls-files 'plugin/agents/*.md')
 #     authoring. No other section here catches it either: they all read
 #     frontmatter key by key with awk rather than parsing the block.
 #
-#     Targeted rather than a real parse: this repo ships no YAML dependency, and
-#     the colon trap is the whole class that a hand-written description hits. A
-#     value that opens with a quote, a block scalar (`|`, `>`), a flow collection
-#     or an anchor/tag indicator has already declared its type, so it is left to
-#     YAML's own rules.
+#     Targeted rather than a real parse: this repo ships no YAML dependency. A
+#     `description` is always prose, so it is held to plain text, a value that
+#     opens and ends with the same quote, or a block scalar; the quoting inside
+#     is left to `claude plugin validate`. Any other key that opens with a quote, a block
+#     scalar, a flow collection or an anchor/tag has declared its type, and is
+#     left to YAML's own rules.
 while IFS= read -r f; do
   # A staged-but-deleted file is still listed here; awk would die on it and take
   # the whole run down under `set -e`, so report it and keep going.
@@ -710,19 +711,34 @@ while IFS= read -r f; do
       val = $0
       sub(/^[A-Za-z][A-Za-z0-9_-]*:[[:space:]]*/, "", val)
       if (val == "") next
-      if (index("\"\047|>[{&*!#", substr(val, 1, 1))) next
+      sub(/[[:space:]]+$/, "", val)
+      first = substr(val, 1, 1)
+      if (key == "description") {
+        why = ""
+        if (index("\"\047", first)) {
+          if (length(val) < 2 || substr(val, length(val)) != first) why = "a quoted string that does not end the line"
+        } else if (index("|>", first)) {
+          if (val !~ /^[|>][-+0-9]*$/) why = "text on the line that opens a block scalar"
+        } else if (index("[]{},&*!%@`#", first) || val ~ /^[-?][[:space:]]/) {
+          why = "an opening character that YAML reads as syntax"
+        } else if (val ~ /[[:space:]]#/) {
+          why = "a # after a space, which starts a comment"
+        }
+        if (why != "") { print FNR " " key " " why; next }
+      }
+      if (index("\"\047|>[{&*!#", first)) next
       # Name the pattern that fired: the two read differently to whoever has to
       # find it, and "colon+space" sends them hunting for a space that a
       # trailing colon does not have.
-      if (val ~ /:[[:space:]]/) print FNR " " key " a colon before whitespace"
-      else if (val ~ /:$/)      print FNR " " key " a trailing colon"
+      if (val ~ /:[[:space:]]/) print FNR " " key " an unquoted colon before whitespace"
+      else if (val ~ /:$/)      print FNR " " key " an unquoted trailing colon"
     }
   ' "$f")"
   if [ -z "$offenders" ]; then
     ok "frontmatter parses as YAML: $f"
   else
     while read -r lineno key reason; do
-      err "$f:$lineno frontmatter '$key' is an unquoted scalar carrying $reason; YAML reads that as a nested mapping and drops the whole block (the file loads with no name and no description). Wrap the value in double quotes."
+      err "$f:$lineno frontmatter '$key' has $reason; YAML drops the whole block or cuts the value there (the file can load with no name and no description). Wrap the whole value in double quotes and escape any inside it."
     done <<< "$offenders"
   fi
 done < <(git ls-files 'plugin/agents/*.md' 'plugin/commands/*.md' 'plugin/skills/*/SKILL.md' '.claude/crew.md')

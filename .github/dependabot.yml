@@ -9,3 +9,10 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
+  # The Claude Code that validate.yml validates the plugin with.
+  - package-ecosystem: npm
+    directory: /.github/claude-code
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

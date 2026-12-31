@@ -1,0 +1,8 @@
+{
+  "name": "crew-ci-claude-code",
+  "private": true,
+  "description": "Pins the Claude Code that validate.yml runs. Dependabot bumps it.",
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "2.1.358"
+  }
+}
