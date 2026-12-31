@@ -24,18 +24,4 @@ jobs:
       - name: Create a release for the current version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version="$(jq -r '.version' plugin/.claude-plugin/plugin.json)"
-          tag="v${version}"
-          if git rev-parse --verify "refs/tags/${tag}" >/dev/null 2>&1; then
-            echo "Tag $tag already exists – skipping."
-            exit 0
-          fi
-          if ! grep -qF "## [${version}]" CHANGELOG.md; then
-            echo "::warning::No CHANGELOG entry for $tag – skipping."
-            exit 0
-          fi
-          scripts/release-notes.sh . "$version" > /tmp/release-notes.md
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
-            --title "crew v${version}" --notes-file /tmp/release-notes.md
+        run: scripts/create-release.sh

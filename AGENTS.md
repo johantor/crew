@@ -25,7 +25,7 @@ reaches users. The `johantor` marketplace is its own repository,
 - `README.md` is user-facing, `CHANGELOG.md` the release notes; both stay at the root.
 - `scripts/`: repo tooling, never shipped: `validate-plugin.sh` (tree-only structural checks, the `§N` sections below),
   `check-changelog.sh` (the diff-based release gate, takes the base branch), `release-notes.sh`
-  (one version's changelog section, used by `auto-release.yml`).
+  (one version's changelog section) and `create-release.sh`, which `auto-release.yml` runs.
 - `tests/`: one bash suite per guard, the gate and site runners, the Application Insights reader, the validator, the release scripts and
   the eval runners and scorer (`*.test.sh`), and the shared harness, `lib.sh`.
 - `evals/`: end-to-end evals on an Optimizely CMS 13 fixture, opt-in and never a merge gate
@@ -374,7 +374,11 @@ too. Patch for a fix, minor for an addition, major for a break; several in a day
    `plugin/` without a bump; `tests/release.test.sh` pins it. Board uses the same script.
 2. Merge to `main`. `auto-release.yml` sees the version has no `v<version>` tag, and creates the
    tag and GitHub Release with that version's changelog section (`scripts/release-notes.sh`). No
-   entry → it skips with a warning. Releases up to 11.0.2 are tagged `crew/vX.Y.Z`.
+   entry → it skips with a warning. A run that starts late still tags its own commit
+   (`scripts/create-release.sh`), but fails if a workflow file has changed on `main` since: its
+   token may not tag such a commit. If no later run released that version, create it by hand:
+   `gh release create v<version> --target <sha> --latest=false`. Releases up to 11.0.2 are
+   tagged `crew/vX.Y.Z`.
 
 **Changelog entries are terse.** One bullet per change under its Keep-a-Changelog heading, one
 line, two at most: *what changed*, with the PR as `(#N)`. The why belongs in the PR and commit.
